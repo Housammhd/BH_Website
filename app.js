@@ -1,16 +1,8 @@
 /**
  * ============================================================================
- * Bara'ah Maya — Static Portfolio, E-Commerce & CMS-Lite Engine
+ * Bara'ah Maya — Trilingual Static Portfolio, E-Commerce & CMS-Lite Engine
+ * Languages: Czech (cs — default), Arabic (ar — full RTL), English (en)
  * Pure modern vanilla JavaScript (zero build step, GitHub Pages ready)
- *
- * Modules inside this file:
- *  1. Default Data & Persistence (gallery-data.json + localStorage override)
- *  2. Site Hydration & Theme Engine
- *  3. Paintings Gallery & Filter/Currency Controls
- *  4. Movable, Scalable Multi-Window Floating Lightbox (Drag + Resize + Zoom/Pan)
- *  5. Sliding Shopping Cart & Modular Checkout (`handleCheckout`)
- *  6. Videos & Lessons Page Hub (videos.html)
- *  7. Password-Protected Admin CMS-Lite Dashboard (Passcode: 3142718)
  * ============================================================================
  */
 
@@ -18,36 +10,898 @@
   'use strict';
 
   /* --------------------------------------------------------------------------
-     1. Configuration & Embedded Default Data (Mirrors gallery-data.json)
+     1. Configuration & Storage Keys
      -------------------------------------------------------------------------- */
   const ADMIN_PASSCODE = '3142718'; // Playful nod to π (3.14) and e (2.718)
-  const STORAGE_DATA_KEY = 'atelier_gallery_data_v2';
+  const STORAGE_DATA_KEY = 'atelier_gallery_data_v3';
   const STORAGE_CART_KEY = 'atelier_cart_v1';
   const STORAGE_CURRENCY_KEY = 'atelier_currency_v1';
+  const STORAGE_LANG_KEY = 'atelier_lang_v1';
   const SESSION_ADMIN_KEY = 'atelier_admin_unlocked_v1';
+  const SUPPORTED_LANGS = ['cs', 'ar', 'en'];
 
+  /* --------------------------------------------------------------------------
+     2. Complete Trilingual UI Dictionary (Czech Default, Arabic RTL, English)
+     -------------------------------------------------------------------------- */
+  const UI_STRINGS = {
+    cs: {
+      pageTitleHomeSuffix: 'Originální malby a matematická estetika',
+      pageTitleVideosPrefix: 'Videa a lekce',
+      nav: {
+        gallery: 'Galerie',
+        about: 'O mně',
+        videos: 'Videa a lekce',
+        contact: 'Kontakt',
+        cart: 'Košík',
+        admin: 'Správa'
+      },
+      hero: {
+        secondaryLink: 'Příběh umělkyně a učitelky',
+        inspectPrompt: 'Prohlédnout tahy štětce a příběh'
+      },
+      cred: {
+        c1Title: 'Originál 1/1',
+        c1Desc: 'Signované oleje a kombinovaná technika na lnu',
+        c2Title: '12+ let',
+        c2Desc: 'Výuky matematiky a vizuální geometrie',
+        c3Title: 'Osobní přístup',
+        c3Desc: 'Soukromé prohlídky a tvorba na zakázku',
+        c4Title: 'Pojištěné bedny',
+        c4Desc: 'Sledovaná přeprava po EU i celém světě'
+      },
+      gallery: {
+        kicker: 'Výstava a sběratelský e-shop',
+        heading: 'Vybrané obrazy',
+        lead: 'Kliknutím na libovolný obraz otevřete pohyblivé a zvětšitelné prohlížecí okno — porovnejte více děl vedle sebe a prozkoumejte strukturu plátna i tahy štětce zblízka.',
+        filterAll: 'Všechna díla',
+        filterAvailable: 'K dispozici',
+        filterSold: 'Prodáno',
+        filterCourses: 'Digitální kurzy',
+        multiWindowHint: 'Podpora více oken současně',
+        empty: 'Tomuto filtru zatím neodpovídají žádná díla.',
+        viewDetails: 'Detail díla',
+        inspect: 'Prohlédnout',
+        addToCart: 'Přidat do košíku',
+        inCart: 'V košíku',
+        inquire: 'Poptat',
+        statusAvailable: 'K dispozici',
+        statusSold: 'Prodáno',
+        statusCourse: 'Digitální kurz',
+        typePainting: 'Originální obraz',
+        typeCourse: 'Digitální kurz'
+      },
+      lightbox: {
+        reset: 'Obnovit',
+        maximizeTitle: 'Maximalizovat / Obnovit',
+        closeLabel: 'Zavřít okno',
+        year: 'Rok',
+        dimensions: 'Rozměry',
+        duration: 'Délka',
+        medium: 'Technika',
+        mathNoteHeading: 'Geometrická a matematická poznámka',
+        soldInquire: 'Prodáno — poptat podobné dílo'
+      },
+      about: {
+        kicker: 'Biografie · Ateliér a výuka',
+        fig1: "Obr. 01 — Bara'ah Maya · Výtvarnice, matematička a pedagožka.",
+        fig2: 'Obr. 02 — Ateliérová šablona proporcí: dělení zlatého obdélníku a ohnisková spirála používaná v podkresbách.',
+        dtPractice: 'Tvorba',
+        ddPractice: 'Olej, studený vosk, minerální pigmenty a plátkové zlato na belgickém lnu',
+        dtMath: 'Matematika',
+        ddMath: 'Výuka matematiky · 12+ let školní i individuální praxe',
+        dtProvenance: 'Pravost',
+        ddProvenance: 'Podepsaný certifikát pravosti ke každému originálnímu dílu',
+        dtLessons: 'Lekce',
+        ddLessonsLink: 'Prohlédnout videa z ateliéru a matematiky'
+      },
+      contact: {
+        kicker: 'Dotazy a zakázky',
+        heading: 'Napište mi',
+        lead: 'Ať už si přejete rezervovat originální obraz, probrat tvorbu na zakázku do vašeho interiéru, nebo se zeptat na lekce matematiky, odpovídám osobně.',
+        emailLabel: 'Přímý e-mail',
+        locationLabel: 'Působiště',
+        hoursLabel: 'Prohlídky a doprava',
+        nameLabel: 'Vaše jméno',
+        namePlaceholder: 'Anna Dvořáková',
+        emailInputLabel: 'E-mailová adresa',
+        topicLabel: 'Předmět',
+        topicAcquisition: 'Koupě obrazu',
+        topicCommission: 'Zakázková tvorba',
+        topicLessons: 'Lekce matematiky a workshopy',
+        topicPress: 'Výstava / média',
+        topicGeneral: 'Obecný dotaz',
+        messageLabel: 'Zpráva',
+        messagePlaceholder: 'Napište název obrazu, rozměry prostoru nebo váš dotaz...',
+        replyNote: 'Obvykle odpovídám do 1–2 pracovních dnů.',
+        submitBtn: 'Odeslat zprávu',
+        sentDirect: 'Děkuji, {name}. Vaše zpráva ohledně „{topic}“ byla odeslána.',
+        sentLocalBefore: 'Děkuji, ',
+        sentLocalAfter: '. Váš dotaz byl zaznamenán. Pro okamžité odeslání e-mailem ',
+        openEmailApp: 'otevřete svůj e-mailový klient',
+        prefillAvailable: 'Dobrý den Bara\'ah, ráda/rád bych se informoval(a) o obraze „{title}“ ({catalogNo}, {dimensions}).',
+        prefillSold: 'Dobrý den Bara\'ah, zaujal mě obraz „{title}“ ({catalogNo}) ve vašem archivu a rád(a) bych probral(a) podobnou zakázku.'
+      },
+      videos: {
+        kicker: 'YouTube videa · Proces malby a vizuální matematika',
+        heading: 'Videa a lekce',
+        subtitle: 'Klidné časosběry od malířského stojanu spolu s vizuálními procházkami geometrií, zlatou proporcí a matematickou intuicí. Sledujte přímo zde bez opuštění galerie.',
+        filterAll: 'Všechna videa',
+        catPainting: 'Proces malby',
+        catMath: 'Matematické koncepty',
+        catStudio: 'Zápisky z ateliéru',
+        returnGallery: 'Zpět do galerie obrazů',
+        empty: 'V této kategorii zatím nejsou žádná videa. Nová YouTube videa můžete kdykoli přidat ve správě.',
+        invalidYoutube: 'Neplatné ID YouTube videa'
+      },
+      cart: {
+        title: 'Váš košík',
+        subtotal: 'Mezisoučet',
+        checkoutBtn: 'Přejít k objednávce',
+        emptyTitle: 'Váš košík je momentálně prázdný',
+        emptyDesc: 'Vyberte si v galerii originální obraz a rezervujte jej pro svou sbírku.',
+        physicalLabel: 'Fyzický originál · 1/1',
+        digitalLabel: 'Digitální kurz',
+        remove: 'Odebrat',
+        alreadyInCart: '„{title}“ je originál 1/1 a už je ve vašem košíku.',
+        addedToast: 'Dílo „{title}“ bylo přidáno do košíku.'
+      },
+      checkout: {
+        title: 'Objednávka sběratele',
+        summaryHeading: 'Shrnutí objednávky',
+        physicalShort: 'Fyzický originál',
+        digitalShort: 'Digitální kurz',
+        estimatedTotal: 'Odhadovaná cena celkem',
+        nameLabel: 'Celé jméno',
+        namePlaceholder: 'Jan Svoboda',
+        emailLabel: 'E-mailová adresa',
+        shippingNoticeTitle: 'Balení a pojištěná přeprava originálu:',
+        shippingNoticeBody: 'Originální obrazy zasílám napnuté v zakázkových dřevěných bednách. Přesnou cenu kurýra a fakturu potvrdím před odesláním.',
+        addressLabel: 'Ulice a číslo popisné',
+        addressPlaceholder: 'Korunní 42',
+        cityLabel: 'Město a PSČ',
+        cityPlaceholder: '120 00 Praha',
+        countryLabel: 'Země',
+        countryDefault: 'Česká republika',
+        shippingNoteLabel: 'Poznámka k rámování či doručení (volitelné)',
+        shippingNotePlaceholder: 'Např. zájem o dubový stínový rám nebo osobní vyzvednutí',
+        digitalNoticeTitle: 'Přístup k digitálnímu kurzu:',
+        digitalNoticeBody: 'Odkaz ke stažení a přihlašovací údaje budou odeslány na uvedený e-mail.',
+        gatewayStubNote: 'Platební brána připravena k napojení — odešle souhrn rezervace.',
+        confirmBtn: 'Potvrdit rezervaci objednávky',
+        refPrefix: 'Číslo rezervace',
+        thankYou: 'Děkuji, {name}',
+        confirmationBody: 'Souhrn vaší rezervace je připraven. Než bude připojena online platební brána (Stripe, PayPal, GoPay nebo Comgate), odešlete prosím předvyplněný e-mail níže nebo zkopírujte shrnutí, abych s vámi mohla osobně domluvit pojištěnou dopravu a platbu.',
+        sendEmailBtn: 'Odeslat objednávku e-mailem',
+        copySummaryBtn: 'Kopírovat shrnutí',
+        closeBtn: 'Zavřít',
+        copiedToast: 'Shrnutí objednávky bylo zkopírováno.',
+        copyFallbackToast: 'Označte a zkopírujte text shrnutí výše.',
+        summaryLines: {
+          header: 'Rezervace objednávky',
+          collector: 'Sběratel',
+          shipping: 'Doručení',
+          note: 'Poznámka',
+          selectedWorks: 'Vybraná díla:',
+          total: 'Celkem'
+        }
+      },
+      admin: {
+        authTitle: 'Přístup do správy',
+        passcodeLabel: 'Přístupový kód',
+        passcodePlaceholder: 'Zadejte číselný kód',
+        sessionNote: 'Lokální relace prohlížeče',
+        unlockBtn: 'Odemknout',
+        wrongPasscode: 'Nesprávný přístupový kód. Zkuste to znovu.',
+        dashboardTitle: 'Správa obsahu (CMS-Lite)',
+        downloadJsonShort: 'Stáhnout JSON',
+        tabArtworks: 'Díla a e-shop',
+        tabContent: 'Obsah a vzhled',
+        tabVideos: 'Videa',
+        tabSync: 'Export / Import JSON',
+        catalogItems: 'Položky v katalogu',
+        newArtworkBtn: '+ Nové dílo',
+        editBtn: 'Upravit',
+        deleteBtn: 'Smazat',
+        confirmDeleteBtn: 'Potvrdit?',
+        addArtworkHeading: 'Přidat nový obraz nebo kurz',
+        editArtworkHeading: 'Upravit dílo',
+        editLangLabel: 'Jazyk formuláře:',
+        translateNowBtn: 'Přeložit do ostatních jazyků',
+        translatingBtn: 'Překládám…',
+        autoTranslateCheckbox: 'Automaticky přeložit zbývající jazyky (CS / AR / EN) při uložení',
+        replaceTranslateCheckbox: 'Při úpravě přeložit změny také do ostatních jazyků',
+        translateSuccess: 'Přeloženo do ostatních jazyků — můžete zkontrolovat záložky CS / AR / EN.',
+        translateFallback: 'Přeloženo lokálním slovníkem (zkontrolujte a případně upravte záložky CS / AR / EN).',
+        translateNothing: 'Nejprve vyplňte text v aktuálním jazyce.',
+        titleLabel: 'Název',
+        typeLabel: 'Kategorie produktu',
+        typePaintingOpt: 'Fyzický obraz',
+        typeCourseOpt: 'Digitální kurz',
+        availabilityLabel: 'Dostupnost',
+        catalogNoLabel: 'Katalogové číslo',
+        yearLabel: 'Rok',
+        dimensionsLabel: 'Rozměry (nebo délka)',
+        mediumLabel: 'Technika',
+        priceCzkLabel: 'Cena (CZK)',
+        priceEurLabel: 'Cena (EUR)',
+        uploadImageLabel: 'Nahrát fotografii obrazu (okamžitý náhled)',
+        imageUrlLabel: 'Nebo cesta / URL obrázku (doporučeno pro GitHub Pages)',
+        mathNoteLabel: 'Matematická / geometrická poznámka (volitelné)',
+        storyLabel: 'Příběh / popis díla',
+        shippingNoteLabel: 'Poznámka k dopravě / doručení',
+        cancelEditBtn: 'Zrušit úpravu',
+        saveChangesBtn: 'Uložit změny',
+        addToGalleryBtn: 'Přidat do galerie',
+        artworkRemoved: 'Dílo bylo odstraněno z katalogu.',
+        artworkUpdated: 'Dílo bylo aktualizováno.',
+        artworkAdded: 'Nové dílo bylo publikováno lokálně.',
+        imageLoaded: 'Obrázek byl načten pro okamžitý náhled.',
+        imageError: 'Vybraný obrázek se nepodařilo načíst.',
+        themeLabel: 'Vybraný barevný akcent galerie',
+        themeLapis: 'Hluboký lapis',
+        themeForest: 'Lesní inkoust',
+        themeUmber: 'Bronzová umbra',
+        themeCinnabar: 'Benátský rumělkový',
+        siteTitleLabel: 'Název webu / jméno umělkyně',
+        siteEmailLabel: 'Kontaktní e-mail',
+        uploadAvatarLabel: 'Nahrát nový avatar umělkyně',
+        avatarUrlLabel: 'Nebo cesta / URL avataru',
+        heroKickerLabel: 'Podtitulek nad nadpisem (Hero)',
+        heroHeadingLabel: 'Hlavní nadpis (Hero)',
+        heroSubtitleLabel: 'Úvodní odstavec (Hero)',
+        aboutHeadingLabel: 'Nadpis sekce O mně',
+        aboutLeadLabel: 'Úvodní citát (O mně)',
+        aboutParagraphsLabel: 'Odstavce O mně (oddělte prázdným řádkem)',
+        locationLabel: 'Působiště',
+        studioHoursLabel: 'Prohlídky a doprava',
+        formspreeLabel: 'Formspree Endpoint URL (volitelné)',
+        showCoursesLabel: 'Kategorie Digitální kurzy v e-shopu',
+        coursesHiddenOpt: 'Skryto (pouze obrazy)',
+        coursesVisibleOpt: 'Viditelné v galerii a e-shopu',
+        featuredPaintingLabel: 'Hlavní obraz v úvodní sekci',
+        localChangesNote: 'Změny se okamžitě projeví v prohlížeči.',
+        saveContentBtn: 'Uložit obsah a vzhled',
+        contentSaved: 'Obsah webu a vzhled byly aktualizovány.',
+        avatarLoaded: 'Avatar byl načten — uložte formulář pro použití.',
+        embeddedVideos: 'Vložená videa',
+        newVideoBtn: '+ Nové video',
+        addVideoHeading: 'Přidat YouTube video',
+        editVideoHeading: 'Upravit video',
+        videoTitleLabel: 'Název videa',
+        videoCategoryLabel: 'Kategorie',
+        videoDurationLabel: 'Délka',
+        videoDateLabel: 'Datum',
+        videoYoutubeLabel: 'YouTube URL nebo ID videa',
+        videoDescLabel: 'Popis videa',
+        saveVideoBtn: 'Uložit video',
+        addVideoBtn: 'Přidat video',
+        videoRemoved: 'Video bylo odstraněno.',
+        videoUpdated: 'Video bylo aktualizováno.',
+        videoAdded: 'Video bylo přidáno na stránku Videa a lekce.',
+        invalidYoutubeToast: 'Zadejte prosím platnou YouTube URL nebo 11znakové ID.',
+        syncHeading: 'Trvalé zveřejnění na GitHub Pages',
+        syncBody: 'Živé úpravy se automaticky ukládají do localStorage pro okamžitý náhled. Aby byly změny viditelné pro všechny návštěvníky na GitHub Pages, stáhněte aktualizovaný soubor gallery-data.json a nahraďte jej ve svém GitHub repozitáři.',
+        syncStatusLabel: 'Stav:',
+        syncStatusLocal: 'V tomto prohlížeči jsou aktivní neuložené lokální úpravy',
+        syncStatusRepo: 'Odpovídá souboru gallery-data.json v repozitáři',
+        downloadJsonBtn: 'Stáhnout aktualizovaná data webu (JSON)',
+        importJsonBtn: 'Importovat gallery-data.json',
+        resetLocalBtn: 'Obnovit výchozí data',
+        downloadedToast: 'Soubor gallery-data.json byl stažen — nahrajte jej do GitHub repozitáře.',
+        importedToast: 'Soubor gallery-data.json byl úspěšně importován.',
+        invalidJsonToast: 'Neplatný formát souboru gallery-data.json.',
+        restoredToast: 'Výchozí data z repozitáře byla obnovena.',
+        quotaToast: 'Kapacita úložiště je plná. Použijte cestu k obrázku nebo stáhněte JSON.'
+      }
+    },
+
+    ar: {
+      pageTitleHomeSuffix: 'لوحات أصلية وجماليات الرياضيات',
+      pageTitleVideosPrefix: 'فيديوهات ودروس',
+      nav: {
+        gallery: 'المعرض',
+        about: 'عني',
+        videos: 'فيديوهات ودروس',
+        contact: 'تواصل',
+        cart: 'السلة',
+        admin: 'الإدارة'
+      },
+      hero: {
+        secondaryLink: 'قصة الفنانة والمعلمة',
+        inspectPrompt: 'تأمل ضربات الفرشاة والقصة'
+      },
+      cred: {
+        c1Title: 'أصل فريد ١/١',
+        c1Desc: 'لوحات زيتية ومواد مختلطة موقّعة على الكتان',
+        c2Title: '+١٢ عاماً',
+        c2Desc: 'في تدريس الرياضيات والهندسة البصرية',
+        c3Title: 'لقاء شخصي',
+        c3Desc: 'زيارات خاصة وأعمال فنية حسب الطلب',
+        c4Title: 'شحن مؤمّن',
+        c4Desc: 'صناديق خشبية مخصصة مع تتبّع دولي'
+      },
+      gallery: {
+        kicker: 'المعرض الفني ومتجر المقتنيات',
+        heading: 'لوحات مختارة',
+        lead: 'اضغط على أي لوحة لفتح نافذة معاينة متحركة وقابلة للتكبير — يمكنك فتح عدة لوحات معاً وتأمل نسيج الكتان وضربات الفرشاة عن قرب.',
+        filterAll: 'جميع الأعمال',
+        filterAvailable: 'متاح للاقتناء',
+        filterSold: 'أعمال مباعة',
+        filterCourses: 'دورات رقمية',
+        multiWindowHint: 'يدعم فتح عدة نوافذ معاً',
+        empty: 'لا توجد أعمال مطابقة لهذا التصنيف حالياً.',
+        viewDetails: 'عرض التفاصيل',
+        inspect: 'معاينة',
+        addToCart: 'أضف إلى السلة',
+        inCart: 'في السلة',
+        inquire: 'استفسار',
+        statusAvailable: 'متاح',
+        statusSold: 'مباع',
+        statusCourse: 'دورة رقمية',
+        typePainting: 'لوحة أصلية',
+        typeCourse: 'دورة رقمية'
+      },
+      lightbox: {
+        reset: 'إعادة ضبط',
+        maximizeTitle: 'تكبير / استعادة',
+        closeLabel: 'إغلاق النافذة',
+        year: 'السنة',
+        dimensions: 'الأبعاد',
+        duration: 'المدة',
+        medium: 'التقنية',
+        mathNoteHeading: 'ملاحظة هندسية ورياضية',
+        soldInquire: 'مباع — استفسر عن عمل مشابه'
+      },
+      about: {
+        kicker: 'السيرة الذاتية · المرسم والتدريس',
+        fig1: 'شكل ٠١ — براءة مايا · فنانة تشكيلية، عالمة رياضيات ومعلمة.',
+        fig2: 'شكل ٠٢ — مخطط النسب في المرسم: تقسيم المستطيل الذهبي واللولب البؤري المستخدم في التخطيطات الأولية.',
+        dtPractice: 'الممارسة',
+        ddPractice: 'ألوان زيتية وشمع بارد وأصباغ معدنية وورق ذهب على الكتان البلجيكي',
+        dtMath: 'الرياضيات',
+        ddMath: 'تدريس الرياضيات · أكثر من ١٢ عاماً في التعليم والإرشاد',
+        dtProvenance: 'الأصالة',
+        ddProvenance: 'شهادة أصالة موقّعة مرفقة مع كل عمل فني أصلي',
+        dtLessons: 'الدروس',
+        ddLessonsLink: 'تصفّح فيديوهات المرسم والرياضيات'
+      },
+      contact: {
+        kicker: 'استفسارات المقتنيات والأعمال الخاصة',
+        heading: 'تواصل معي',
+        lead: 'سواء رغبت في حجز لوحة أصلية، أو مناقشة عمل فني مخصص لمساحتك، أو الاستفسار عن دروس الرياضيات، يسعدني الرد عليك شخصياً.',
+        emailLabel: 'البريد الإلكتروني المباشر',
+        locationLabel: 'الموقع',
+        hoursLabel: 'الزيارات والشحن',
+        nameLabel: 'الاسم الكامل',
+        namePlaceholder: 'ليلى حسن',
+        emailInputLabel: 'البريد الإلكتروني',
+        topicLabel: 'الموضوع',
+        topicAcquisition: 'اقتناء لوحة أصلية',
+        topicCommission: 'طلب لوحة مخصصة',
+        topicLessons: 'دروس رياضيات وورش عمل',
+        topicPress: 'معرض / صحافة',
+        topicGeneral: 'رسالة عامة',
+        messageLabel: 'الرسالة',
+        messagePlaceholder: 'اكتب اسم اللوحة أو أبعاد المساحة أو سؤالك هنا...',
+        replyNote: 'عادةً ما أرد خلال ١–٢ يوم عمل.',
+        submitBtn: 'إرسال الرسالة',
+        sentDirect: 'شكراً لك يا {name}. تم إرسال رسالتك بخصوص «{topic}».',
+        sentLocalBefore: 'شكراً لك يا ',
+        sentLocalAfter: '. تم حفظ استفسارك محلياً. للإرسال الفوري عبر البريد الإلكتروني ',
+        openEmailApp: 'افتح تطبيق البريد لديك',
+        prefillAvailable: 'مرحباً براءة، أود الاستفسار عن لوحة «{title}» ({catalogNo}، {dimensions}).',
+        prefillSold: 'مرحباً براءة، أعجبتني لوحة «{title}» ({catalogNo}) في الأرشيف وأود مناقشة عمل مخصص بروح مشابهة.'
+      },
+      videos: {
+        kicker: 'مكتبة يوتيوب · خطوات الرسم والرياضيات البصرية',
+        heading: 'فيديوهات ودروس',
+        subtitle: 'لقطات هادئة من أمام الحامل الفني إلى جانب شروحات بصرية للهندسة والنسبة الذهبية والحدس الرياضي. شاهد مباشرة من داخل الموقع.',
+        filterAll: 'كل الفيديوهات',
+        catPainting: 'خطوات الرسم',
+        catMath: 'مفاهيم رياضية',
+        catStudio: 'يوميات المرسم',
+        returnGallery: 'العودة إلى معرض اللوحات',
+        empty: 'لا توجد فيديوهات في هذا القسم بعد. يمكنك إضافة فيديوهات يوتيوب جديدة من لوحة الإدارة.',
+        invalidYoutube: 'معرّف فيديو يوتيوب غير صالح'
+      },
+      cart: {
+        title: 'سلة المقتنيات',
+        subtotal: 'المجموع الفرعي',
+        checkoutBtn: 'إتمام الطلب',
+        emptyTitle: 'سلة المقتنيات فارغة حالياً',
+        emptyDesc: 'اختر لوحة أصلية من المعرض لحجزها ضمن مجموعتك الخاصة.',
+        physicalLabel: 'لوحة أصلية · ١/١',
+        digitalLabel: 'دورة رقمية',
+        remove: 'إزالة',
+        alreadyInCart: 'لوحة «{title}» عمل فريد ١/١ وهي موجودة بالفعل في السلة.',
+        addedToast: 'تمت إضافة «{title}» إلى السلة.'
+      },
+      checkout: {
+        title: 'إتمام طلب الاقتناء',
+        summaryHeading: 'ملخص الطلب',
+        physicalShort: 'لوحة أصلية',
+        digitalShort: 'دورة رقمية',
+        estimatedTotal: 'الإجمالي التقديري',
+        nameLabel: 'الاسم الكامل',
+        namePlaceholder: 'طارق منصور',
+        emailLabel: 'البريد الإلكتروني',
+        shippingNoticeTitle: 'تغليف وشحن اللوحات الأصلية:',
+        shippingNoticeBody: 'تُشحن اللوحات الأصلية مشدودة داخل صناديق خشبية مخصصة ومؤمّنة. يتم تأكيد تكلفة الشحن والفاتورة قبل الإرسال.',
+        addressLabel: 'عنوان الشحن',
+        addressPlaceholder: 'الشارع ورقم المبنى',
+        cityLabel: 'المدينة والرمز البريدي',
+        cityPlaceholder: 'براغ 120 00',
+        countryLabel: 'الدولة',
+        countryDefault: 'جمهورية التشيك',
+        shippingNoteLabel: 'ملاحظات الإطار أو التوصيل (اختياري)',
+        shippingNotePlaceholder: 'مثال: رغبة في إطار خشب بلوط أو استلام شخصي',
+        digitalNoticeTitle: 'الوصول للدورات الرقمية:',
+        digitalNoticeBody: 'سيتم إرسال رابط المشاهدة والتحميل مباشرة إلى بريدك الإلكتروني.',
+        gatewayStubNote: 'بوابة الدفع جاهزة للربط لاحقاً — يُنشئ ملخص حجز للطلب.',
+        confirmBtn: 'تأكيد حجز الطلب',
+        refPrefix: 'رقم المرجع',
+        thankYou: 'شكراً لك يا {name}',
+        confirmationBody: 'تم إعداد ملخص الحجز الخاص بك. نظراً لأن المتجر يعمل بشكل ثابت قبل ربط بوابة الدفع (Stripe أو PayPal أو GoPay)، يرجى إرسال البريد الجاهز أدناه أو نسخ الملخص لتأكيد الشحن المؤمّن والدفع شخصياً.',
+        sendEmailBtn: 'إرسال الطلب عبر البريد',
+        copySummaryBtn: 'نسخ الملخص',
+        closeBtn: 'إغلاق',
+        copiedToast: 'تم نسخ ملخص الطلب بنجاح.',
+        copyFallbackToast: 'حدد نص الملخص أعلاه لنسخه.',
+        summaryLines: {
+          header: 'حجز طلب اقتناء',
+          collector: 'المقتني',
+          shipping: 'عنوان الشحن',
+          note: 'ملاحظة',
+          selectedWorks: 'الأعمال المختارة:',
+          total: 'الإجمالي'
+        }
+      },
+      admin: {
+        authTitle: 'دخول لوحة الإدارة',
+        passcodeLabel: 'رمز الدخول',
+        passcodePlaceholder: 'أدخل الرمز الرقمي',
+        sessionNote: 'جلسة محلية في المتصفح',
+        unlockBtn: 'فتح لوحة الإدارة',
+        wrongPasscode: 'رمز الدخول غير صحيح. حاول مرة أخرى.',
+        dashboardTitle: 'لوحة إدارة المحتوى (CMS-Lite)',
+        downloadJsonShort: 'تنزيل JSON',
+        tabArtworks: 'الأعمال والمتجر',
+        tabContent: 'المحتوى والمظهر',
+        tabVideos: 'الفيديوهات',
+        tabSync: 'تصدير / استيراد JSON',
+        catalogItems: 'عناصر الكتالوج',
+        newArtworkBtn: '+ عمل جديد',
+        editBtn: 'تعديل',
+        deleteBtn: 'حذف',
+        confirmDeleteBtn: 'تأكيد؟',
+        addArtworkHeading: 'إضافة لوحة جديدة أو دورة',
+        editArtworkHeading: 'تعديل العمل',
+        editLangLabel: 'لغة التحرير:',
+        translateNowBtn: 'ترجمة إلى اللغات الأخرى',
+        translatingBtn: 'جارٍ الترجمة…',
+        autoTranslateCheckbox: 'ترجمة اللغات الأخرى تلقائياً (CS / AR / EN) عند الحفظ',
+        replaceTranslateCheckbox: 'ترجمة التعديلات تلقائياً إلى اللغات الأخرى عند الحفظ',
+        translateSuccess: 'تمت الترجمة إلى اللغات الأخرى — يمكنك مراجعة تبويبات CS / AR / EN.',
+        translateFallback: 'تمت الترجمة عبر القاموس المدمج (يمكنك مراجعة تبويبات CS / AR / EN وتعديلها).',
+        translateNothing: 'اكتب النص في اللغة الحالية أولاً قبل الترجمة.',
+        titleLabel: 'العنوان',
+        typeLabel: 'نوع المنتج',
+        typePaintingOpt: 'لوحة فنية أصلية',
+        typeCourseOpt: 'دورة رقمية',
+        availabilityLabel: 'التوفر',
+        catalogNoLabel: 'رقم الكتالوج',
+        yearLabel: 'السنة',
+        dimensionsLabel: 'الأبعاد (أو المدة)',
+        mediumLabel: 'التقنية والخامة',
+        priceCzkLabel: 'السعر (CZK)',
+        priceEurLabel: 'السعر (EUR)',
+        uploadImageLabel: 'رفع صورة اللوحة (معاينة فورية)',
+        imageUrlLabel: 'أو مسار / رابط الصورة (موصى به لـ GitHub Pages)',
+        mathNoteLabel: 'ملاحظة هندسية أو رياضية (اختياري)',
+        storyLabel: 'قصة / وصف العمل',
+        shippingNoteLabel: 'ملاحظة الشحن أو التسليم',
+        cancelEditBtn: 'إلغاء التعديل',
+        saveChangesBtn: 'حفظ التغييرات',
+        addToGalleryBtn: 'إضافة إلى المعرض',
+        artworkRemoved: 'تم حذف العمل من الكتالوج.',
+        artworkUpdated: 'تم تحديث العمل بنجاح.',
+        artworkAdded: 'تم نشر العمل الجديد محلياً.',
+        imageLoaded: 'تم تحميل الصورة للمعاينة الفورية.',
+        imageError: 'تعذّر قراءة ملف الصورة المختار.',
+        themeLabel: 'اللون المميز للمعرض',
+        themeLapis: 'أزرق لازوردي',
+        themeForest: 'أخضر غابي',
+        themeUmber: 'برونزي دافئ',
+        themeCinnabar: 'أحمر قرمزي',
+        siteTitleLabel: 'عنوان الموقع / اسم الفنانة',
+        siteEmailLabel: 'البريد الإلكتروني للتواصل',
+        uploadAvatarLabel: 'رفع صورة شخصية (أفاتار) جديدة',
+        avatarUrlLabel: 'أو مسار / رابط الصورة الشخصية',
+        heroKickerLabel: 'السطر التعريفي (Hero)',
+        heroHeadingLabel: 'العنوان الرئيسي (Hero)',
+        heroSubtitleLabel: 'النص التمهيدي (Hero)',
+        aboutHeadingLabel: 'عنوان قسم «عني»',
+        aboutLeadLabel: 'الاقتباس الافتتاحي (عني)',
+        aboutParagraphsLabel: 'فقرات «عني» (افصل الفقرات بسطر فارغ)',
+        locationLabel: 'الموقع',
+        studioHoursLabel: 'الزيارات والشحن',
+        formspreeLabel: 'رابط Formspree (اختياري)',
+        showCoursesLabel: 'قسم الدورات الرقمية في المتجر',
+        coursesHiddenOpt: 'مخفي (اللوحات فقط)',
+        coursesVisibleOpt: 'ظاهر في المعرض والمتجر',
+        featuredPaintingLabel: 'اللوحة البارزة في الواجهة الرئيسية',
+        localChangesNote: 'تُطبّق التعديلات فوراً في المتصفح.',
+        saveContentBtn: 'حفظ المحتوى والمظهر',
+        contentSaved: 'تم تحديث محتوى الموقع والمظهر.',
+        avatarLoaded: 'تم تحميل الصورة الشخصية — اضغط حفظ للتطبيق.',
+        embeddedVideos: 'الفيديوهات المضمّنة',
+        newVideoBtn: '+ فيديو جديد',
+        addVideoHeading: 'إضافة فيديو يوتيوب',
+        editVideoHeading: 'تعديل الفيديو',
+        videoTitleLabel: 'عنوان الفيديو',
+        videoCategoryLabel: 'التصنيف',
+        videoDurationLabel: 'المدة',
+        videoDateLabel: 'التاريخ',
+        videoYoutubeLabel: 'رابط يوتيوب أو معرّف الفيديو',
+        videoDescLabel: 'وصف الفيديو',
+        saveVideoBtn: 'حفظ الفيديو',
+        addVideoBtn: 'إضافة الفيديو',
+        videoRemoved: 'تم حذف الفيديو.',
+        videoUpdated: 'تم تحديث الفيديو.',
+        videoAdded: 'تمت إضافة الفيديو إلى صفحة الفيديوهات.',
+        invalidYoutubeToast: 'يرجى إدخال رابط يوتيوب صحيح أو معرّف من ١١ حرفاً.',
+        syncHeading: 'النشر الدائم على GitHub Pages',
+        syncBody: 'تُحفظ التعديلات الفورية تلقائياً في localStorage للمعاينة المباشرة. لجعل التغييرات ظاهرة لجميع الزوار على GitHub Pages، قم بتنزيل ملف gallery-data.json المحدّث أدناه ورفعه إلى مستودع GitHub.',
+        syncStatusLabel: 'الحالة:',
+        syncStatusLocal: 'توجد تعديلات محلية نشطة في هذا المتصفح',
+        syncStatusRepo: 'مطابق لملف gallery-data.json في المستودع',
+        downloadJsonBtn: 'تنزيل بيانات الموقع المحدّثة (JSON)',
+        importJsonBtn: 'استيراد gallery-data.json',
+        resetLocalBtn: 'استعادة البيانات الافتراضية',
+        downloadedToast: 'تم تنزيل gallery-data.json — ارفعه إلى مستودع GitHub للنشر.',
+        importedToast: 'تم استيراد gallery-data.json بنجاح.',
+        invalidJsonToast: 'تنسيق ملف gallery-data.json غير صالح.',
+        restoredToast: 'تمت استعادة البيانات الافتراضية.',
+        quotaToast: 'امتلأت سعة التخزين المحلي. استخدم مسار ملف أو قم بتنزيل JSON.'
+      }
+    },
+
+    en: {
+      pageTitleHomeSuffix: 'Original Paintings & Mathematical Aesthetics',
+      pageTitleVideosPrefix: 'Videos & Lessons',
+      nav: {
+        gallery: 'Gallery',
+        about: 'About',
+        videos: 'Videos & Lessons',
+        contact: 'Contact',
+        cart: 'Cart',
+        admin: 'Admin'
+      },
+      hero: {
+        secondaryLink: 'Artist & Educator Story',
+        inspectPrompt: 'Inspect brushwork & story'
+      },
+      cred: {
+        c1Title: 'Original 1/1',
+        c1Desc: 'Signed oil & mixed media on archival linen',
+        c2Title: '12+ Years',
+        c2Desc: 'Teaching mathematics & visual geometry',
+        c3Title: 'Personal Studio',
+        c3Desc: 'Private viewings & custom commissions',
+        c4Title: 'Insured Crates',
+        c4Desc: 'Tracked shipping across EU & worldwide'
+      },
+      gallery: {
+        kicker: 'Exhibition & Collector Web-Shop',
+        heading: 'Selected Paintings',
+        lead: 'Click any painting to open a movable, zoomable inspection window—compare multiple works side by side and examine linen weave and brushwork up close.',
+        filterAll: 'All Works',
+        filterAvailable: 'Available',
+        filterSold: 'Sold Archive',
+        filterCourses: 'Digital Courses',
+        multiWindowHint: 'Multiple windows supported',
+        empty: 'No artworks match this filter yet.',
+        viewDetails: 'View Details',
+        inspect: 'Inspect',
+        addToCart: 'Add to Cart',
+        inCart: 'In Cart',
+        inquire: 'Inquire',
+        statusAvailable: 'Available',
+        statusSold: 'Sold',
+        statusCourse: 'Digital Course',
+        typePainting: 'Original Painting',
+        typeCourse: 'Digital Course'
+      },
+      lightbox: {
+        reset: 'Reset',
+        maximizeTitle: 'Maximize / Restore',
+        closeLabel: 'Close window',
+        year: 'Year',
+        dimensions: 'Dimensions',
+        duration: 'Duration',
+        medium: 'Medium',
+        mathNoteHeading: 'Geometric & Mathematical Note',
+        soldInquire: 'Sold — Inquire About Similar Work'
+      },
+      about: {
+        kicker: 'Biography · Studio & Classroom',
+        fig1: "Fig. 01 — Bara'ah Maya · Fine artist, mathematician, and educator.",
+        fig2: 'Fig. 02 — Studio armature template: golden-rectangle subdivision and focal spiral used in underdrawing studies.',
+        dtPractice: 'Practice',
+        ddPractice: 'Oil, cold wax, mineral pigment & gold leaf on Belgian linen',
+        dtMath: 'Mathematics',
+        ddMath: 'Mathematics Education · 12+ years classroom & private mentoring',
+        dtProvenance: 'Provenance',
+        ddProvenance: 'Signed Certificate of Authenticity included with every original work',
+        dtLessons: 'Lessons',
+        ddLessonsLink: 'Browse studio & math videos'
+      },
+      contact: {
+        kicker: 'Studio Inquiries & Commissions',
+        heading: 'Get in Touch',
+        lead: 'Whether you would like to reserve an original painting, discuss a custom commission tailored to your space, or inquire about mathematics lessons, I reply personally.',
+        emailLabel: 'Direct Email',
+        locationLabel: 'Location',
+        hoursLabel: 'Viewings & Shipping',
+        nameLabel: 'Your Name',
+        namePlaceholder: 'Anna Dvořáková',
+        emailInputLabel: 'Email Address',
+        topicLabel: 'Subject',
+        topicAcquisition: 'Painting Acquisition',
+        topicCommission: 'Custom Commission',
+        topicLessons: 'Math Lessons & Workshops',
+        topicPress: 'Exhibition / Press Inquiry',
+        topicGeneral: 'General Message',
+        messageLabel: 'Message',
+        messagePlaceholder: 'Share the painting title, room dimensions, or question you have in mind...',
+        replyNote: 'Typically answered within 1–2 studio days.',
+        submitBtn: 'Send Message',
+        sentDirect: 'Thank you, {name}. Your message regarding "{topic}" has been sent.',
+        sentLocalBefore: 'Thank you, ',
+        sentLocalAfter: '. Your inquiry is recorded locally. To deliver immediately via email, ',
+        openEmailApp: 'open in your email app',
+        prefillAvailable: 'Hello Bara\'ah, I would like to inquire about "{title}" ({catalogNo}, {dimensions}).',
+        prefillSold: 'Hello Bara\'ah, I admired "{title}" ({catalogNo}) in your archive and would love to discuss a related commission.'
+      },
+      videos: {
+        kicker: 'YouTube Video Hub · Studio Process & Visual Mathematics',
+        heading: 'Videos & Lessons',
+        subtitle: 'Quiet time-lapses from the easel alongside visual walks through geometry, golden proportion, and mathematical intuition. Watch directly below without leaving the site.',
+        filterAll: 'All Videos',
+        catPainting: 'Painting Process',
+        catMath: 'Math Concepts',
+        catStudio: 'Studio Notes',
+        returnGallery: 'Return to Painting Gallery',
+        empty: 'No videos in this category yet. Add new YouTube embeds anytime from the Admin dashboard.',
+        invalidYoutube: 'Invalid YouTube Video ID'
+      },
+      cart: {
+        title: 'Your Collection Cart',
+        subtotal: 'Subtotal',
+        checkoutBtn: 'Proceed to Checkout',
+        emptyTitle: 'Your cart is currently empty',
+        emptyDesc: 'Select an original painting from the gallery to reserve it for your collection.',
+        physicalLabel: 'Physical Painting · 1/1 Original',
+        digitalLabel: 'Digital Course',
+        remove: 'Remove',
+        alreadyInCart: '"{title}" is a 1/1 original and is already in your cart.',
+        addedToast: 'Added "{title}" to cart.'
+      },
+      checkout: {
+        title: 'Collector Checkout',
+        summaryHeading: 'Order Summary',
+        physicalShort: 'Physical Original',
+        digitalShort: 'Digital Course',
+        estimatedTotal: 'Estimated Total',
+        nameLabel: 'Full Name',
+        namePlaceholder: 'Jan Svoboda',
+        emailLabel: 'Email Address',
+        shippingNoticeTitle: 'Physical Artwork Crating & Insured Delivery:',
+        shippingNoticeBody: 'Original paintings ship stretched in custom wood crates. Exact courier quote and invoice are confirmed prior to dispatch.',
+        addressLabel: 'Shipping Street Address',
+        addressPlaceholder: 'Korunní 42',
+        cityLabel: 'City & Postal Code',
+        cityPlaceholder: '120 00 Prague',
+        countryLabel: 'Country',
+        countryDefault: 'Czech Republic',
+        shippingNoteLabel: 'Framing or Delivery Notes (Optional)',
+        shippingNotePlaceholder: 'e.g., Interested in oak floater frame or studio pickup',
+        digitalNoticeTitle: 'Digital Course Access:',
+        digitalNoticeBody: 'Course download & streaming credentials will be sent directly to your email address above.',
+        gatewayStubNote: 'Payment gateway stub active — submits an order reservation summary.',
+        confirmBtn: 'Confirm Order Reservation',
+        refPrefix: 'Reference',
+        thankYou: 'Thank You, {name}',
+        confirmationBody: 'Your reservation summary has been prepared. Before connecting Stripe, PayPal, or GoPay, please send the pre-filled inquiry email below (or copy the summary) so I can finalize insured shipping and payment details personally.',
+        sendEmailBtn: 'Send Order Inquiry via Email',
+        copySummaryBtn: 'Copy Summary',
+        closeBtn: 'Close',
+        copiedToast: 'Order summary copied to clipboard.',
+        copyFallbackToast: 'Select and copy the summary text above.',
+        summaryLines: {
+          header: 'Order Reservation',
+          collector: 'Collector',
+          shipping: 'Shipping',
+          note: 'Note',
+          selectedWorks: 'Selected Works:',
+          total: 'Total'
+        }
+      },
+      admin: {
+        authTitle: 'Studio Admin Access',
+        passcodeLabel: 'Studio Passcode',
+        passcodePlaceholder: 'Enter numeric passcode',
+        sessionNote: 'Local browser session',
+        unlockBtn: 'Unlock Studio',
+        wrongPasscode: 'Incorrect studio passcode. Please try again.',
+        dashboardTitle: 'CMS-Lite Dashboard',
+        downloadJsonShort: 'Download JSON',
+        tabArtworks: 'Artworks & Shop',
+        tabContent: 'Site Content & Theme',
+        tabVideos: 'Videos Hub',
+        tabSync: 'Export / Import JSON',
+        catalogItems: 'Catalog Items',
+        newArtworkBtn: '+ New Artwork',
+        editBtn: 'Edit',
+        deleteBtn: 'Delete',
+        confirmDeleteBtn: 'Confirm?',
+        addArtworkHeading: 'Add New Painting or Course',
+        editArtworkHeading: 'Edit Artwork',
+        editLangLabel: 'Editing language:',
+        translateNowBtn: 'Translate to Other Languages',
+        translatingBtn: 'Translating…',
+        autoTranslateCheckbox: 'Automatically translate empty languages (CS / AR / EN) on save',
+        replaceTranslateCheckbox: 'Also translate updated text to the other languages on save',
+        translateSuccess: 'Translated into the other languages — review the CS / AR / EN tabs.',
+        translateFallback: 'Applied offline glossary translation — please review the CS / AR / EN tabs.',
+        translateNothing: 'Enter text in the active language tab first.',
+        titleLabel: 'Title',
+        typeLabel: 'Product Category',
+        typePaintingOpt: 'Physical Painting',
+        typeCourseOpt: 'Digital Course',
+        availabilityLabel: 'Availability',
+        catalogNoLabel: 'Catalog Number',
+        yearLabel: 'Year',
+        dimensionsLabel: 'Dimensions (or Duration)',
+        mediumLabel: 'Medium',
+        priceCzkLabel: 'Price (CZK)',
+        priceEurLabel: 'Price (EUR)',
+        uploadImageLabel: 'Upload Painting Image (Instant Preview)',
+        imageUrlLabel: 'Or Image Path / URL (Recommended for GitHub Pages)',
+        mathNoteLabel: 'Mathematical / Geometric Note (Optional)',
+        storyLabel: 'Story / Description Paragraph',
+        shippingNoteLabel: 'Shipping / Delivery Note',
+        cancelEditBtn: 'Cancel Edit',
+        saveChangesBtn: 'Save Changes',
+        addToGalleryBtn: 'Add to Gallery',
+        artworkRemoved: 'Artwork removed from catalog.',
+        artworkUpdated: 'Artwork updated.',
+        artworkAdded: 'New artwork published locally.',
+        imageLoaded: 'Image loaded for instant preview.',
+        imageError: 'Could not read the selected image file.',
+        themeLabel: 'Curated Gallery Accent Theme',
+        themeLapis: 'Deep Lapis',
+        themeForest: 'Forest Ink',
+        themeUmber: 'Bronze Umber',
+        themeCinnabar: 'Venetian Cinnabar',
+        siteTitleLabel: 'Website / Artist Title',
+        siteEmailLabel: 'Contact Email',
+        uploadAvatarLabel: 'Upload New Artist Avatar',
+        avatarUrlLabel: 'Or Avatar Image Path / URL',
+        heroKickerLabel: 'Hero Kicker',
+        heroHeadingLabel: 'Hero Heading',
+        heroSubtitleLabel: 'Hero Subtitle',
+        aboutHeadingLabel: 'About Me Heading',
+        aboutLeadLabel: 'About Me Pull Quote',
+        aboutParagraphsLabel: 'About Me Paragraphs (Separate paragraphs with a blank line)',
+        locationLabel: 'Location',
+        studioHoursLabel: 'Viewings & Shipping',
+        formspreeLabel: 'Formspree Endpoint URL (Optional)',
+        showCoursesLabel: 'Digital Courses Shop Category',
+        coursesHiddenOpt: 'Hidden (Paintings Only)',
+        coursesVisibleOpt: 'Visible in Gallery & Shop',
+        featuredPaintingLabel: 'Hero Featured Painting',
+        localChangesNote: 'Changes apply immediately in your browser.',
+        saveContentBtn: 'Save Site Content & Theme',
+        contentSaved: 'Site content and appearance updated.',
+        avatarLoaded: 'Avatar loaded — click Save to apply.',
+        embeddedVideos: 'Embedded Videos',
+        newVideoBtn: '+ New Video',
+        addVideoHeading: 'Add YouTube Video',
+        editVideoHeading: 'Edit Video',
+        videoTitleLabel: 'Video Title',
+        videoCategoryLabel: 'Category',
+        videoDurationLabel: 'Duration',
+        videoDateLabel: 'Date',
+        videoYoutubeLabel: 'YouTube URL or Video ID',
+        videoDescLabel: 'Description',
+        saveVideoBtn: 'Save Video',
+        addVideoBtn: 'Add Video',
+        videoRemoved: 'Video removed.',
+        videoUpdated: 'Video updated.',
+        videoAdded: 'Video added to Videos & Lessons.',
+        invalidYoutubeToast: 'Please enter a valid YouTube URL or 11-character Video ID.',
+        syncHeading: 'Publish Permanently to GitHub Pages',
+        syncBody: 'Live edits are saved automatically in localStorage for instant previewing. To make your changes visible to every visitor on GitHub Pages, download the updated gallery-data.json file below and replace the file in your GitHub repository.',
+        syncStatusLabel: 'Status:',
+        syncStatusLocal: 'Unsynced local edits active in this browser',
+        syncStatusRepo: 'Matching repository gallery-data.json',
+        downloadJsonBtn: 'Download Updated Site Data (JSON)',
+        importJsonBtn: 'Import gallery-data.json',
+        resetLocalBtn: 'Reset Local Edits',
+        downloadedToast: 'Downloaded gallery-data.json — commit it to your GitHub repo to publish.',
+        importedToast: 'Imported gallery-data.json successfully.',
+        invalidJsonToast: 'Invalid gallery-data.json format.',
+        restoredToast: 'Restored default repository data.',
+        quotaToast: 'Storage quota reached. Use an image path/URL or download JSON.'
+      }
+    }
+  };
+
+  /* --------------------------------------------------------------------------
+     3. Embedded Trilingual Default Data (Mirrors gallery-data.json)
+     -------------------------------------------------------------------------- */
   const DEFAULT_DATA = {
     site: {
-      title: "Bara'ah Maya",
-      artistName: "Bara'ah Maya",
+      title: { cs: "Bara'ah Maya", ar: 'براءة مايا', en: "Bara'ah Maya" },
+      artistName: { cs: "Bara'ah Maya", ar: 'براءة مايا', en: "Bara'ah Maya" },
       avatarImage: './assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg',
-      heroKicker: 'Prague Atelier · Original Paintings & Mathematical Aesthetics',
-      heroHeading: 'Where Brushwork Meets Quiet Geometry',
-      heroSubtitle:
-        'Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light.',
-      heroCtaText: 'Explore the Gallery',
+      heroKicker: {
+        cs: 'Originální malby a matematická estetika',
+        ar: 'لوحات أصلية وجماليات الرياضيات',
+        en: 'Original Paintings & Mathematical Aesthetics'
+      },
+      heroHeading: {
+        cs: 'Kde se tah štětce setkává s tichou geometrií',
+        ar: 'حيث تلتقي ضربات الفرشاة بهدوء الهندسة',
+        en: 'Where Brushwork Meets Quiet Geometry'
+      },
+      heroSubtitle: {
+        cs: 'Originální olejomalby na přírodním lnu formované více než desetiletím výuky matematiky — zkoumající zlaté proporce, harmonickou rezonanci a hmatatelné světlo.',
+        ar: 'لوحات زيتية أصلية على الكتان الخام، صاغتها أكثر من عشر سنوات في تدريس الرياضيات — تستكشف النسب الذهبية، التناغم الموجي، والضوء الملموس.',
+        en: 'Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light.'
+      },
+      heroCtaText: { cs: 'Prozkoumat galerii', ar: 'استكشف المعرض', en: 'Explore the Gallery' },
       heroFeaturedId: 'art-01',
-      aboutHeading: "A Painter's Hand, a Mathematician's Eye",
-      aboutLead:
-        'Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room.',
-      aboutParagraphs: [
-        'I am a self-employed fine artist based in Prague, working primarily in oil, cold wax, and raw mineral pigments on hand-primed Belgian linen. Alongside my studio practice, I have spent over twelve years as a mathematics educator and lifelong student of geometry, calculus, and number theory.',
-        'To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.',
-        'Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition.'
-      ],
+      aboutHeading: {
+        cs: 'Ruka malířky, oko matematičky',
+        ar: 'يد فنانة، وعين عالمة رياضيات',
+        en: "A Painter's Hand, a Mathematician's Eye"
+      },
+      aboutLead: {
+        cs: 'Než se pigment vůbec dotkne syrového lnu, začíná každé plátno otázkou proporce — jak logaritmická spirála dýchá v impastovém horizontu nebo jak prvočíselné intervaly ztiší celý prostor.',
+        ar: 'قبل أن يلامس اللون نسيج الكتان الخام، تبدأ كل لوحة بسؤال عن التناسب — كيف يتنفس اللولب اللوغاريتمي وسط أفق غني بالملمس، وكيف تمنح فواصل الأعداد الأولية سكوناً للمكان.',
+        en: 'Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room.'
+      },
+      aboutParagraphs: {
+        cs: [
+          'Jsem nezávislá výtvarnice tvořící především olejem, studeným voskem a přírodními minerálními pigmenty na ručně šepsovaném belgickém lnu. Vedle ateliérové tvorby se více než dvanáct let věnuji výuce matematiky a studiu geometrie, matematické analýzy a teorie čísel.',
+          'Malba a matematika jsou pro mě dvěma jazyky pro vnímání skrytého řádu. Ve výuce pomáhám studentům vidět důkazy jako vizuální příběhy; v ateliéru nechávám expresivní strukturu špachtle zjemňovat přesnost kružnic, vlnové interference a mnohostěnného světla.',
+          'Každý originální obraz odchází z ateliéru signovaný, ošetřený ochranným lakem a doplněný podepsaným certifikátem pravosti s poznámkou o geometrické konstrukci kompozice.'
+        ],
+        ar: [
+          'أنا فنانة تشكيلية مستقلة أعمل أساساً بالألوان الزيتية والشمع البارد والأصباغ المعدنية الطبيعية على الكتان البلجيكي المُجهّز يدوياً. وإلى جانب عملي في المرسم، أمضيت أكثر من اثني عشر عاماً في تدريس الرياضيات ودراسة الهندسة والتفاضل والتكامل ونظرية الأعداد.',
+          'بالنسبة لي، الرسم والرياضيات لغتان توأمتان لإدراك النظام الخفي في العالم. في قاعة الدرس، أساعد الطلاب على رؤية البراهين كقصص بصرية؛ وفي المرسم، أترك الملمس الغني لسكين الرسم يُليّن صرامة الأقواس الهندسية وتداخل الموجات وضوء المجسمات.',
+          'تغادر كل لوحة أصلية المرسم موقّعة ومحمية بطبقة ورنيش أرشيفية، ومرفقة بشهادة أصالة موقّعة توثّق البنية الهندسية التي قامت عليها اللوحة.'
+        ],
+        en: [
+          'I am a self-employed fine artist working primarily in oil, cold wax, and raw mineral pigments on hand-primed Belgian linen. Alongside my studio practice, I have spent over twelve years as a mathematics educator and lifelong student of geometry, calculus, and number theory.',
+          'To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.',
+          'Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition.'
+        ]
+      },
       contactEmail: 'studio@baraahmaya.art',
-      contactLocation: 'Vinohrady, Prague · Czech Republic',
-      studioHours: 'Visits by private appointment · Worldwide insured crate shipping',
+      contactLocation: {
+        cs: 'Praha · Česká republika',
+        ar: 'براغ · جمهورية التشيك',
+        en: 'Prague · Czech Republic'
+      },
+      studioHours: {
+        cs: 'Návštěvy po předchozí domluvě · Pojištěná přeprava v dřevěných bednách po celém světě',
+        ar: 'الزيارات بموعد مسبق · شحن مؤمّن في صناديق خشبية إلى جميع أنحاء العالم',
+        en: 'Visits by private appointment · Worldwide insured crate shipping'
+      },
+      defaultLanguage: 'cs',
       currencyDefault: 'CZK',
       exchangeRateEurToCzk: 25,
       accentTheme: 'lapis',
@@ -59,9 +913,13 @@
         id: 'art-01',
         catalogNo: 'No. 01',
         type: 'painting',
-        title: 'Golden Solstice Study',
+        title: { cs: 'Studie zlatého slunovratu', ar: 'دراسة الانقلاب الذهبي', en: 'Golden Solstice Study' },
         year: '2026',
-        medium: 'Oil, burnt ochre pigment & 23k gold leaf on raw linen',
+        medium: {
+          cs: 'Olej, pálený okr a 23k plátkové zlato na surovém lnu',
+          ar: 'ألوان زيتية، صبغة المغرة المحروقة وورق ذهب عيار ٢٣ على كتان خام',
+          en: 'Oil, burnt ochre pigment & 23k gold leaf on raw linen'
+        },
         dimensions: '90 × 68 cm',
         priceCZK: 28500,
         priceEUR: 1140,
@@ -69,18 +927,33 @@
         featured: true,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_golden_solstice_1798605364486.jpg',
-        mathNote: 'Constructed on nested φ = (1 + √5)/2 divisions with hand-burnished logarithmic arcs.',
-        story:
-          'Painted across six weeks of winter morning light, Golden Solstice Study balances raw, unprimed linen fibers against sweeping impasto strokes of Prussian blue and warm burnt sienna. A delicate 23-karat gold leaf spiral anchors the lower-right horizon, recalling how natural erosion and mathematical proportion converge at equilibrium.',
-        shippingNote: 'Ships stretched and wired in a custom wooden art crate with full transit insurance.'
+        mathNote: {
+          cs: 'Konstruováno na vnořených děleních φ = (1 + √5)/2 s ručně hlazenými logaritmickými oblouky.',
+          ar: 'بُنيت اللوحة على تقسيمات النسبة الذهبية φ = (1 + √5)/2 مع أقواس لوغاريتمية مذهّبة يدوياً.',
+          en: 'Constructed on nested φ = (1 + √5)/2 divisions with hand-burnished logarithmic arcs.'
+        },
+        story: {
+          cs: 'Malováno během šesti týdnů zimního ranního světla. Studie zlatého slunovratu vyvažuje surová vlákna nešepsovaného lnu proti rozmáchlým impastovým tahům pruské modři a teplé pálené sieny. Jemná spirála z 23karátového zlata ukotvuje pravý dolní horizont a připomíná, jak se přírodní eroze a matematická proporce setkávají v rovnováze.',
+          ar: 'رُسمت على مدى ستة أسابيع في ضوء الصباح الشتوي، وتوازن «دراسة الانقلاب الذهبي» بين ألياف الكتان الخام وضربات كثيفة من الأزرق البروسي والمغرة الدافئة. يرسّخ لولب دقيق من ورق الذهب عيار ٢٣ الأفق السفلي الأيمن، مستحضراً التقاء التآكل الطبيعي بالتناسب الرياضي في لحظة اتزان.',
+          en: 'Painted across six weeks of winter morning light, Golden Solstice Study balances raw, unprimed linen fibers against sweeping impasto strokes of Prussian blue and warm burnt sienna. A delicate 23-karat gold leaf spiral anchors the lower-right horizon, recalling how natural erosion and mathematical proportion converge at equilibrium.'
+        },
+        shippingNote: {
+          cs: 'Zasíláno napnuté na rámu v zakázkové dřevěné přepravní bedně s plným pojištěním.',
+          ar: 'تُشحن مشدودة وجاهزة للتعليق داخل صندوق خشبي مخصص مع تأمين شامل أثناء النقل.',
+          en: 'Ships stretched and wired in a custom wooden art crate with full transit insurance.'
+        }
       },
       {
         id: 'art-02',
         catalogNo: 'No. 02',
         type: 'painting',
-        title: 'Lapis Harmonics II',
+        title: { cs: 'Lapisové harmonie II', ar: 'تناغمات اللازورد ٢', en: 'Lapis Harmonics II' },
         year: '2026',
-        medium: 'Oil & cold wax medium on gessoed birch panel',
+        medium: {
+          cs: 'Olej a studený vosk na šepsované březové desce',
+          ar: 'ألوان زيتية وشمع بارد على لوح خشب بتولا مُجهّز',
+          en: 'Oil & cold wax medium on gessoed birch panel'
+        },
         dimensions: '60 × 80 cm',
         priceCZK: 22000,
         priceEUR: 880,
@@ -88,18 +961,33 @@
         featured: false,
         aspectRatio: '3:4',
         image: './src/assets/images/painting_lapis_harmonics_1798605364732.jpg',
-        mathNote: 'Incised chalk-white curves trace superposed sine waves y = sin(kx) + ½sin(2kx).',
-        story:
-          'Inspired by Fourier series and evening light across blue stone facades, this vertical panel layers twelve translucent glazes of ultramarine, indigo, and warm parchment ivory. Fine standing-wave lines were drawn directly into damp cold wax with an etching needle, catching subtle side light from every viewing angle.',
-        shippingNote: 'Ready to hang on recessed birch cradle; shipped in archival foam-lined art packaging.'
+        mathNote: {
+          cs: 'Ryté křídově bílé křivky sledují superpozici sinusových vln y = sin(kx) + ½sin(2kx).',
+          ar: 'الخطوط البيضاء المحفورة تتبع تراكب موجات الجيب y = sin(kx) + ½sin(2kx).',
+          en: 'Incised chalk-white curves trace superposed sine waves y = sin(kx) + ½sin(2kx).'
+        },
+        story: {
+          cs: 'Inspirováno Fourierovými řadami a večerním světlem na modrošedých kamenných fasádách. Tato vertikální deska vrství dvanáct průsvitných lazur ultramarínu, indiga a teplé pergamenové slonoviny.',
+          ar: 'استلهمت هذه اللوحة العمودية من متسلسلات فورييه وضوء المساء على الواجهات الحجرية الزرقاء، حيث تتراكب اثنتا عشرة طبقة شفافة من اللازورد والنيلي والعاج الدافئ.',
+          en: 'Inspired by Fourier series and evening light across blue stone facades, this vertical panel layers twelve translucent glazes of ultramarine, indigo, and warm parchment ivory.'
+        },
+        shippingNote: {
+          cs: 'Připraveno k zavěšení na zapuštěném březovém rámu; zasíláno v archivním ochranném obalu.',
+          ar: 'جاهزة للتعليق على إطار خشبي غائر؛ تُشحن في تغليف أرشيفي مبطّن.',
+          en: 'Ready to hang on recessed birch cradle; shipped in archival foam-lined art packaging.'
+        }
       },
       {
         id: 'art-03',
         catalogNo: 'No. 03',
         type: 'painting',
-        title: 'Bohemian Polyhedra',
+        title: { cs: 'České mnohostěny', ar: 'متعددات السطوح البوهيمية', en: 'Bohemian Polyhedra' },
         year: '2025',
-        medium: 'Oil on hand-primed Belgian linen',
+        medium: {
+          cs: 'Olej na ručně šepsovaném belgickém lnu',
+          ar: 'ألوان زيتية على كتان بلجيكي مُجهّز يدوياً',
+          en: 'Oil on hand-primed Belgian linen'
+        },
         dimensions: '75 × 56 cm',
         priceCZK: 24800,
         priceEUR: 990,
@@ -107,18 +995,33 @@
         featured: false,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_bohemian_polyhedra_1798605367469.jpg',
-        mathNote: 'A quiet dialogue between the regular icosahedron (V − E + F = 2), sphere, and proportional divider.',
-        story:
-          "A contemporary nod to Renaissance studio still lifes, Bohemian Polyhedra gathers three objects from my teaching desk—a hand-blown Bohemian glass icosahedron, a warm alabaster sphere, and my grandfather's brass proportional divider—resting on fractured limestone beside an open afternoon window.",
-        shippingNote: 'Ships stretched on museum-grade kiln-dried pine bars with Certificate of Authenticity.'
+        mathNote: {
+          cs: 'Tichý dialog mezi pravidelným dvacetistěnem (V − E + F = 2), koulí a proporčním kružítkem.',
+          ar: 'حوار هادئ بين المجسم العشريني المنتظم (V − E + F = 2) والكرة والفرجار النسبي النحاسي.',
+          en: 'A quiet dialogue between the regular icosahedron (V − E + F = 2), sphere, and proportional divider.'
+        },
+        story: {
+          cs: 'Současná pocta renesančním zátiším z ateliéru. České mnohostěny shromažďují tři předměty z mého učitelského stolu — ručně foukaný český skleněný dvacetistěn, teplou alabastrovou kouli a mosazné proporční kružítko.',
+          ar: 'تحية معاصرة لطبيعة المراسم الصامتة في عصر النهضة، تجمع اللوحة ثلاثة أشياء من مكتب التدريس الخاص بي: مجسم عشريني من الزجاج البوهيمي، وكرة من المرمر الدافئ، وفرجار نسبي نحاسي عتيق.',
+          en: 'A contemporary nod to Renaissance studio still lifes, Bohemian Polyhedra gathers three objects from my teaching desk—a hand-blown Bohemian glass icosahedron, a warm alabaster sphere, and a brass proportional divider.'
+        },
+        shippingNote: {
+          cs: 'Zasíláno napnuté na muzejních klínových lištách s certifikátem pravosti.',
+          ar: 'تُشحن مشدودة على إطار خشبي متحفي مع شهادة أصالة موقّعة.',
+          en: 'Ships stretched on museum-grade kiln-dried pine bars with Certificate of Authenticity.'
+        }
       },
       {
         id: 'art-04',
         catalogNo: 'No. 04',
         type: 'painting',
-        title: "Euler's Nocturne",
+        title: { cs: 'Eulerovo nokturno', ar: 'ليلية أويلر', en: "Euler's Nocturne" },
         year: '2025',
-        medium: 'Oil on unstretched archival linen (mounted on panel)',
+        medium: {
+          cs: 'Olej na archivním lnu (kašírováno na desce)',
+          ar: 'ألوان زيتية على كتان أرشيفي مثبّت على لوح',
+          en: 'Oil on unstretched archival linen (mounted on panel)'
+        },
         dimensions: '50 × 66 cm',
         priceCZK: 18500,
         priceEUR: 740,
@@ -126,18 +1029,33 @@
         featured: false,
         aspectRatio: '3:4',
         image: './src/assets/images/painting_euler_nocturne_1798605367092.jpg',
-        mathNote: 'Concentric nocturnal ripples echo periodic circular motion on the complex unit circle e^(iθ).',
-        story:
-          "Painted from sketches made along the Vltava at dusk, Euler's Nocturne meditates on quiet rotational symmetry. Deep indigo brushwork recedes into wooded silhouettes while thick, pale-gold impasto ripples catch a slender crescent moon in the center of the water.",
-        shippingNote: 'Private Collection, Vienna. Commissions in a related palette available upon request.'
+        mathNote: {
+          cs: 'Soustředné noční vlnky odrážejí periodický kruhový pohyb na komplexní jednotkové kružnici e^(iθ).',
+          ar: 'التموجات الدائرية المتراكزة تستحضر الحركة الدورية على دائرة الوحدة المركّبة e^(iθ).',
+          en: 'Concentric nocturnal ripples echo periodic circular motion on the complex unit circle e^(iθ).'
+        },
+        story: {
+          cs: 'Namalováno podle soumrakových skic u řeky. Eulerovo nokturno rozjímá nad tichou rotační symetrií a zlatými vlnkami pod srpkem měsíce.',
+          ar: 'رُسمت من تخطيطات الغسق على ضفة النهر، وتتأمل «ليلية أويلر» سكون التماثل الدوراني وتموجات الضوء الذهبي تحت الهلال.',
+          en: "Painted from sketches made along the river at dusk, Euler's Nocturne meditates on quiet rotational symmetry and pale-gold ripples under a slender crescent moon."
+        },
+        shippingNote: {
+          cs: 'Soukromá sbírka, Vídeň. Zakázky v příbuzné barevnosti na vyžádání.',
+          ar: 'ضمن مجموعة خاصة في فيينا. يمكن طلب أعمال مخصصة بروح لونية مشابهة.',
+          en: 'Private Collection, Vienna. Commissions in a related palette available upon request.'
+        }
       },
       {
         id: 'art-05',
         catalogNo: 'No. 05',
         type: 'painting',
-        title: 'Tessellation Botanica',
+        title: { cs: 'Botanická teselace', ar: 'تبليط نباتي', en: 'Tessellation Botanica' },
         year: '2026',
-        medium: 'Oil glaze, raw umber & archival graphite on raw linen',
+        medium: {
+          cs: 'Olejová lazura, přírodní umbra a archivní grafit na surovém lnu',
+          ar: 'طبقات زيتية شفافة وأومبر طبيعي وغرافيت أرشيفي على كتان خام',
+          en: 'Oil glaze, raw umber & archival graphite on raw linen'
+        },
         dimensions: '80 × 60 cm',
         priceCZK: 21200,
         priceEUR: 850,
@@ -145,18 +1063,33 @@
         featured: false,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_tessellation_botanica_1798605366025.jpg',
-        mathNote: 'Phyllotaxis spiral divergence angle ≈ 137.5° paired with equiangular chamber growth.',
-        story:
-          'Botanical growth follows quiet mathematical economy. In Tessellation Botanica, I left the initial compass-and-straightedge graphite construction lines visible beneath translucent washes of forest sage, raw umber, and muted bronze—revealing the invisible scaffolding shared by a wild teasel head and a chambered nautilus.',
-        shippingNote: 'Sealed with matte UV archival varnish; ships worldwide with tracked courier.'
+        mathNote: {
+          cs: 'Fylotaxní úhel rozbíhavosti spirály ≈ 137,5° ve spojení s rovnoramenným růstem komůrek loděnky.',
+          ar: 'زاوية التباعد الحلزوني النباتي ≈ ١٣٧٫٥° مقترنة بنمو حجرات النوتيلوس اللوغاريتمي.',
+          en: 'Phyllotaxis spiral divergence angle ≈ 137.5° paired with equiangular chamber growth.'
+        },
+        story: {
+          cs: 'Botanický růst se řídí tichou matematickou úsporností. Původní konstrukční čáry tužkou a kružítkem zůstávají viditelné pod lazurami šalvějové zeleně, umbry a bronzu.',
+          ar: 'يتّبع النمو النباتي اقتصاداً رياضياً هادئاً، حيث تبقى خطوط الإنشاء الهندسي بالقلم الرصاص والفرجار مرئية تحت الطبقات الشفافة من الأخضر المريمي والبرونز.',
+          en: 'Botanical growth follows quiet mathematical economy. Initial compass-and-straightedge graphite construction lines remain visible beneath washes of forest sage, raw umber, and bronze.'
+        },
+        shippingNote: {
+          cs: 'Ošetřeno matným UV archivním lakem; celosvětová sledovaná přeprava.',
+          ar: 'محمية بورنيش أرشيفي غير لامع مقاوم للأشعة؛ شحن دولي مع رقم تتبّع.',
+          en: 'Sealed with matte UV archival varnish; ships worldwide with tracked courier.'
+        }
       },
       {
         id: 'art-06',
         catalogNo: 'No. 06',
         type: 'painting',
-        title: 'Prime Horizons',
+        title: { cs: 'Prvočíselné horizonty', ar: 'آفاق الأعداد الأولية', en: 'Prime Horizons' },
         year: '2025',
-        medium: 'Heavy impasto oil on raw linen canvas',
+        medium: {
+          cs: 'Silné olejové impasto špachtlí na surovém lnu',
+          ar: 'ألوان زيتية كثيفة بسكين الرسم على كتان خام',
+          en: 'Heavy impasto oil on raw linen canvas'
+        },
         dimensions: '70 × 70 cm',
         priceCZK: 19600,
         priceEUR: 785,
@@ -164,104 +1097,171 @@
         featured: false,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_prime_horizons_1798605367325.jpg',
-        mathNote: 'Vertical and horizontal column widths correspond proportionally to the sequence 2, 3, 5, 7, 11.',
-        story:
-          'Built strictly with wide steel palette knives, Prime Horizons translates the irregular yet deeply balanced rhythm of prime numbers into warm architectural slabs of Venetian red, slate indigo, travertine cream, and raw sienna. Every edge retains physical ridges that cast subtle micro-shadows across the canvas.',
-        shippingNote: 'Ready to hang unframed or in a natural oak floater frame upon request.'
+        mathNote: {
+          cs: 'Šířky svislých i vodorovných polí odpovídají proporcím posloupnosti prvočísel 2, 3, 5, 7, 11.',
+          ar: 'تتناسب أعراض الأعمدة الأفقية والرأسية مع متتالية الأعداد الأولية ٢، ٣، ٥، ٧، ١١.',
+          en: 'Vertical and horizontal column widths correspond proportionally to the sequence 2, 3, 5, 7, 11.'
+        },
+        story: {
+          cs: 'Vytvořeno výhradně širokými ocelovými špachtlemi. Prvočíselné horizonty převádějí rytmus prvočísel do teplých architektonických ploch benátské červeně, břidlicového indiga a sieny.',
+          ar: 'بُنيت اللوحة بالكامل باستخدام سكاكين الرسم الفولاذية العريضة لترجمة إيقاع الأعداد الأولية إلى كتل لونية دافئة من الأحمر البندقي والنيلي والترابي.',
+          en: 'Built strictly with wide steel palette knives, Prime Horizons translates the rhythm of prime numbers into warm architectural slabs of Venetian red, slate indigo, and raw sienna.'
+        },
+        shippingNote: {
+          cs: 'Připraveno k zavěšení bez rámu nebo na přání v dubovém stínovém rámu.',
+          ar: 'جاهزة للتعليق دون إطار أو داخل إطار بلوط طبيعي عائم حسب الطلب.',
+          en: 'Ready to hang unframed or in a natural oak floater frame upon request.'
+        }
       },
       {
         id: 'course-01',
         catalogNo: 'Course 01',
         type: 'course',
-        title: 'Geometry of Composition for Painters',
+        title: { cs: 'Geometrie kompozice pro malíře', ar: 'هندسة التكوين للرسامين', en: 'Geometry of Composition for Painters' },
         year: '2026',
-        medium: 'Self-paced Digital Video Course · 8 HD Lessons + PDF Worksheets',
-        dimensions: '4.5 hours total',
+        medium: {
+          cs: 'Online videokurz vlastním tempem · 8 HD lekcí + PDF pracovní listy',
+          ar: 'دورة فيديو رقمية ذاتية الوتيرة · ٨ دروس عالية الدقة + أوراق عمل PDF',
+          en: 'Self-paced Digital Video Course · 8 HD Lessons + PDF Worksheets'
+        },
+        dimensions: '4,5 hod.',
         priceCZK: 2400,
         priceEUR: 96,
         available: true,
         featured: false,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_golden_solstice_1798605364486.jpg',
-        mathNote: 'Covers golden rectangles, harmonic armatures, root-2 grids, and organic focal balance.',
-        story:
-          'A practical, studio-filmed course showing painters how to use classical geometric armatures without stiffening their brushwork. Includes downloadable transparent grid overlays, live oil-sketch demonstrations, and composition critiques.',
-        shippingNote: 'Instant digital access link delivered via email upon purchase.'
+        mathNote: {
+          cs: 'Zlaté obdélníky, harmonické osnovy, mřížky √2 a přirozená kompoziční rovnováha.',
+          ar: 'تغطي المستطيلات الذهبية والشبكات التوافقية وجذر ٢ والتوازن البصري العضوي.',
+          en: 'Covers golden rectangles, harmonic armatures, root-2 grids, and organic focal balance.'
+        },
+        story: {
+          cs: 'Praktický kurz natočený v ateliéru, který malířům ukazuje, jak využívat klasické geometrické osnovy bez ztráty uvolněnosti tahu.',
+          ar: 'دورة عملية مصوّرة في المرسم توضح للرسامين كيفية استخدام البنى الهندسية الكلاسيكية دون تقييد عفوية ضربات الفرشاة.',
+          en: 'A practical, studio-filmed course showing painters how to use classical geometric armatures without stiffening their brushwork.'
+        },
+        shippingNote: {
+          cs: 'Okamžitý digitální přístup doručený e-mailem po dokončení objednávky.',
+          ar: 'يُرسل رابط الوصول الرقمي الفوري عبر البريد الإلكتروني فور إتمام الطلب.',
+          en: 'Instant digital access link delivered via email upon purchase.'
+        }
       },
       {
         id: 'course-02',
         catalogNo: 'Course 02',
         type: 'course',
-        title: 'Visual Calculus & Mathematical Intuition',
+        title: { cs: 'Vizuální matematická analýza a intuice', ar: 'التفاضل والتكامل البصري والحدس الرياضي', en: 'Visual Calculus & Mathematical Intuition' },
         year: '2026',
-        medium: 'Digital Lesson Series · 10 Illustrated Lectures + Problem Guide',
-        dimensions: '6 hours total',
+        medium: {
+          cs: 'Digitální série lekcí · 10 ilustrovaných přednášek + průvodce příklady',
+          ar: 'سلسلة دروس رقمية · ١٠ محاضرات مصوّرة + دليل تمارين',
+          en: 'Digital Lesson Series · 10 Illustrated Lectures + Problem Guide'
+        },
+        dimensions: '6 hod.',
         priceCZK: 1950,
         priceEUR: 78,
         available: true,
         featured: false,
         aspectRatio: '4:3',
         image: './src/assets/images/painting_lapis_harmonics_1798605364732.jpg',
-        mathNote: 'Limits, derivatives, integrals, and Fourier waves taught through hand-drawn visual geometry.',
-        story:
-          'Designed for curious adults, high school students, and creative minds who want to truly understand why calculus works rather than memorize formulas. Every concept is drawn visually from first principles.',
-        shippingNote: 'Instant digital access link delivered via email upon purchase.'
+        mathNote: {
+          cs: 'Limity, derivace, integrály a Fourierovy vlny vysvětlené pomocí ručně kreslené geometrie.',
+          ar: 'النهايات والمشتقات والتكاملات وموجات فورييه مشروحة بالرسم الهندسي اليدوي.',
+          en: 'Limits, derivatives, integrals, and Fourier waves taught through hand-drawn visual geometry.'
+        },
+        story: {
+          cs: 'Určeno zvídavým studentům i tvořivým dospělým, kteří chtějí skutečně pochopit, proč diferenciální a integrální počet funguje.',
+          ar: 'مُصمّمة للطلاب الفضوليين والعقول المبدعة الراغبة في فهم جوهر التفاضل والتكامل بصرياً بدلاً من حفظ القوانين الصماء.',
+          en: 'Designed for curious adults, high school students, and creative minds who want to truly understand why calculus works.'
+        },
+        shippingNote: {
+          cs: 'Okamžitý digitální přístup doručený e-mailem po dokončení objednávky.',
+          ar: 'يُرسل رابط الوصول الرقمي الفوري عبر البريد الإلكتروني فور إتمام الطلب.',
+          en: 'Instant digital access link delivered via email upon purchase.'
+        }
       }
     ],
     videos: [
       {
         id: 'vid-01',
-        title: 'Laying Gold Leaf Along a Fibonacci Spiral on Raw Linen',
+        title: {
+          cs: 'Nanášení plátkového zlata podél Fibonacciho spirály na surový len',
+          ar: 'تذهيب لولب فيبوناتشي بورق الذهب على الكتان الخام',
+          en: 'Laying Gold Leaf Along a Fibonacci Spiral on Raw Linen'
+        },
         category: 'Painting Process',
         duration: '12:18',
-        date: 'March 2026',
+        date: { cs: 'Březen 2026', ar: 'مارس ٢٠٢٦', en: 'March 2026' },
         youtubeId: 'M7lc1UVf-VE',
-        description:
-          'A quiet studio time-lapse and commentary showing how I prime raw Belgian linen, map compass arcs in charcoal, and apply 23k gold leaf over textured burnt ochre oil glazes.'
+        description: {
+          cs: 'Klidný časosběr z ateliéru s komentářem: jak šepsuji belgický len, rýsuji kružítkem oblouky uhlem a pokládám 23karátové zlato na strukturované lazury páleného okru.',
+          ar: 'فيلم هادئ من داخل المرسم مع شرح تفصيلي لطريقة تجهيز الكتان البلجيكي ورسم الأقواس بالفحم ووضع ورق الذهب عيار ٢٣ فوق طبقات الزيت.',
+          en: 'A quiet studio time-lapse and commentary showing how I prime raw Belgian linen, map compass arcs in charcoal, and apply 23k gold leaf over textured burnt ochre oil glazes.'
+        }
       },
       {
         id: 'vid-02',
-        title: "Why Euler's Identity Feels Like a Painting",
+        title: {
+          cs: 'Proč Eulerova identita působí jako obraz',
+          ar: 'لماذا تشبه متطابقة أويلر لوحة فنية',
+          en: "Why Euler's Identity Feels Like a Painting"
+        },
         category: 'Math Concepts',
         duration: '14:45',
-        date: 'February 2026',
+        date: { cs: 'Únor 2026', ar: 'فبراير ٢٠٢٦', en: 'February 2026' },
         youtubeId: 'mvmuCPvRoWQ',
-        description:
-          'An intuitive visual walk through e^(iπ) + 1 = 0 using rotation, growth, and symmetry—drawn step by step on studio paper so every symbol becomes tangible.'
+        description: {
+          cs: 'Intuitivní vizuální průvodce rovnicí e^(iπ) + 1 = 0 skrze rotaci, růst a symetrii — kresleno krok za krokem na ateliérový papír.',
+          ar: 'رحلة بصرية بديهية في معادلة e^(iπ) + 1 = 0 عبر الدوران والنمو والتماثل، مرسومة خطوة بخطوة على ورق المرسم.',
+          en: 'An intuitive visual walk through e^(iπ) + 1 = 0 using rotation, growth, and symmetry—drawn step by step on studio paper so every symbol becomes tangible.'
+        }
       },
       {
         id: 'vid-03',
-        title: 'Mixing Cold Wax & Ultramarine Glazes for Atmospheric Depth',
+        title: {
+          cs: 'Míchání studeného vosku a ultramarínových lazur pro hloubku prostoru',
+          ar: 'مزج الشمع البارد وطبقات اللازورد لخلق عمق بصري',
+          en: 'Mixing Cold Wax & Ultramarine Glazes for Atmospheric Depth'
+        },
         category: 'Painting Process',
         duration: '09:52',
-        date: 'January 2026',
+        date: { cs: 'Leden 2026', ar: 'يناير ٢٠٢٦', en: 'January 2026' },
         youtubeId: 'aqz-KE-bpKQ',
-        description:
-          'How cold wax medium transforms oil pigment into a luminous, matte surface ideal for incising fine geometric lines and standing-wave textures.'
+        description: {
+          cs: 'Jak médium studeného vosku proměňuje olejový pigment v zářivý matný povrch ideální pro rytí jemných geometrických linií a vlnových struktur.',
+          ar: 'كيف يحوّل وسيط الشمع البارد الصبغة الزيتية إلى سطح مخملي مضيء مثالي لحفر الخطوط الهندسية الدقيقة.',
+          en: 'How cold wax medium transforms oil pigment into a luminous, matte surface ideal for incising fine geometric lines and standing-wave textures.'
+        }
       }
     ]
   };
 
   /* --------------------------------------------------------------------------
-     2. Application State
+     4. Application State
      -------------------------------------------------------------------------- */
   const state = {
+    lang: 'cs', // Czech default
     data: cloneDeep(DEFAULT_DATA),
     hasLocalOverride: false,
     currency: 'CZK',
     activeFilter: 'all',
     activeVideoFilter: 'all',
     cart: [],
-    openWindows: new Map(), // productId -> windowState
+    openWindows: new Map(),
     topZIndex: 62,
     adminTab: 'artworks',
+    adminEditLang: 'cs',
     editingProductId: null,
     editingVideoId: null,
-    pendingDeleteId: null
+    pendingDeleteId: null,
+    productDraft: null,
+    contentDraft: null,
+    videoDraft: null
   };
 
   /* --------------------------------------------------------------------------
-     3. Utility Helpers
+     5. Localization & Translation Helpers
      -------------------------------------------------------------------------- */
   function cloneDeep(obj) {
     return JSON.parse(JSON.stringify(obj));
@@ -276,12 +1276,192 @@
       .replace(/'/g, '&#39;');
   }
 
+  /** Lookup UI dictionary key, e.g., t('gallery.heading') */
+  function t(path, vars) {
+    const dict = UI_STRINGS[state.lang] || UI_STRINGS.cs;
+    const parts = path.split('.');
+    let cur = dict;
+    for (const part of parts) {
+      if (cur && Object.prototype.hasOwnProperty.call(cur, part)) {
+        cur = cur[part];
+      } else {
+        cur = null;
+        break;
+      }
+    }
+    if (cur == null) {
+      // Fallback to Czech, then English
+      let fb = UI_STRINGS.cs;
+      for (const part of parts) fb = fb && fb[part];
+      cur = fb != null ? fb : path;
+    }
+    if (typeof cur === 'string' && vars) {
+      return cur.replace(/\{(\w+)\}/g, (_, k) => (vars[k] != null ? String(vars[k]) : ''));
+    }
+    return cur;
+  }
+
+  /** Resolve a localized data field ({ cs, ar, en } or plain string) */
+  function loc(value, lang) {
+    const target = lang || state.lang;
+    if (value == null) return '';
+    if (typeof value === 'string') return value;
+    if (Array.isArray(value)) return value;
+    if (typeof value === 'object') {
+      return value[target] || value.cs || value.en || value.ar || '';
+    }
+    return String(value);
+  }
+
+  /** Ensure a value is normalized to { cs, ar, en } */
+  function toLocalizedObj(value, fallback) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      return {
+        cs: value.cs || '',
+        ar: value.ar || '',
+        en: value.en || ''
+      };
+    }
+    const str = typeof value === 'string' ? value : fallback || '';
+    return { cs: str, ar: str, en: str };
+  }
+
+  function toLocalizedParagraphs(value) {
+    if (value && typeof value === 'object' && !Array.isArray(value)) {
+      return {
+        cs: Array.isArray(value.cs) ? value.cs : [],
+        ar: Array.isArray(value.ar) ? value.ar : [],
+        en: Array.isArray(value.en) ? value.en : []
+      };
+    }
+    const arr = Array.isArray(value) ? value : [];
+    return { cs: arr.slice(), ar: arr.slice(), en: arr.slice() };
+  }
+
+  function translateVideoCategoryLabel(cat) {
+    if (cat === 'Painting Process') return t('videos.catPainting');
+    if (cat === 'Math Concepts') return t('videos.catMath');
+    if (cat === 'Studio Notes') return t('videos.catStudio');
+    return cat || '';
+  }
+
+  /**
+   * Client-side auto-translator for Admin CMS item insertion/replacement.
+   * Uses MyMemory public CORS endpoint (works directly on static GitHub Pages)
+   * with a resilient fine-art/math glossary fallback if offline.
+   */
+  const GLOSSARY_FALLBACK = {
+    'cs->en': [
+      ['olej na plátně', 'oil on canvas'],
+      ['olej na lnu', 'oil on linen'],
+      ['studený vosk', 'cold wax'],
+      ['plátkové zlato', 'gold leaf'],
+      ['zlatý řez', 'golden ratio'],
+      ['spirála', 'spiral'],
+      ['obraz', 'painting'],
+      ['k dispozici', 'available'],
+      ['prodáno', 'sold']
+    ],
+    'cs->ar': [
+      ['olej na plátně', 'ألوان زيتية على قماش'],
+      ['olej na lnu', 'ألوان زيتية على كتان'],
+      ['studený vosk', 'شمع بارد'],
+      ['plátkové zlato', 'ورق ذهب'],
+      ['zlatý řez', 'النسبة الذهبية'],
+      ['spirála', 'لولب'],
+      ['obraz', 'لوحة'],
+      ['k dispozici', 'متاح'],
+      ['prodáno', 'مباع']
+    ],
+    'en->cs': [
+      ['oil on canvas', 'olej na plátně'],
+      ['oil on linen', 'olej na lnu'],
+      ['cold wax', 'studený vosk'],
+      ['gold leaf', 'plátkové zlato'],
+      ['golden ratio', 'zlatý řez'],
+      ['spiral', 'spirála'],
+      ['painting', 'obraz']
+    ],
+    'en->ar': [
+      ['oil on canvas', 'ألوان زيتية على قماش'],
+      ['oil on linen', 'ألوان زيتية على كتان'],
+      ['cold wax', 'شمع بارد'],
+      ['gold leaf', 'ورق ذهب'],
+      ['golden ratio', 'النسبة الذهبية'],
+      ['spiral', 'لولب'],
+      ['painting', 'لوحة']
+    ],
+    'ar->cs': [
+      ['ألوان زيتية على قماش', 'olej na plátně'],
+      ['ألوان زيتية على كتان', 'olej na lnu'],
+      ['شمع بارد', 'studený vosk'],
+      ['ورق ذهب', 'plátkové zlato'],
+      ['النسبة الذهبية', 'zlatý řez'],
+      ['لوحة', 'obraz']
+    ],
+    'ar->en': [
+      ['ألوان زيتية على قماش', 'oil on canvas'],
+      ['ألوان زيتية على كتان', 'oil on linen'],
+      ['شمع بارد', 'cold wax'],
+      ['ورق ذهب', 'gold leaf'],
+      ['النسبة الذهبية', 'golden ratio'],
+      ['لوحة', 'painting']
+    ]
+  };
+
+  function applyOfflineGlossary(text, fromLang, toLang) {
+    let out = text;
+    const pairs = GLOSSARY_FALLBACK[`${fromLang}->${toLang}`] || [];
+    for (const [src, dst] of pairs) {
+      out = out.replace(new RegExp(src.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), dst);
+    }
+    return out;
+  }
+
+  async function translateText(text, fromLang, toLang) {
+    const trimmed = String(text || '').trim();
+    if (!trimmed || fromLang === toLang) return { text: trimmed, online: true };
+
+    // Split long multi-paragraph strings so URL stays within safe query length
+    const chunks = trimmed.split(/\n\n+/);
+    const translatedChunks = [];
+    let allOnline = true;
+
+    for (const chunk of chunks) {
+      const piece = chunk.slice(0, 480);
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(piece)}&langpair=${fromLang}|${toLang}`;
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5500);
+        const resp = await fetch(url, { signal: controller.signal });
+        clearTimeout(timer);
+        if (resp.ok) {
+          const json = await resp.json();
+          const candidate = json && json.responseData && json.responseData.translatedText;
+          if (candidate && typeof candidate === 'string' && !/MYMEMORY WARNING/i.test(candidate)) {
+            translatedChunks.push(candidate);
+            continue;
+          }
+        }
+        allOnline = false;
+        translatedChunks.push(applyOfflineGlossary(chunk, fromLang, toLang));
+      } catch (_) {
+        allOnline = false;
+        translatedChunks.push(applyOfflineGlossary(chunk, fromLang, toLang));
+      }
+    }
+
+    return { text: translatedChunks.join('\n\n'), online: allOnline };
+  }
+
   function formatMoney(amount, currency) {
     const num = Math.round(Number(amount) || 0);
+    const locale = state.lang === 'ar' ? 'ar-EG' : state.lang === 'en' ? 'en-IE' : 'cs-CZ';
     if (currency === 'EUR') {
-      return `€${num.toLocaleString('en-IE')}`;
+      return `€${num.toLocaleString(locale)}`;
     }
-    return `${num.toLocaleString('cs-CZ')} Kč`;
+    const czkLabel = state.lang === 'ar' ? 'كرونة' : 'Kč';
+    return `${num.toLocaleString(locale)} ${czkLabel}`;
   }
 
   function getProductPrice(product, currency) {
@@ -310,14 +1490,13 @@
       el.style.opacity = '0';
       el.style.transition = 'opacity 180ms ease';
       setTimeout(() => el.remove(), 200);
-    }, 2600);
+    }, 3000);
   }
 
   /* --------------------------------------------------------------------------
-     4. Data Persistence (gallery-data.json + localStorage CMS-lite)
+     6. Data Loading & Persistence
      -------------------------------------------------------------------------- */
   async function loadSiteData() {
-    // 1. Check localStorage first so live Admin edits persist immediately
     try {
       const saved = localStorage.getItem(STORAGE_DATA_KEY);
       if (saved) {
@@ -327,11 +1506,8 @@
           state.hasLocalOverride = true;
         }
       }
-    } catch (_) {
-      // Ignore malformed localStorage
-    }
+    } catch (_) {}
 
-    // 2. If no localStorage override, fetch ./gallery-data.json (works on GitHub Pages)
     if (!state.hasLocalOverride && window.location.protocol.startsWith('http')) {
       try {
         const resp = await fetch('./gallery-data.json', { cache: 'no-cache' });
@@ -341,12 +1517,20 @@
             state.data = normalizeData(json);
           }
         }
-      } catch (_) {
-        // Gracefully keep embedded DEFAULT_DATA
-      }
+      } catch (_) {}
     }
 
-    // 3. Restore currency & cart
+    // Default strictly to Czech ('cs') unless user explicitly chose another language
+    try {
+      const savedLang = localStorage.getItem(STORAGE_LANG_KEY);
+      state.lang = SUPPORTED_LANGS.includes(savedLang)
+        ? savedLang
+        : state.data.site.defaultLanguage || 'cs';
+    } catch (_) {
+      state.lang = 'cs';
+    }
+    state.adminEditLang = state.lang;
+
     try {
       const savedCurrency = localStorage.getItem(STORAGE_CURRENCY_KEY);
       state.currency = savedCurrency === 'EUR' || savedCurrency === 'CZK'
@@ -367,8 +1551,9 @@
   }
 
   function normalizeData(raw) {
+    const mergedSite = Object.assign({}, DEFAULT_DATA.site, raw.site || {});
     return {
-      site: Object.assign({}, DEFAULT_DATA.site, raw.site || {}),
+      site: mergedSite,
       products: Array.isArray(raw.products) ? raw.products : cloneDeep(DEFAULT_DATA.products),
       videos: Array.isArray(raw.videos) ? raw.videos : cloneDeep(DEFAULT_DATA.videos)
     };
@@ -379,8 +1564,8 @@
       localStorage.setItem(STORAGE_DATA_KEY, JSON.stringify(state.data));
       state.hasLocalOverride = true;
       return true;
-    } catch (err) {
-      showToast('Storage quota reached. Use an image path/URL or download JSON.');
+    } catch (_) {
+      showToast(t('admin.quotaToast'));
       return false;
     }
   }
@@ -388,26 +1573,62 @@
   function saveCart() {
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
-    } catch (_) {
-      // Ignore storage errors
+    } catch (_) {}
+  }
+
+  function setLanguage(lang) {
+    if (!SUPPORTED_LANGS.includes(lang)) return;
+    state.lang = lang;
+    try {
+      localStorage.setItem(STORAGE_LANG_KEY, lang);
+    } catch (_) {}
+    applyThemeAndSiteCopy();
+    refreshOpenLightboxWindows();
+    if (document.getElementById('adminModal')?.classList.contains('is-open')) {
+      renderAdminTab();
     }
   }
 
   /* --------------------------------------------------------------------------
-     5. Hydrate Theme, Copy, Hero, About & Contact
+     7. Hydrate Language, Direction (RTL/LTR), Theme & Static Copy
      -------------------------------------------------------------------------- */
   function applyThemeAndSiteCopy() {
     const s = state.data.site;
+    const isRtl = state.lang === 'ar';
+
+    document.documentElement.setAttribute('lang', state.lang);
+    document.documentElement.setAttribute('dir', isRtl ? 'rtl' : 'ltr');
     document.documentElement.setAttribute('data-theme', s.accentTheme || 'lapis');
 
+    // Sync language switcher active buttons
+    document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+      const active = btn.dataset.langSwitch === state.lang;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    // Hydrate all static UI strings
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      const val = t(key);
+      if (typeof val === 'string') el.textContent = val;
+    });
+
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      const val = t(key);
+      if (typeof val === 'string') el.setAttribute('placeholder', val);
+    });
+
+    const siteTitle = loc(s.title);
     document.querySelectorAll('[data-bind="site-title"]').forEach((el) => {
-      el.textContent = s.title;
+      el.textContent = siteTitle;
     });
 
     if (s.avatarImage) {
       document.querySelectorAll('[data-bind="artist-avatar"]').forEach((img) => {
         img.src = s.avatarImage;
-        img.alt = `Portrait of ${s.title}`;
+        img.alt = siteTitle;
       });
     }
 
@@ -415,15 +1636,15 @@
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
 
     if (document.body.dataset.page === 'home') {
-      document.title = `${s.title} — Original Paintings & Mathematical Aesthetics`;
-      setText('heroKicker', s.heroKicker);
-      setText('heroHeading', s.heroHeading);
-      setText('heroSubtitle', s.heroSubtitle);
-      setText('heroCtaBtn', s.heroCtaText || 'Explore the Gallery');
-      setText('aboutHeading', s.aboutHeading);
-      setText('aboutLead', s.aboutLead);
-      setText('contactLocationText', s.contactLocation);
-      setText('contactHoursText', s.studioHours);
+      document.title = `${siteTitle} — ${t('pageTitleHomeSuffix')}`;
+      setText('heroKicker', loc(s.heroKicker));
+      setText('heroHeading', loc(s.heroHeading));
+      setText('heroSubtitle', loc(s.heroSubtitle));
+      setText('heroCtaBtn', loc(s.heroCtaText));
+      setText('aboutHeading', loc(s.aboutHeading));
+      setText('aboutLead', loc(s.aboutLead));
+      setText('contactLocationText', loc(s.contactLocation));
+      setText('contactHoursText', loc(s.studioHours));
 
       const emailLink = document.getElementById('contactEmailLink');
       if (emailLink) {
@@ -431,14 +1652,17 @@
         emailLink.href = `mailto:${s.contactEmail}`;
       }
 
-      // About paragraphs
       const proseEl = document.getElementById('aboutProse');
       if (proseEl) {
-        const paragraphs = Array.isArray(s.aboutParagraphs) ? s.aboutParagraphs : [];
+        const parasObj = toLocalizedParagraphs(s.aboutParagraphs);
+        const paragraphs = parasObj[state.lang].length
+          ? parasObj[state.lang]
+          : parasObj.cs.length
+          ? parasObj.cs
+          : parasObj.en;
         proseEl.innerHTML = paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('');
       }
 
-      // Featured painting in Hero
       const featured =
         state.data.products.find((p) => p.id === s.heroFeaturedId) ||
         state.data.products.find((p) => p.featured && p.type === 'painting') ||
@@ -449,18 +1673,15 @@
         const heroImg = document.getElementById('heroFeaturedImg');
         if (heroImg) {
           heroImg.src = featured.image;
-          heroImg.alt = `${featured.title} — ${featured.medium}`;
+          heroImg.alt = `${loc(featured.title)} — ${loc(featured.medium)}`;
         }
-        setText('heroFeaturedTitle', featured.title);
+        setText('heroFeaturedTitle', loc(featured.title));
         setText('heroFeaturedDims', featured.dimensions);
         setText('heroFeaturedMeta', `${featured.catalogNo} · ${featured.year}`);
         const heroBtn = document.getElementById('heroFeaturedBtn');
-        if (heroBtn) {
-          heroBtn.dataset.productId = featured.id;
-        }
+        if (heroBtn) heroBtn.dataset.productId = featured.id;
       }
 
-      // Toggle Digital Courses filter button visibility
       const coursesBtn = document.getElementById('coursesFilterBtn');
       if (coursesBtn) {
         const hasCourses = state.data.products.some((p) => p.type === 'course');
@@ -475,7 +1696,7 @@
     }
 
     if (document.body.dataset.page === 'videos') {
-      document.title = `Videos & Lessons — ${s.title}`;
+      document.title = `${t('pageTitleVideosPrefix')} — ${siteTitle}`;
       renderVideos();
     }
 
@@ -496,7 +1717,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     6. Interactive Paintings Gallery & Shop Rendering
+     8. Paintings Gallery & Shop Rendering
      -------------------------------------------------------------------------- */
   function renderGallery() {
     const grid = document.getElementById('artworkGrid');
@@ -512,53 +1733,52 @@
     });
 
     if (items.length === 0) {
-      grid.innerHTML = `
-        <div class="empty-state">
-          <p>No artworks match this filter yet.</p>
-        </div>
-      `;
+      grid.innerHTML = `<div class="empty-state"><p>${escapeHtml(t('gallery.empty'))}</p></div>`;
       return;
     }
 
     grid.innerHTML = items
       .map((item) => {
+        const title = loc(item.title);
+        const medium = loc(item.medium);
         const priceFormatted = formatMoney(getProductPrice(item, state.currency), state.currency);
-        const statusText = item.type === 'course'
-          ? 'Digital Course'
-          : item.available
-          ? 'Available'
-          : 'Sold';
+        const statusText =
+          item.type === 'course'
+            ? t('gallery.statusCourse')
+            : item.available
+            ? t('gallery.statusAvailable')
+            : t('gallery.statusSold');
         const statusClass = item.available ? 'status-available-text' : 'status-sold-text';
         const inCart = state.cart.some((c) => c.id === item.id);
         const actionLabel = !item.available
-          ? 'Inquire'
+          ? t('gallery.inquire')
           : inCart && item.type === 'painting'
-          ? 'In Cart'
-          : 'Add to Cart';
+          ? t('gallery.inCart')
+          : t('gallery.addToCart');
 
         return `
           <article class="artwork-card" data-product-id="${escapeHtml(item.id)}">
-            <div class="artwork-frame" data-open-lightbox="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="Open ${escapeHtml(item.title)} in floating inspection window">
+            <div class="artwork-frame" data-open-lightbox="${escapeHtml(item.id)}" tabindex="0" role="button" aria-label="${escapeHtml(title)}">
               <div class="artwork-fallback" aria-hidden="true">
                 <span class="mono" style="font-size:0.75rem;">${escapeHtml(item.catalogNo)}</span>
-                <span class="artwork-fallback-title">${escapeHtml(item.title)}</span>
+                <span class="artwork-fallback-title">${escapeHtml(title)}</span>
               </div>
               <img
                 class="artwork-img"
                 src="${escapeHtml(item.image)}"
-                alt="${escapeHtml(item.title)} — ${escapeHtml(item.medium)}"
+                alt="${escapeHtml(title)} — ${escapeHtml(medium)}"
                 loading="lazy"
                 referrerpolicy="no-referrer"
                 onerror="this.style.display='none'"
               />
               <div class="artwork-hover-overlay">
                 <div class="overlay-top-meta">
-                  <span class="overlay-title">${escapeHtml(item.title)}</span>
+                  <span class="overlay-title">${escapeHtml(title)}</span>
                   <span class="overlay-price">${escapeHtml(priceFormatted)}</span>
                 </div>
                 <div class="overlay-actions">
                   <button type="button" class="overlay-btn" data-open-lightbox="${escapeHtml(item.id)}">
-                    View Details
+                    ${escapeHtml(t('gallery.viewDetails'))}
                   </button>
                   <button
                     type="button"
@@ -582,14 +1802,14 @@
               </div>
               <div class="artwork-title-row">
                 <button type="button" class="artwork-title-btn" data-open-lightbox="${escapeHtml(item.id)}">
-                  ${escapeHtml(item.title)}
+                  ${escapeHtml(title)}
                 </button>
                 <span class="artwork-price">${escapeHtml(priceFormatted)}</span>
               </div>
-              <p class="artwork-medium">${escapeHtml(item.medium)}</p>
+              <p class="artwork-medium">${escapeHtml(medium)}</p>
               <div class="artwork-mobile-actions">
                 <button type="button" class="btn btn-secondary btn-sm" style="flex:1;" data-open-lightbox="${escapeHtml(item.id)}">
-                  Inspect
+                  ${escapeHtml(t('gallery.inspect'))}
                 </button>
                 <button
                   type="button"
@@ -609,19 +1829,128 @@
   }
 
   /* --------------------------------------------------------------------------
-     7. Movable, Scalable Multi-Window Floating Lightbox
-     Supports: Drag by titlebar, Resize corners/edges, Zoom +/-/wheel + Pan,
-     Reset, Maximize/Restore, Multiple simultaneous windows, Mobile adaptation
+     9. Movable, Scalable Multi-Window Floating Lightbox
      -------------------------------------------------------------------------- */
+  function buildLightboxInnerHtml(product) {
+    const title = loc(product.title);
+    const medium = loc(product.medium);
+    const story = loc(product.story);
+    const mathNote = loc(product.mathNote);
+    const shippingNote = loc(product.shippingNote);
+    const primaryCurrency = state.currency;
+    const secondaryCurrency = primaryCurrency === 'CZK' ? 'EUR' : 'CZK';
+    const primaryPrice = formatMoney(getProductPrice(product, primaryCurrency), primaryCurrency);
+    const secondaryPrice = formatMoney(getProductPrice(product, secondaryCurrency), secondaryCurrency);
+    const typeLabel = product.type === 'course' ? t('gallery.typeCourse') : t('gallery.typePainting');
+
+    return `
+      <header class="lightbox-titlebar" data-drag-handle>
+        <div class="lightbox-titlebar-left">
+          <span class="lightbox-win-cat">${escapeHtml(product.catalogNo)}</span>
+          <span class="lightbox-win-title">${escapeHtml(title)}</span>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="win-ctrl-btn" data-win-action="reset">${escapeHtml(t('lightbox.reset'))}</button>
+          <button type="button" class="win-ctrl-btn" data-win-action="maximize" title="${escapeHtml(t('lightbox.maximizeTitle'))}">&#9723;</button>
+          <button type="button" class="win-ctrl-btn win-ctrl-close" data-win-action="close" aria-label="${escapeHtml(t('lightbox.closeLabel'))}">&times;</button>
+        </div>
+      </header>
+
+      <div class="lightbox-body">
+        <div class="lightbox-canvas-pane" data-canvas-pane>
+          <img
+            class="lightbox-zoom-img"
+            src="${escapeHtml(product.image)}"
+            alt="${escapeHtml(title)}"
+            referrerpolicy="no-referrer"
+            draggable="false"
+          />
+          <div class="lightbox-zoom-bar" role="group">
+            <button type="button" class="win-ctrl-btn" data-zoom="out" aria-label="-">&minus;</button>
+            <span class="zoom-readout" data-zoom-readout>100%</span>
+            <button type="button" class="win-ctrl-btn" data-zoom="in" aria-label="+">+</button>
+            <button type="button" class="win-ctrl-btn" data-zoom="reset">1:1</button>
+          </div>
+        </div>
+
+        <div class="lightbox-info-pane">
+          <div>
+            <div class="artwork-meta-line" style="margin-bottom:0.35rem;">
+              <span class="mono">${escapeHtml(product.catalogNo)}</span>
+              <span aria-hidden="true">·</span>
+              <span>${escapeHtml(typeLabel)}</span>
+              <span aria-hidden="true">·</span>
+              <span class="${product.available ? 'status-available-text' : 'status-sold-text'}">
+                ${escapeHtml(product.available ? t('gallery.statusAvailable') : t('gallery.statusSold'))}
+              </span>
+            </div>
+            <h3 class="lightbox-artwork-heading">${escapeHtml(title)}</h3>
+          </div>
+
+          <dl class="lightbox-meta-list">
+            <div class="lightbox-meta-item">
+              <dt>${escapeHtml(t('lightbox.year'))}</dt>
+              <dd class="mono">${escapeHtml(product.year || '—')}</dd>
+            </div>
+            <div class="lightbox-meta-item">
+              <dt>${escapeHtml(product.type === 'course' ? t('lightbox.duration') : t('lightbox.dimensions'))}</dt>
+              <dd class="mono">${escapeHtml(product.dimensions || '—')}</dd>
+            </div>
+            <div class="lightbox-meta-item">
+              <dt>${escapeHtml(t('lightbox.medium'))}</dt>
+              <dd>${escapeHtml(medium || '—')}</dd>
+            </div>
+          </dl>
+
+          <p class="lightbox-story">${escapeHtml(story)}</p>
+
+          ${
+            mathNote
+              ? `<div class="lightbox-math-note">
+                   <strong>${escapeHtml(t('lightbox.mathNoteHeading'))}</strong>
+                   <span>${escapeHtml(mathNote)}</span>
+                 </div>`
+              : ''
+          }
+
+          ${
+            shippingNote
+              ? `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0;">${escapeHtml(shippingNote)}</p>`
+              : ''
+          }
+
+          <div class="lightbox-purchase-bar">
+            <div class="lightbox-price-line">
+              <span class="lightbox-price-primary">${escapeHtml(primaryPrice)}</span>
+              <span class="lightbox-price-secondary">${escapeHtml(secondaryPrice)}</span>
+            </div>
+            ${
+              product.available
+                ? `<button type="button" class="btn btn-primary" data-win-add-cart="${escapeHtml(product.id)}">
+                     ${escapeHtml(t('gallery.addToCart'))}
+                   </button>`
+                : `<button type="button" class="btn btn-secondary" data-win-inquire="${escapeHtml(product.id)}">
+                     ${escapeHtml(t('lightbox.soldInquire'))}
+                   </button>`
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="resize-handle resize-handle-e" data-resize="e" aria-hidden="true"></div>
+      <div class="resize-handle resize-handle-s" data-resize="s" aria-hidden="true"></div>
+      <div class="resize-handle resize-handle-sw" data-resize="sw" aria-hidden="true"></div>
+      <div class="resize-handle resize-handle-se" data-resize="se" aria-hidden="true"></div>
+    `;
+  }
+
   function openLightboxWindow(productId) {
     const product = state.data.products.find((p) => p.id === productId);
     const stage = document.getElementById('lightboxStage');
     if (!product || !stage) return;
 
-    // If window is already open, focus it and pulse gently
     if (state.openWindows.has(productId)) {
-      const existing = state.openWindows.get(productId);
-      focusWindow(existing.el);
+      focusWindow(state.openWindows.get(productId).el);
       return;
     }
 
@@ -646,118 +1975,13 @@
     const winEl = document.createElement('section');
     winEl.className = 'lightbox-window';
     winEl.setAttribute('role', 'dialog');
-    winEl.setAttribute('aria-label', `${product.title} inspection window`);
+    winEl.setAttribute('aria-label', loc(product.title));
     winEl.dataset.productId = product.id;
     winEl.style.left = `${defaultLeft}px`;
     winEl.style.top = `${defaultTop}px`;
     winEl.style.width = `${defaultWidth}px`;
     winEl.style.height = `${defaultHeight}px`;
-
-    const primaryCurrency = state.currency;
-    const secondaryCurrency = primaryCurrency === 'CZK' ? 'EUR' : 'CZK';
-    const primaryPrice = formatMoney(getProductPrice(product, primaryCurrency), primaryCurrency);
-    const secondaryPrice = formatMoney(getProductPrice(product, secondaryCurrency), secondaryCurrency);
-    const typeLabel = product.type === 'course' ? 'Digital Course' : 'Original Painting';
-
-    winEl.innerHTML = `
-      <header class="lightbox-titlebar" data-drag-handle>
-        <div class="lightbox-titlebar-left">
-          <span class="lightbox-win-cat">${escapeHtml(product.catalogNo)}</span>
-          <span class="lightbox-win-title">${escapeHtml(product.title)}</span>
-        </div>
-        <div class="lightbox-controls">
-          <button type="button" class="win-ctrl-btn" data-win-action="reset" title="Reset size & zoom">Reset</button>
-          <button type="button" class="win-ctrl-btn" data-win-action="maximize" title="Maximize / Restore">&#9723;</button>
-          <button type="button" class="win-ctrl-btn win-ctrl-close" data-win-action="close" aria-label="Close window">&times;</button>
-        </div>
-      </header>
-
-      <div class="lightbox-body">
-        <div class="lightbox-canvas-pane" data-canvas-pane>
-          <img
-            class="lightbox-zoom-img"
-            src="${escapeHtml(product.image)}"
-            alt="${escapeHtml(product.title)}"
-            referrerpolicy="no-referrer"
-            draggable="false"
-          />
-          <div class="lightbox-zoom-bar" role="group" aria-label="Artwork zoom controls">
-            <button type="button" class="win-ctrl-btn" data-zoom="out" aria-label="Zoom out">&minus;</button>
-            <span class="zoom-readout" data-zoom-readout>100%</span>
-            <button type="button" class="win-ctrl-btn" data-zoom="in" aria-label="Zoom in">+</button>
-            <button type="button" class="win-ctrl-btn" data-zoom="reset" title="Reset zoom to 100%">1:1</button>
-          </div>
-        </div>
-
-        <div class="lightbox-info-pane">
-          <div>
-            <div class="artwork-meta-line" style="margin-bottom:0.35rem;">
-              <span class="mono">${escapeHtml(product.catalogNo)}</span>
-              <span aria-hidden="true">·</span>
-              <span>${escapeHtml(typeLabel)}</span>
-              <span aria-hidden="true">·</span>
-              <span class="${product.available ? 'status-available-text' : 'status-sold-text'}">
-                ${product.available ? 'Available' : 'Sold'}
-              </span>
-            </div>
-            <h3 class="lightbox-artwork-heading">${escapeHtml(product.title)}</h3>
-          </div>
-
-          <dl class="lightbox-meta-list">
-            <div class="lightbox-meta-item">
-              <dt>Year</dt>
-              <dd class="mono">${escapeHtml(product.year || '—')}</dd>
-            </div>
-            <div class="lightbox-meta-item">
-              <dt>${product.type === 'course' ? 'Duration' : 'Dimensions'}</dt>
-              <dd class="mono">${escapeHtml(product.dimensions || '—')}</dd>
-            </div>
-            <div class="lightbox-meta-item">
-              <dt>Medium</dt>
-              <dd>${escapeHtml(product.medium || '—')}</dd>
-            </div>
-          </dl>
-
-          <p class="lightbox-story">${escapeHtml(product.story || '')}</p>
-
-          ${
-            product.mathNote
-              ? `<div class="lightbox-math-note">
-                   <strong>Geometric &amp; Mathematical Note</strong>
-                   <span>${escapeHtml(product.mathNote)}</span>
-                 </div>`
-              : ''
-          }
-
-          ${
-            product.shippingNote
-              ? `<p style="font-size:0.82rem;color:var(--ink-muted);margin:0;">${escapeHtml(product.shippingNote)}</p>`
-              : ''
-          }
-
-          <div class="lightbox-purchase-bar">
-            <div class="lightbox-price-line">
-              <span class="lightbox-price-primary">${escapeHtml(primaryPrice)}</span>
-              <span class="lightbox-price-secondary">${escapeHtml(secondaryPrice)}</span>
-            </div>
-            ${
-              product.available
-                ? `<button type="button" class="btn btn-primary" data-win-add-cart="${escapeHtml(product.id)}">
-                     Add to Cart
-                   </button>`
-                : `<button type="button" class="btn btn-secondary" data-win-inquire="${escapeHtml(product.id)}">
-                     Sold — Inquire About Similar Work
-                   </button>`
-            }
-          </div>
-        </div>
-      </div>
-
-      <div class="resize-handle resize-handle-e" data-resize="e" aria-hidden="true"></div>
-      <div class="resize-handle resize-handle-s" data-resize="s" aria-hidden="true"></div>
-      <div class="resize-handle resize-handle-sw" data-resize="sw" aria-hidden="true"></div>
-      <div class="resize-handle resize-handle-se" data-resize="se" aria-hidden="true"></div>
-    `;
+    winEl.innerHTML = buildLightboxInnerHtml(product);
 
     const winState = {
       id: product.id,
@@ -772,6 +1996,26 @@
     state.openWindows.set(product.id, winState);
     focusWindow(winEl);
     wireLightboxInteractions(winState);
+  }
+
+  function refreshOpenLightboxWindows() {
+    state.openWindows.forEach((winState, id) => {
+      const product = state.data.products.find((p) => p.id === id);
+      if (!product) {
+        closeLightboxWindow(id);
+        return;
+      }
+      winState.el.innerHTML = buildLightboxInnerHtml(product);
+      wireLightboxInteractions(winState);
+      const zoomImg = winState.el.querySelector('.lightbox-zoom-img');
+      const zoomReadout = winState.el.querySelector('[data-zoom-readout]');
+      if (zoomImg) {
+        zoomImg.style.transform = `translate(${winState.panX}px, ${winState.panY}px) scale(${winState.zoom})`;
+      }
+      if (zoomReadout) {
+        zoomReadout.textContent = `${Math.round(winState.zoom * 100)}%`;
+      }
+    });
   }
 
   function focusWindow(winEl) {
@@ -809,69 +2053,79 @@
       applyZoomTransform(false);
     }
 
-    // Focus on pointerdown anywhere inside window
-    winEl.addEventListener('pointerdown', () => focusWindow(winEl));
+    if (!winEl.dataset.listenersAttached) {
+      winEl.dataset.listenersAttached = 'true';
+      winEl.addEventListener('pointerdown', () => focusWindow(winEl));
 
-    // Window header actions
-    winEl.addEventListener('click', (e) => {
-      const actionBtn = e.target.closest('[data-win-action]');
-      if (actionBtn) {
-        const action = actionBtn.dataset.winAction;
-        if (action === 'close') {
+      winEl.addEventListener('click', (e) => {
+        const actionBtn = e.target.closest('[data-win-action]');
+        if (actionBtn) {
+          const action = actionBtn.dataset.winAction;
+          if (action === 'close') closeLightboxWindow(winState.id);
+          else if (action === 'maximize') winEl.classList.toggle('is-maximized');
+          else if (action === 'reset') {
+            winEl.classList.remove('is-maximized');
+            winEl.style.left = `${winState.defaults.left}px`;
+            winEl.style.top = `${winState.defaults.top}px`;
+            winEl.style.width = `${winState.defaults.width}px`;
+            winEl.style.height = `${winState.defaults.height}px`;
+            winState.panX = 0;
+            winState.panY = 0;
+            winState.zoom = 1;
+            const img = winEl.querySelector('.lightbox-zoom-img');
+            const rd = winEl.querySelector('[data-zoom-readout]');
+            if (img) img.style.transform = 'translate(0px, 0px) scale(1)';
+            if (rd) rd.textContent = '100%';
+          }
+          return;
+        }
+
+        const zoomBtn = e.target.closest('[data-zoom]');
+        if (zoomBtn) {
+          const img = winEl.querySelector('.lightbox-zoom-img');
+          const rd = winEl.querySelector('[data-zoom-readout]');
+          const cp = winEl.querySelector('[data-canvas-pane]');
+          const dir = zoomBtn.dataset.zoom;
+          if (dir === 'in') winState.zoom = Math.min(4, Math.round((winState.zoom + 0.35) * 100) / 100);
+          else if (dir === 'out') winState.zoom = Math.max(1, Math.round((winState.zoom - 0.35) * 100) / 100);
+          else if (dir === 'reset') {
+            winState.zoom = 1;
+            winState.panX = 0;
+            winState.panY = 0;
+          }
+          if (winState.zoom <= 1) {
+            winState.panX = 0;
+            winState.panY = 0;
+          }
+          if (img) img.style.transform = `translate(${winState.panX}px, ${winState.panY}px) scale(${winState.zoom})`;
+          if (rd) rd.textContent = `${Math.round(winState.zoom * 100)}%`;
+          if (cp) cp.classList.toggle('is-pannable', winState.zoom > 1);
+          return;
+        }
+
+        const addCartBtn = e.target.closest('[data-win-add-cart]');
+        if (addCartBtn) {
+          addToCart(addCartBtn.dataset.winAddCart);
+          return;
+        }
+
+        const inquireBtn = e.target.closest('[data-win-inquire]');
+        if (inquireBtn) {
+          const prod = state.data.products.find((p) => p.id === inquireBtn.dataset.winInquire);
           closeLightboxWindow(winState.id);
-        } else if (action === 'maximize') {
-          winEl.classList.toggle('is-maximized');
-        } else if (action === 'reset') {
-          winEl.classList.remove('is-maximized');
-          winEl.style.left = `${winState.defaults.left}px`;
-          winEl.style.top = `${winState.defaults.top}px`;
-          winEl.style.width = `${winState.defaults.width}px`;
-          winEl.style.height = `${winState.defaults.height}px`;
-          winState.panX = 0;
-          winState.panY = 0;
-          setZoom(1);
+          prefillContactInquiry(prod);
         }
-        return;
-      }
+      });
+    }
 
-      const zoomBtn = e.target.closest('[data-zoom]');
-      if (zoomBtn) {
-        const dir = zoomBtn.dataset.zoom;
-        if (dir === 'in') setZoom(winState.zoom + 0.35);
-        else if (dir === 'out') setZoom(winState.zoom - 0.35);
-        else if (dir === 'reset') {
-          winState.panX = 0;
-          winState.panY = 0;
-          setZoom(1);
-        }
-        return;
-      }
-
-      const addCartBtn = e.target.closest('[data-win-add-cart]');
-      if (addCartBtn) {
-        addToCart(addCartBtn.dataset.winAddCart);
-        return;
-      }
-
-      const inquireBtn = e.target.closest('[data-win-inquire]');
-      if (inquireBtn) {
-        const prod = state.data.products.find((p) => p.id === inquireBtn.dataset.winInquire);
-        closeLightboxWindow(winState.id);
-        prefillContactInquiry(prod);
-      }
-    });
-
-    // Double-click titlebar to maximize/restore
     titlebar.addEventListener('dblclick', (e) => {
       if (e.target.closest('button')) return;
       winEl.classList.toggle('is-maximized');
     });
 
-    // Drag window by titlebar
     titlebar.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button') || window.innerWidth <= 768) return;
       if (winEl.classList.contains('is-maximized')) return;
-
       e.preventDefault();
       focusWindow(winEl);
       const startX = e.clientX;
@@ -879,24 +2133,19 @@
       const rect = winEl.getBoundingClientRect();
 
       function onMove(ev) {
-        const dx = ev.clientX - startX;
-        const dy = ev.clientY - startY;
-        const nextLeft = Math.max(-rect.width + 120, Math.min(window.innerWidth - 120, rect.left + dx));
-        const nextTop = Math.max(8, Math.min(window.innerHeight - 52, rect.top + dy));
+        const nextLeft = Math.max(-rect.width + 120, Math.min(window.innerWidth - 120, rect.left + (ev.clientX - startX)));
+        const nextTop = Math.max(8, Math.min(window.innerHeight - 52, rect.top + (ev.clientY - startY)));
         winEl.style.left = `${nextLeft}px`;
         winEl.style.top = `${nextTop}px`;
       }
-
       function onUp() {
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
       }
-
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
     });
 
-    // Smooth resize via edge & corner handles
     winEl.querySelectorAll('[data-resize]').forEach((handle) => {
       handle.addEventListener('pointerdown', (e) => {
         if (window.innerWidth <= 768) return;
@@ -915,45 +2164,36 @@
         function onMove(ev) {
           const dx = ev.clientX - startX;
           const dy = ev.clientY - startY;
-
           if (dir.includes('e')) {
-            const w = Math.max(minW, Math.min(window.innerWidth - rect.left - 12, rect.width + dx));
-            winEl.style.width = `${w}px`;
+            winEl.style.width = `${Math.max(minW, Math.min(window.innerWidth - rect.left - 12, rect.width + dx))}px`;
           }
           if (dir.includes('s')) {
-            const h = Math.max(minH, Math.min(window.innerHeight - rect.top - 12, rect.height + dy));
-            winEl.style.height = `${h}px`;
+            winEl.style.height = `${Math.max(minH, Math.min(window.innerHeight - rect.top - 12, rect.height + dy))}px`;
           }
           if (dir.includes('w')) {
-            const maxShrink = rect.width - minW;
-            const clampedDx = Math.min(maxShrink, Math.max(-rect.left + 12, dx));
+            const clampedDx = Math.min(rect.width - minW, Math.max(-rect.left + 12, dx));
             winEl.style.left = `${rect.left + clampedDx}px`;
             winEl.style.width = `${rect.width - clampedDx}px`;
           }
         }
-
         function onUp() {
           window.removeEventListener('pointermove', onMove);
           window.removeEventListener('pointerup', onUp);
         }
-
         window.addEventListener('pointermove', onMove);
         window.addEventListener('pointerup', onUp);
       });
     });
 
-    // Mouse-wheel zoom inside canvas pane
     canvasPane.addEventListener(
       'wheel',
       (e) => {
         e.preventDefault();
-        const delta = e.deltaY < 0 ? 0.25 : -0.25;
-        setZoom(winState.zoom + delta);
+        setZoom(winState.zoom + (e.deltaY < 0 ? 0.25 : -0.25));
       },
       { passive: false }
     );
 
-    // Click-drag pan when zoomed in > 100%
     canvasPane.addEventListener('pointerdown', (e) => {
       if (e.target.closest('.lightbox-zoom-bar') || winState.zoom <= 1) return;
       e.preventDefault();
@@ -968,13 +2208,11 @@
         winState.panY = Math.max(-limit, Math.min(limit, origPanY + (ev.clientY - startY)));
         applyZoomTransform(true);
       }
-
       function onUp() {
         applyZoomTransform(false);
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
       }
-
       window.addEventListener('pointermove', onMove);
       window.addEventListener('pointerup', onUp);
     });
@@ -985,10 +2223,12 @@
     const msg = document.getElementById('contactMessage');
     const section = document.getElementById('contact');
     if (product && msg) {
-      if (topic) topic.value = product.available ? 'Painting Acquisition' : 'Custom Commission';
-      msg.value = product.available
-        ? `Hello Bara'ah, I would like to inquire about "${product.title}" (${product.catalogNo}, ${product.dimensions}).`
-        : `Hello Bara'ah, I admired "${product.title}" (${product.catalogNo}) in your archive and would love to discuss a related commission.`;
+      if (topic) topic.value = product.available ? 'acquisition' : 'commission';
+      msg.value = t(product.available ? 'contact.prefillAvailable' : 'contact.prefillSold', {
+        title: loc(product.title),
+        catalogNo: product.catalogNo,
+        dimensions: product.dimensions
+      });
     }
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
@@ -997,7 +2237,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     8. Shopping Cart Drawer & Modular Checkout Engine
+     10. Shopping Cart Drawer & Modular handleCheckout
      -------------------------------------------------------------------------- */
   function addToCart(productId) {
     const product = state.data.products.find((p) => p.id === productId);
@@ -1006,7 +2246,7 @@
     const existing = state.cart.find((item) => item.id === productId);
     if (existing) {
       if (product.type === 'painting') {
-        showToast(`"${product.title}" is a 1/1 original and is already in your cart.`);
+        showToast(t('cart.alreadyInCart', { title: loc(product.title) }));
         openCartDrawer();
         return;
       }
@@ -1018,7 +2258,7 @@
     saveCart();
     renderCart();
     renderGallery();
-    showToast(`Added "${product.title}" to cart.`);
+    showToast(t('cart.addedToast', { title: loc(product.title) }));
     openCartDrawer();
   }
 
@@ -1028,13 +2268,9 @@
     const product = state.data.products.find((p) => p.id === productId);
     const nextQty = state.cart[idx].qty + delta;
 
-    if (nextQty <= 0) {
-      state.cart.splice(idx, 1);
-    } else if (product && product.type === 'painting') {
-      state.cart[idx].qty = 1;
-    } else {
-      state.cart[idx].qty = nextQty;
-    }
+    if (nextQty <= 0) state.cart.splice(idx, 1);
+    else if (product && product.type === 'painting') state.cart[idx].qty = 1;
+    else state.cart[idx].qty = nextQty;
 
     saveCart();
     renderCart();
@@ -1085,16 +2321,14 @@
     if (subtotalSecondaryEl) {
       subtotalSecondaryEl.textContent = `≈ ${formatMoney(secondaryCurrency === 'CZK' ? totalCZK : totalEUR, secondaryCurrency)}`;
     }
-    if (checkoutBtn) {
-      checkoutBtn.disabled = items.length === 0;
-    }
+    if (checkoutBtn) checkoutBtn.disabled = items.length === 0;
 
     if (!container) return;
     if (items.length === 0) {
       container.innerHTML = `
         <div style="text-align:center;padding:3rem 1rem;color:var(--ink-secondary);">
-          <p style="margin:0 0 0.5rem;font-family:var(--font-display);font-size:1.35rem;color:var(--ink-primary);">Your cart is currently empty</p>
-          <p style="margin:0;font-size:0.88rem;">Select an original painting from the gallery to reserve it for your collection.</p>
+          <p style="margin:0 0 0.5rem;font-family:var(--font-display);font-size:1.35rem;color:var(--ink-primary);">${escapeHtml(t('cart.emptyTitle'))}</p>
+          <p style="margin:0;font-size:0.88rem;">${escapeHtml(t('cart.emptyDesc'))}</p>
         </div>
       `;
       return;
@@ -1102,25 +2336,26 @@
 
     container.innerHTML = items
       .map(({ product, qty }) => {
+        const title = loc(product.title);
         const linePrice = formatMoney(getProductPrice(product, primaryCurrency) * qty, primaryCurrency);
         const isPainting = product.type === 'painting';
         return `
           <div class="cart-item">
-            <img class="cart-item-thumb" src="${escapeHtml(product.image)}" alt="${escapeHtml(product.title)}" referrerpolicy="no-referrer" />
+            <img class="cart-item-thumb" src="${escapeHtml(product.image)}" alt="${escapeHtml(title)}" referrerpolicy="no-referrer" />
             <div>
-              <h3 class="cart-item-title">${escapeHtml(product.title)}</h3>
+              <h3 class="cart-item-title">${escapeHtml(title)}</h3>
               <div class="cart-item-meta">
-                <span>${isPainting ? 'Physical Painting · 1/1 Original' : 'Digital Course'}</span>
+                <span>${escapeHtml(isPainting ? t('cart.physicalLabel') : t('cart.digitalLabel'))}</span>
                 <span aria-hidden="true"> · </span>
                 <span class="mono">${escapeHtml(linePrice)}</span>
               </div>
               <div class="cart-item-controls">
-                <div class="qty-stepper" aria-label="Quantity for ${escapeHtml(product.title)}">
-                  <button type="button" class="qty-btn" data-cart-dec="${escapeHtml(product.id)}" aria-label="Decrease quantity">&minus;</button>
+                <div class="qty-stepper">
+                  <button type="button" class="qty-btn" data-cart-dec="${escapeHtml(product.id)}" aria-label="-">&minus;</button>
                   <span class="qty-value">${qty}</span>
-                  <button type="button" class="qty-btn" data-cart-inc="${escapeHtml(product.id)}" ${isPainting ? 'disabled title="Original 1/1 painting"' : ''} aria-label="Increase quantity">+</button>
+                  <button type="button" class="qty-btn" data-cart-inc="${escapeHtml(product.id)}" ${isPainting ? 'disabled' : ''} aria-label="+">+</button>
                 </div>
-                <button type="button" class="remove-item-btn" data-cart-remove="${escapeHtml(product.id)}">Remove</button>
+                <button type="button" class="remove-item-btn" data-cart-remove="${escapeHtml(product.id)}">${escapeHtml(t('cart.remove'))}</button>
               </div>
             </div>
           </div>
@@ -1148,39 +2383,8 @@
   }
 
   /**
-   * ==========================================================================
-   * MODULAR PAYMENT INTEGRATION ENTRY POINT: handleCheckout(cartItems, customer)
-   *
-   * Currently simulates an instant Collector Order Confirmation & Email Inquiry
-   * so the website works immediately on static GitHub Pages.
-   *
-   * When ready to accept live online card/bank payments, plug in one of:
-   *
-   * OPTION A — Stripe Payment Links (Zero Backend, GitHub Pages Compatible):
-   *   Add a `stripePaymentLink` field to each artwork in gallery-data.json, or
-   *   call a serverless endpoint (Cloudflare Worker / Netlify Function / Vercel):
-   *   ```js
-   *   const res = await fetch('https://your-worker.example.com/create-checkout-session', {
-   *     method: 'POST',
-   *     headers: { 'Content-Type': 'application/json' },
-   *     body: JSON.stringify({ items: cartItems, currency: state.currency, customer })
-   *   });
-   *   const { checkoutUrl } = await res.json();
-   *   window.location.href = checkoutUrl;
-   *   ```
-   *
-   * OPTION B — PayPal Checkout (Client-Side JS SDK):
-   *   Include <script src="https://www.paypal.com/sdk/js?client-id=YOUR_ID&currency=EUR"></script>
-   *   and mount paypal.Buttons({ createOrder, onApprove }) inside #checkoutModalBody.
-   *
-   * OPTION C — Czech Payment Gateways (GoPay / Comgate):
-   *   POST `cartItems` + `customer` to a lightweight serverless function that signs
-   *   the GoPay/Comgate API request using your secret merchant key and returns
-   *   `gw_url` / `redirect`, then redirect the buyer:
-   *   ```js
-   *   window.location.href = gatewayResponse.redirectUrl;
-   *   ```
-   * ==========================================================================
+   * MODULAR PAYMENT INTEGRATION ENTRY POINT: handleCheckout(cartItems, customerData)
+   * Plug Stripe Payment Links, PayPal Checkout, or Czech GoPay/Comgate redirect here.
    */
   async function handleCheckout(cartItems, customerData) {
     const orderRef = `BM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
@@ -1188,10 +2392,10 @@
     const totalCZK = cartItems.reduce((s, item) => s + item.unitPriceCZK * item.qty, 0);
     const totalEUR = cartItems.reduce((s, item) => s + item.unitPriceEUR * item.qty, 0);
 
-    // Build clean order payload ready for any future payment API
-    const orderPayload = {
+    return {
       orderRef,
       createdAt: new Date().toISOString(),
+      lang: state.lang,
       currency,
       totalCZK,
       totalEUR,
@@ -1200,14 +2404,12 @@
         id: product.id,
         catalogNo: product.catalogNo,
         type: product.type,
-        title: product.title,
+        title: loc(product.title),
         qty,
         unitPriceCZK,
         unitPriceEUR
       }))
     };
-
-    return orderPayload;
   }
 
   function openCheckoutModal() {
@@ -1229,16 +2431,16 @@
 
     body.innerHTML = `
       <div>
-        <h3 style="margin:0 0 0.75rem;font-family:var(--font-display);font-size:1.3rem;">Order Summary</h3>
+        <h3 style="margin:0 0 0.75rem;font-family:var(--font-display);font-size:1.3rem;">${escapeHtml(t('checkout.summaryHeading'))}</h3>
         <ul class="checkout-summary-list">
           ${items
             .map(
               ({ product, qty }) => `
               <li>
                 <span>
-                  <strong>${escapeHtml(product.title)}</strong>
+                  <strong>${escapeHtml(loc(product.title))}</strong>
                   <span style="color:var(--ink-muted);font-size:0.82rem;">
-                    (${product.type === 'painting' ? 'Physical Original' : `Digital Course × ${qty}`})
+                    (${escapeHtml(product.type === 'painting' ? t('checkout.physicalShort') : `${t('checkout.digitalShort')} × ${qty}`)})
                   </span>
                 </span>
                 <span class="mono">${escapeHtml(formatMoney(getProductPrice(product, primaryCurrency) * qty, primaryCurrency))}</span>
@@ -1247,7 +2449,7 @@
             )
             .join('')}
           <li style="font-weight:600;">
-            <span>Estimated Total</span>
+            <span>${escapeHtml(t('checkout.estimatedTotal'))}</span>
             <span class="mono">${escapeHtml(formatMoney(totalPrimary, primaryCurrency))}</span>
           </li>
         </ul>
@@ -1256,12 +2458,12 @@
       <form id="checkoutForm">
         <div class="form-grid">
           <div class="form-field">
-            <label class="form-label" for="buyerName">Full Name</label>
-            <input class="form-input" id="buyerName" name="name" type="text" required placeholder="Jan Svoboda" />
+            <label class="form-label" for="buyerName">${escapeHtml(t('checkout.nameLabel'))}</label>
+            <input class="form-input" id="buyerName" name="name" type="text" required placeholder="${escapeHtml(t('checkout.namePlaceholder'))}" />
           </div>
           <div class="form-field">
-            <label class="form-label" for="buyerEmail">Email Address</label>
-            <input class="form-input" id="buyerEmail" name="email" type="email" required placeholder="jan@example.com" />
+            <label class="form-label" for="buyerEmail">${escapeHtml(t('checkout.emailLabel'))}</label>
+            <input class="form-input" id="buyerEmail" name="email" type="email" required placeholder="collector@example.com" />
           </div>
 
           ${
@@ -1269,24 +2471,24 @@
               ? `
                 <div class="form-field full-width">
                   <div class="shipping-notice-box">
-                    <strong>Physical Artwork Crating &amp; Insured Delivery:</strong> Original paintings ship stretched in custom wood crates from Prague. Exact courier quote and invoice are confirmed prior to dispatch.
+                    <strong>${escapeHtml(t('checkout.shippingNoticeTitle'))}</strong> ${escapeHtml(t('checkout.shippingNoticeBody'))}
                   </div>
                 </div>
                 <div class="form-field full-width">
-                  <label class="form-label" for="buyerAddress">Shipping Street Address</label>
-                  <input class="form-input" id="buyerAddress" name="address" type="text" required placeholder="Korunní 42" />
+                  <label class="form-label" for="buyerAddress">${escapeHtml(t('checkout.addressLabel'))}</label>
+                  <input class="form-input" id="buyerAddress" name="address" type="text" required placeholder="${escapeHtml(t('checkout.addressPlaceholder'))}" />
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="buyerCity">City &amp; Postal Code</label>
-                  <input class="form-input" id="buyerCity" name="city" type="text" required placeholder="120 00 Prague" />
+                  <label class="form-label" for="buyerCity">${escapeHtml(t('checkout.cityLabel'))}</label>
+                  <input class="form-input" id="buyerCity" name="city" type="text" required placeholder="${escapeHtml(t('checkout.cityPlaceholder'))}" />
                 </div>
                 <div class="form-field">
-                  <label class="form-label" for="buyerCountry">Country</label>
-                  <input class="form-input" id="buyerCountry" name="country" type="text" required value="Czech Republic" />
+                  <label class="form-label" for="buyerCountry">${escapeHtml(t('checkout.countryLabel'))}</label>
+                  <input class="form-input" id="buyerCountry" name="country" type="text" required value="${escapeHtml(t('checkout.countryDefault'))}" />
                 </div>
                 <div class="form-field full-width">
-                  <label class="form-label" for="buyerShippingNote">Framing or Delivery Notes (Optional)</label>
-                  <input class="form-input" id="buyerShippingNote" name="shippingNote" type="text" placeholder="e.g., Interested in oak floater frame or studio pickup" />
+                  <label class="form-label" for="buyerShippingNote">${escapeHtml(t('checkout.shippingNoteLabel'))}</label>
+                  <input class="form-input" id="buyerShippingNote" name="shippingNote" type="text" placeholder="${escapeHtml(t('checkout.shippingNotePlaceholder'))}" />
                 </div>
               `
               : ''
@@ -1297,7 +2499,7 @@
               ? `
                 <div class="form-field full-width">
                   <div class="shipping-notice-box">
-                    <strong>Digital Course Access:</strong> Course download &amp; streaming credentials will be sent directly to your email address above.
+                    <strong>${escapeHtml(t('checkout.digitalNoticeTitle'))}</strong> ${escapeHtml(t('checkout.digitalNoticeBody'))}
                   </div>
                 </div>
               `
@@ -1306,8 +2508,8 @@
         </div>
 
         <div class="form-footer">
-          <span class="form-note">Payment gateway stub active — submits an order reservation summary.</span>
-          <button type="submit" class="btn btn-primary">Confirm Order Reservation</button>
+          <span class="form-note">${escapeHtml(t('checkout.gatewayStubNote'))}</span>
+          <button type="submit" class="btn btn-primary">${escapeHtml(t('checkout.confirmBtn'))}</button>
         </div>
       </form>
     `;
@@ -1331,61 +2533,61 @@
 
       const order = await handleCheckout(items, customerData);
 
-      // Clear cart after simulated reservation
       state.cart = [];
       saveCart();
       renderCart();
       renderGallery();
 
+      const sl = t('checkout.summaryLines');
       const summaryPlain = [
-        `Order Reservation ${order.orderRef}`,
-        `Collector: ${customerData.name} (${customerData.email})`,
-        customerData.address
-          ? `Shipping: ${customerData.address}, ${customerData.city}, ${customerData.country}`
-          : '',
-        customerData.shippingNote ? `Note: ${customerData.shippingNote}` : '',
+        `${sl.header} ${order.orderRef}`,
+        `${sl.collector}: ${customerData.name} (${customerData.email})`,
+        customerData.address ? `${sl.shipping}: ${customerData.address}, ${customerData.city}, ${customerData.country}` : '',
+        customerData.shippingNote ? `${sl.note}: ${customerData.shippingNote}` : '',
         '',
-        'Selected Works:',
+        sl.selectedWorks,
         ...order.items.map(
-          (it) => `- ${it.title} (${it.catalogNo}) × ${it.qty} — ${formatMoney(order.currency === 'CZK' ? it.unitPriceCZK * it.qty : it.unitPriceEUR * it.qty, order.currency)}`
+          (it) =>
+            `- ${it.title} (${it.catalogNo}) × ${it.qty} — ${formatMoney(
+              order.currency === 'CZK' ? it.unitPriceCZK * it.qty : it.unitPriceEUR * it.qty,
+              order.currency
+            )}`
         ),
         '',
-        `Total: ${formatMoney(order.currency === 'CZK' ? order.totalCZK : order.totalEUR, order.currency)}`
+        `${sl.total}: ${formatMoney(order.currency === 'CZK' ? order.totalCZK : order.totalEUR, order.currency)}`
       ]
         .filter(Boolean)
         .join('\n');
 
       const mailtoHref = `mailto:${encodeURIComponent(state.data.site.contactEmail)}?subject=${encodeURIComponent(
-        `Order Reservation ${order.orderRef} — ${state.data.site.title}`
+        `${sl.header} ${order.orderRef} — ${loc(state.data.site.title)}`
       )}&body=${encodeURIComponent(summaryPlain)}`;
 
       body.innerHTML = `
         <div class="confirmation-box">
-          <div class="confirmation-ref">Reference ${escapeHtml(order.orderRef)}</div>
-          <h3 style="margin:0;font-family:var(--font-display);font-size:1.65rem;">Thank You, ${escapeHtml(customerData.name)}</h3>
-          <p style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">
-            Your reservation summary has been prepared. Because this studio storefront runs statically before connecting Stripe, PayPal, or GoPay, please send the pre-filled inquiry email below (or copy the summary) so I can finalize insured shipping and payment details personally.
-          </p>
+          <div class="confirmation-ref">${escapeHtml(t('checkout.refPrefix'))} ${escapeHtml(order.orderRef)}</div>
+          <h3 style="margin:0;font-family:var(--font-display);font-size:1.65rem;">${escapeHtml(t('checkout.thankYou', { name: customerData.name }))}</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">${escapeHtml(t('checkout.confirmationBody'))}</p>
           <pre style="margin:0;padding:1rem;background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:4px;font-family:var(--font-mono);font-size:0.78rem;white-space:pre-wrap;overflow-x:auto;">${escapeHtml(summaryPlain)}</pre>
           <div class="sync-actions">
-            <a class="btn btn-primary" href="${mailtoHref}">Send Order Inquiry via Email</a>
-            <button type="button" class="btn btn-secondary" id="copyOrderSummaryBtn">Copy Summary</button>
-            <button type="button" class="btn btn-ghost" data-close-modal="checkoutModal">Close</button>
+            <a class="btn btn-primary" href="${mailtoHref}">${escapeHtml(t('checkout.sendEmailBtn'))}</a>
+            <button type="button" class="btn btn-secondary" id="copyOrderSummaryBtn">${escapeHtml(t('checkout.copySummaryBtn'))}</button>
+            <button type="button" class="btn btn-ghost" data-close-modal="checkoutModal">${escapeHtml(t('checkout.closeBtn'))}</button>
           </div>
         </div>
       `;
 
       document.getElementById('copyOrderSummaryBtn')?.addEventListener('click', () => {
         navigator.clipboard?.writeText(summaryPlain).then(
-          () => showToast('Order summary copied to clipboard.'),
-          () => showToast('Select and copy the summary text above.')
+          () => showToast(t('checkout.copiedToast')),
+          () => showToast(t('checkout.copyFallbackToast'))
         );
       });
     });
   }
 
   /* --------------------------------------------------------------------------
-     9. Videos & Lessons Page (videos.html)
+     11. Videos & Lessons Page (videos.html)
      -------------------------------------------------------------------------- */
   function renderVideos() {
     const grid = document.getElementById('videoGrid');
@@ -1397,17 +2599,16 @@
     });
 
     if (videos.length === 0) {
-      grid.innerHTML = `
-        <div class="empty-state">
-          <p>No videos in this category yet. Add new YouTube embeds anytime from the Admin dashboard.</p>
-        </div>
-      `;
+      grid.innerHTML = `<div class="empty-state"><p>${escapeHtml(t('videos.empty'))}</p></div>`;
       return;
     }
 
     grid.innerHTML = videos
       .map((video) => {
         const safeId = extractYouTubeId(video.youtubeId);
+        const title = loc(video.title);
+        const desc = loc(video.description);
+        const dateStr = loc(video.date);
         return `
           <article class="video-card">
             <div class="video-embed-wrap">
@@ -1415,24 +2616,24 @@
                 safeId
                   ? `<iframe
                        src="https://www.youtube-nocookie.com/embed/${escapeHtml(safeId)}?rel=0"
-                       title="${escapeHtml(video.title)}"
+                       title="${escapeHtml(title)}"
                        loading="lazy"
                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                        allowfullscreen
                      ></iframe>`
-                  : `<div class="artwork-fallback"><span>Invalid YouTube Video ID</span></div>`
+                  : `<div class="artwork-fallback"><span>${escapeHtml(t('videos.invalidYoutube'))}</span></div>`
               }
             </div>
             <div class="video-card-body">
               <div class="artwork-meta-line">
-                <span>${escapeHtml(video.category || 'Studio')}</span>
+                <span>${escapeHtml(translateVideoCategoryLabel(video.category))}</span>
                 <span aria-hidden="true">·</span>
                 <span class="mono">${escapeHtml(video.duration || '')}</span>
                 <span aria-hidden="true">·</span>
-                <span>${escapeHtml(video.date || '')}</span>
+                <span>${escapeHtml(dateStr)}</span>
               </div>
-              <h2 class="video-card-title">${escapeHtml(video.title)}</h2>
-              <p class="video-card-desc">${escapeHtml(video.description || '')}</p>
+              <h2 class="video-card-title">${escapeHtml(title)}</h2>
+              <p class="video-card-desc">${escapeHtml(desc)}</p>
             </div>
           </article>
         `;
@@ -1441,7 +2642,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     10. Contact Form (Formspree / EmailJS Ready)
+     12. Contact Form
      -------------------------------------------------------------------------- */
   function wireContactForm() {
     const form = document.getElementById('contactForm');
@@ -1456,10 +2657,10 @@
       const endpoint = (state.data.site.formspreeEndpoint || '').trim();
       const name = String(fd.get('name') || '').trim();
       const email = String(fd.get('email') || '').trim();
-      const topic = String(fd.get('topic') || '').trim();
+      const topicSelect = document.getElementById('contactTopic');
+      const topicText = topicSelect?.options[topicSelect.selectedIndex]?.text || String(fd.get('topic') || '');
       const message = String(fd.get('message') || '').trim();
 
-      // If user configured a real Formspree endpoint in Admin, POST directly to it
       if (endpoint && /^https:\/\/formspree\.io\/f\//.test(endpoint)) {
         try {
           const res = await fetch(endpoint, {
@@ -1469,31 +2670,32 @@
           });
           if (res.ok) {
             feedback.hidden = false;
-            feedback.textContent = `Thank you, ${name}. Your message regarding "${topic}" has been sent to the studio.`;
+            feedback.textContent = t('contact.sentDirect', { name, topic: topicText });
             form.reset();
             return;
           }
-        } catch (_) {
-          // Fall through to mailto confirmation
-        }
+        } catch (_) {}
       }
 
       const mailto = `mailto:${encodeURIComponent(state.data.site.contactEmail)}?subject=${encodeURIComponent(
-        `[${topic}] Message from ${name}`
+        `[${topicText}] ${name}`
       )}&body=${encodeURIComponent(`From: ${name} <${email}>\n\n${message}`)}`;
 
       feedback.hidden = false;
       feedback.innerHTML = `
-        Thank you, <strong>${escapeHtml(name)}</strong>. Your studio inquiry is recorded locally.
-        To deliver immediately without a Formspree endpoint configured,
-        <a href="${mailto}" style="color:var(--accent);text-decoration:underline;">open in your email app</a>.
+        ${escapeHtml(t('contact.sentLocalBefore'))}<strong>${escapeHtml(name)}</strong>${escapeHtml(t('contact.sentLocalAfter'))}
+        <a href="${mailto}" style="color:var(--accent);text-decoration:underline;">${escapeHtml(t('contact.openEmailApp'))}</a>.
       `;
       form.reset();
     });
   }
 
   /* --------------------------------------------------------------------------
-     11. Password-Protected Admin CMS-Lite Panel (Password: 3142718)
+     13. Password-Protected Admin CMS-Lite Panel WITH Built-In Translation
+     Every insert or edit of an artwork, site copy, or video offers:
+      - Trilingual tabs (Čeština / العربية / English)
+      - One-click "Translate to Other Languages" button
+      - "Auto-translate other languages on save" option
      -------------------------------------------------------------------------- */
   function openAdminFlow() {
     if (sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true') {
@@ -1510,8 +2712,143 @@
 
   function openAdminDashboard() {
     closeModal('adminAuthModal');
+    state.adminEditLang = state.lang;
+    initDraftsForCurrentTab();
     renderAdminTab();
     openModal('adminModal');
+  }
+
+  function createEmptyProductDraft() {
+    return {
+      id: null,
+      catalogNo: `No. 0${state.data.products.length + 1}`,
+      type: 'painting',
+      available: true,
+      year: String(new Date().getFullYear()),
+      dimensions: '',
+      priceCZK: 18000,
+      priceEUR: 720,
+      image: '',
+      featured: false,
+      aspectRatio: '4:3',
+      title: { cs: '', ar: '', en: '' },
+      medium: { cs: '', ar: '', en: '' },
+      mathNote: { cs: '', ar: '', en: '' },
+      story: { cs: '', ar: '', en: '' },
+      shippingNote: {
+        cs: 'Zasíláno napnuté v pojištěné dřevěné bedně.',
+        ar: 'تُشحن مشدودة داخل صندوق خشبي مؤمّن.',
+        en: 'Ships stretched in an insured wooden art crate.'
+      }
+    };
+  }
+
+  function createProductDraftFromItem(item) {
+    return {
+      id: item.id,
+      catalogNo: item.catalogNo || '',
+      type: item.type || 'painting',
+      available: Boolean(item.available),
+      year: item.year || '',
+      dimensions: item.dimensions || '',
+      priceCZK: Number(item.priceCZK) || 0,
+      priceEUR: Number(item.priceEUR) || 0,
+      image: item.image || '',
+      featured: Boolean(item.featured),
+      aspectRatio: item.aspectRatio || '4:3',
+      title: toLocalizedObj(item.title),
+      medium: toLocalizedObj(item.medium),
+      mathNote: toLocalizedObj(item.mathNote),
+      story: toLocalizedObj(item.story),
+      shippingNote: toLocalizedObj(item.shippingNote)
+    };
+  }
+
+  function createContentDraft() {
+    const s = state.data.site;
+    const paras = toLocalizedParagraphs(s.aboutParagraphs);
+    return {
+      accentTheme: s.accentTheme || 'lapis',
+      contactEmail: s.contactEmail || '',
+      avatarImage: s.avatarImage || '',
+      formspreeEndpoint: s.formspreeEndpoint || '',
+      showCourses: Boolean(s.showCourses),
+      heroFeaturedId: s.heroFeaturedId || '',
+      title: toLocalizedObj(s.title),
+      heroKicker: toLocalizedObj(s.heroKicker),
+      heroHeading: toLocalizedObj(s.heroHeading),
+      heroSubtitle: toLocalizedObj(s.heroSubtitle),
+      aboutHeading: toLocalizedObj(s.aboutHeading),
+      aboutLead: toLocalizedObj(s.aboutLead),
+      aboutParagraphsText: {
+        cs: paras.cs.join('\n\n'),
+        ar: paras.ar.join('\n\n'),
+        en: paras.en.join('\n\n')
+      },
+      contactLocation: toLocalizedObj(s.contactLocation),
+      studioHours: toLocalizedObj(s.studioHours)
+    };
+  }
+
+  function createEmptyVideoDraft() {
+    return {
+      id: null,
+      category: 'Painting Process',
+      duration: '10:00',
+      youtubeId: '',
+      title: { cs: '', ar: '', en: '' },
+      date: {
+        cs: new Date().toLocaleDateString('cs-CZ', { month: 'long', year: 'numeric' }),
+        ar: new Date().toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' }),
+        en: new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+      },
+      description: { cs: '', ar: '', en: '' }
+    };
+  }
+
+  function createVideoDraftFromItem(v) {
+    return {
+      id: v.id,
+      category: v.category || 'Painting Process',
+      duration: v.duration || '',
+      youtubeId: v.youtubeId || '',
+      title: toLocalizedObj(v.title),
+      date: toLocalizedObj(v.date),
+      description: toLocalizedObj(v.description)
+    };
+  }
+
+  function initDraftsForCurrentTab() {
+    if (state.adminTab === 'artworks') {
+      const existing = state.editingProductId
+        ? state.data.products.find((p) => p.id === state.editingProductId)
+        : null;
+      state.productDraft = existing ? createProductDraftFromItem(existing) : createEmptyProductDraft();
+    } else if (state.adminTab === 'content') {
+      state.contentDraft = createContentDraft();
+    } else if (state.adminTab === 'videos') {
+      const existing = state.editingVideoId
+        ? state.data.videos.find((v) => v.id === state.editingVideoId)
+        : null;
+      state.videoDraft = existing ? createVideoDraftFromItem(existing) : createEmptyVideoDraft();
+    }
+  }
+
+  function renderAdminLangToolbar(btnId) {
+    const active = state.adminEditLang;
+    return `
+      <div class="admin-translate-bar">
+        <div class="admin-lang-pills" role="group" aria-label="${escapeHtml(t('admin.editLangLabel'))}">
+          <span style="font-size:0.78rem;color:var(--ink-muted);margin-inline-end:0.35rem;">${escapeHtml(t('admin.editLangLabel'))}</span>
+          <button type="button" class="admin-lang-btn ${active === 'cs' ? 'is-active' : ''}" data-edit-lang="cs">Čeština (CS)</button>
+          <button type="button" class="admin-lang-btn ${active === 'ar' ? 'is-active' : ''}" data-edit-lang="ar">العربية (AR)</button>
+          <button type="button" class="admin-lang-btn ${active === 'en' ? 'is-active' : ''}" data-edit-lang="en">English (EN)</button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="${btnId}">
+          ${escapeHtml(t('admin.translateNowBtn'))}
+        </button>
+      </div>
+    `;
   }
 
   function renderAdminTab() {
@@ -1522,28 +2859,26 @@
     const container = document.getElementById('adminTabContent');
     if (!container) return;
 
-    if (state.adminTab === 'artworks') {
-      renderAdminArtworksTab(container);
-    } else if (state.adminTab === 'content') {
-      renderAdminContentTab(container);
-    } else if (state.adminTab === 'videos') {
-      renderAdminVideosTab(container);
-    } else if (state.adminTab === 'sync') {
-      renderAdminSyncTab(container);
-    }
+    if (state.adminTab === 'artworks') renderAdminArtworksTab(container);
+    else if (state.adminTab === 'content') renderAdminContentTab(container);
+    else if (state.adminTab === 'videos') renderAdminVideosTab(container);
+    else if (state.adminTab === 'sync') renderAdminSyncTab(container);
   }
 
+  /* ---- Admin Tab 1: Artworks & Shop ---- */
   function renderAdminArtworksTab(container) {
-    const editing = state.editingProductId
-      ? state.data.products.find((p) => p.id === state.editingProductId)
-      : null;
+    if (!state.productDraft) initDraftsForCurrentTab();
+    const d = state.productDraft;
+    const elang = state.adminEditLang;
+    const isEdit = Boolean(d.id);
+    const dirAttr = elang === 'ar' ? 'dir="rtl"' : 'dir="ltr"';
 
     container.innerHTML = `
       <div class="admin-layout-split">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
-            <strong style="font-size:0.95rem;">Catalog Items (${state.data.products.length})</strong>
-            <button type="button" class="btn btn-secondary btn-sm" id="adminNewProductBtn">+ New Artwork</button>
+            <strong style="font-size:0.95rem;">${escapeHtml(t('admin.catalogItems'))} (${state.data.products.length})</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminNewProductBtn">${escapeHtml(t('admin.newArtworkBtn'))}</button>
           </div>
           <div class="admin-list">
             ${state.data.products
@@ -1552,15 +2887,15 @@
                 <div class="admin-list-row">
                   <img class="admin-thumb" src="${escapeHtml(p.image)}" alt="" referrerpolicy="no-referrer" />
                   <div style="min-width:0;">
-                    <div class="admin-row-title">${escapeHtml(p.title)}</div>
+                    <div class="admin-row-title">${escapeHtml(loc(p.title))}</div>
                     <div class="admin-row-meta mono">
-                      ${escapeHtml(p.catalogNo)} · ${p.type === 'course' ? 'Course' : 'Painting'} · ${escapeHtml(formatMoney(p.priceCZK, 'CZK'))} · ${p.available ? 'Available' : 'Sold'}
+                      ${escapeHtml(p.catalogNo)} · ${escapeHtml(p.type === 'course' ? t('gallery.statusCourse') : t('gallery.typePainting'))} · ${escapeHtml(formatMoney(p.priceCZK, 'CZK'))} · ${escapeHtml(p.available ? t('gallery.statusAvailable') : t('gallery.statusSold'))}
                     </div>
                   </div>
                   <div class="admin-row-actions">
-                    <button type="button" class="btn btn-secondary btn-sm" data-admin-edit-product="${escapeHtml(p.id)}">Edit</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-admin-edit-product="${escapeHtml(p.id)}">${escapeHtml(t('admin.editBtn'))}</button>
                     <button type="button" class="btn btn-danger btn-sm" data-admin-delete-product="${escapeHtml(p.id)}">
-                      ${state.pendingDeleteId === p.id ? 'Confirm?' : 'Delete'}
+                      ${escapeHtml(state.pendingDeleteId === p.id ? t('admin.confirmDeleteBtn') : t('admin.deleteBtn'))}
                     </button>
                   </div>
                 </div>
@@ -1571,112 +2906,178 @@
         </div>
 
         <div class="admin-form-box">
-          <h3 style="margin:0 0 1rem;font-family:var(--font-display);font-size:1.35rem;">
-            ${editing ? `Edit: ${escapeHtml(editing.title)}` : 'Add New Painting or Course'}
+          <h3 style="margin:0 0 0.85rem;font-family:var(--font-display);font-size:1.35rem;">
+            ${isEdit ? `${escapeHtml(t('admin.editArtworkHeading'))}: ${escapeHtml(loc(d.title))}` : escapeHtml(t('admin.addArtworkHeading'))}
           </h3>
+
+          ${renderAdminLangToolbar('translateProductBtn')}
+
           <form id="adminProductForm">
             <div class="form-grid">
               <div class="form-field full-width">
-                <label class="form-label" for="prodTitle">Title</label>
-                <input class="form-input" id="prodTitle" name="title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" placeholder="Harmonic Study IV" />
+                <label class="form-label" for="prodTitle">${escapeHtml(t('admin.titleLabel'))} (${elang.toUpperCase()})</label>
+                <input class="form-input" ${dirAttr} id="prodTitle" name="title" type="text" required value="${escapeHtml(d.title[elang])}" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodType">Product Category</label>
+                <label class="form-label" for="prodType">${escapeHtml(t('admin.typeLabel'))}</label>
                 <select class="form-select" id="prodType" name="type">
-                  <option value="painting" ${!editing || editing.type === 'painting' ? 'selected' : ''}>Physical Painting</option>
-                  <option value="course" ${editing && editing.type === 'course' ? 'selected' : ''}>Digital Course</option>
+                  <option value="painting" ${d.type === 'painting' ? 'selected' : ''}>${escapeHtml(t('admin.typePaintingOpt'))}</option>
+                  <option value="course" ${d.type === 'course' ? 'selected' : ''}>${escapeHtml(t('admin.typeCourseOpt'))}</option>
                 </select>
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodAvailable">Availability</label>
+                <label class="form-label" for="prodAvailable">${escapeHtml(t('admin.availabilityLabel'))}</label>
                 <select class="form-select" id="prodAvailable" name="available">
-                  <option value="true" ${!editing || editing.available ? 'selected' : ''}>Available</option>
-                  <option value="false" ${editing && !editing.available ? 'selected' : ''}>Sold</option>
+                  <option value="true" ${d.available ? 'selected' : ''}>${escapeHtml(t('gallery.statusAvailable'))}</option>
+                  <option value="false" ${!d.available ? 'selected' : ''}>${escapeHtml(t('gallery.statusSold'))}</option>
                 </select>
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodCatalogNo">Catalog Number</label>
-                <input class="form-input mono" id="prodCatalogNo" name="catalogNo" type="text" value="${escapeHtml(editing ? editing.catalogNo : `No. 0${state.data.products.length + 1}`)}" />
+                <label class="form-label" for="prodCatalogNo">${escapeHtml(t('admin.catalogNoLabel'))}</label>
+                <input class="form-input mono" id="prodCatalogNo" name="catalogNo" type="text" value="${escapeHtml(d.catalogNo)}" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodYear">Year</label>
-                <input class="form-input mono" id="prodYear" name="year" type="text" value="${escapeHtml(editing ? editing.year : String(new Date().getFullYear()))}" />
+                <label class="form-label" for="prodYear">${escapeHtml(t('admin.yearLabel'))}</label>
+                <input class="form-input mono" id="prodYear" name="year" type="text" value="${escapeHtml(d.year)}" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodDimensions">Dimensions (or Duration)</label>
-                <input class="form-input mono" id="prodDimensions" name="dimensions" type="text" required value="${escapeHtml(editing ? editing.dimensions : '')}" placeholder="80 × 60 cm" />
+                <label class="form-label" for="prodDimensions">${escapeHtml(t('admin.dimensionsLabel'))}</label>
+                <input class="form-input mono" id="prodDimensions" name="dimensions" type="text" required value="${escapeHtml(d.dimensions)}" placeholder="80 × 60 cm" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodMedium">Medium</label>
-                <input class="form-input" id="prodMedium" name="medium" type="text" required value="${escapeHtml(editing ? editing.medium : '')}" placeholder="Oil on Belgian linen" />
+                <label class="form-label" for="prodMedium">${escapeHtml(t('admin.mediumLabel'))} (${elang.toUpperCase()})</label>
+                <input class="form-input" ${dirAttr} id="prodMedium" name="medium" type="text" required value="${escapeHtml(d.medium[elang])}" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodPriceCZK">Price (CZK)</label>
-                <input class="form-input mono" id="prodPriceCZK" name="priceCZK" type="number" min="0" required value="${editing ? editing.priceCZK : 18000}" />
+                <label class="form-label" for="prodPriceCZK">${escapeHtml(t('admin.priceCzkLabel'))}</label>
+                <input class="form-input mono" id="prodPriceCZK" name="priceCZK" type="number" min="0" required value="${d.priceCZK}" />
               </div>
 
               <div class="form-field">
-                <label class="form-label" for="prodPriceEUR">Price (EUR)</label>
-                <input class="form-input mono" id="prodPriceEUR" name="priceEUR" type="number" min="0" required value="${editing ? editing.priceEUR : 720}" />
+                <label class="form-label" for="prodPriceEUR">${escapeHtml(t('admin.priceEurLabel'))}</label>
+                <input class="form-input mono" id="prodPriceEUR" name="priceEUR" type="number" min="0" required value="${d.priceEUR}" />
               </div>
 
               <div class="form-field full-width">
-                <label class="form-label" for="prodImageFile">Upload Painting Image (Instant Preview)</label>
+                <label class="form-label" for="prodImageFile">${escapeHtml(t('admin.uploadImageLabel'))}</label>
                 <input class="form-input" id="prodImageFile" type="file" accept="image/*" />
               </div>
 
               <div class="form-field full-width">
-                <label class="form-label" for="prodImageUrl">Or Image Path / URL (Recommended for GitHub Pages)</label>
-                <input class="form-input mono" id="prodImageUrl" name="image" type="text" required value="${escapeHtml(editing ? editing.image : '')}" placeholder="./images/my-painting.jpg" />
-                <img class="admin-upload-preview" id="prodImagePreview" src="${escapeHtml(editing ? editing.image : '')}" alt="Artwork preview" ${editing && editing.image ? '' : 'hidden'} referrerpolicy="no-referrer" />
+                <label class="form-label" for="prodImageUrl">${escapeHtml(t('admin.imageUrlLabel'))}</label>
+                <input class="form-input mono" id="prodImageUrl" name="image" type="text" required value="${escapeHtml(d.image)}" placeholder="./images/painting.jpg" />
+                <img class="admin-upload-preview" id="prodImagePreview" src="${escapeHtml(d.image)}" alt="" ${d.image ? '' : 'hidden'} referrerpolicy="no-referrer" />
               </div>
 
               <div class="form-field full-width">
-                <label class="form-label" for="prodMathNote">Mathematical / Geometric Note (Optional)</label>
-                <input class="form-input" id="prodMathNote" name="mathNote" type="text" value="${escapeHtml(editing ? editing.mathNote || '' : '')}" placeholder="e.g., Built on a 1 : √2 proportion grid" />
+                <label class="form-label" for="prodMathNote">${escapeHtml(t('admin.mathNoteLabel'))} (${elang.toUpperCase()})</label>
+                <input class="form-input" ${dirAttr} id="prodMathNote" name="mathNote" type="text" value="${escapeHtml(d.mathNote[elang])}" />
               </div>
 
               <div class="form-field full-width">
-                <label class="form-label" for="prodStory">Story / Description Paragraph</label>
-                <textarea class="form-textarea" id="prodStory" name="story" required>${escapeHtml(editing ? editing.story : '')}</textarea>
+                <label class="form-label" for="prodStory">${escapeHtml(t('admin.storyLabel'))} (${elang.toUpperCase()})</label>
+                <textarea class="form-textarea" ${dirAttr} id="prodStory" name="story" required>${escapeHtml(d.story[elang])}</textarea>
               </div>
 
               <div class="form-field full-width">
-                <label class="form-label" for="prodShippingNote">Shipping / Delivery Note</label>
-                <input class="form-input" id="prodShippingNote" name="shippingNote" type="text" value="${escapeHtml(editing ? editing.shippingNote || '' : 'Ships stretched in an insured wooden art crate.')}" />
+                <label class="form-label" for="prodShippingNote">${escapeHtml(t('admin.shippingNoteLabel'))} (${elang.toUpperCase()})</label>
+                <input class="form-input" ${dirAttr} id="prodShippingNote" name="shippingNote" type="text" value="${escapeHtml(d.shippingNote[elang])}" />
               </div>
             </div>
 
+            <label class="admin-auto-translate-row">
+              <input type="checkbox" id="prodAutoTranslateOnSave" ${isEdit ? '' : 'checked'} />
+              <span>${escapeHtml(isEdit ? t('admin.replaceTranslateCheckbox') : t('admin.autoTranslateCheckbox'))}</span>
+            </label>
+
             <div class="form-footer">
-              ${editing ? '<button type="button" class="btn btn-ghost btn-sm" id="cancelEditProductBtn">Cancel Edit</button>' : '<span></span>'}
-              <button type="submit" class="btn btn-primary">${editing ? 'Save Changes' : 'Add to Gallery'}</button>
+              ${isEdit ? `<button type="button" class="btn btn-ghost btn-sm" id="cancelEditProductBtn">${escapeHtml(t('admin.cancelEditBtn'))}</button>` : '<span></span>'}
+              <button type="submit" class="btn btn-primary" id="saveProductSubmitBtn">${escapeHtml(isEdit ? t('admin.saveChangesBtn') : t('admin.addToGalleryBtn'))}</button>
             </div>
           </form>
         </div>
       </div>
     `;
 
-    // Wire image file upload -> compressed Data URL preview
-    const fileInput = document.getElementById('prodImageFile');
-    const urlInput = document.getElementById('prodImageUrl');
-    const previewImg = document.getElementById('prodImagePreview');
-    const czkInput = document.getElementById('prodPriceCZK');
-    const eurInput = document.getElementById('prodPriceEUR');
+    function syncProductDraftFromForm() {
+      const form = document.getElementById('adminProductForm');
+      if (!form) return;
+      const fd = new FormData(form);
+      d.type = String(fd.get('type') || 'painting');
+      d.available = String(fd.get('available')) === 'true';
+      d.catalogNo = String(fd.get('catalogNo') || '').trim();
+      d.year = String(fd.get('year') || '').trim();
+      d.dimensions = String(fd.get('dimensions') || '').trim();
+      d.priceCZK = Number(fd.get('priceCZK')) || 0;
+      d.priceEUR = Number(fd.get('priceEUR')) || 0;
+      d.image = String(fd.get('image') || '').trim();
+      d.title[elang] = String(fd.get('title') || '').trim();
+      d.medium[elang] = String(fd.get('medium') || '').trim();
+      d.mathNote[elang] = String(fd.get('mathNote') || '').trim();
+      d.story[elang] = String(fd.get('story') || '').trim();
+      d.shippingNote[elang] = String(fd.get('shippingNote') || '').trim();
+    }
 
-    czkInput?.addEventListener('input', () => {
-      const rate = Number(state.data.site.exchangeRateEurToCzk) || 25;
-      if (eurInput && czkInput.value) {
-        eurInput.value = String(Math.round(Number(czkInput.value) / rate));
+    async function translateProductDraftFields(forceOverwrite) {
+      syncProductDraftFromForm();
+      const sourceLang = state.adminEditLang;
+      const fields = ['title', 'medium', 'mathNote', 'story', 'shippingNote'];
+      const hasAny = fields.some((f) => d[f][sourceLang]);
+      if (!hasAny) {
+        showToast(t('admin.translateNothing'));
+        return false;
       }
+
+      const targets = SUPPORTED_LANGS.filter((l) => l !== sourceLang);
+      let allOnline = true;
+      for (const targetLang of targets) {
+        for (const field of fields) {
+          const srcText = d[field][sourceLang];
+          if (!srcText) continue;
+          if (!forceOverwrite && d[field][targetLang]) continue;
+          const res = await translateText(srcText, sourceLang, targetLang);
+          if (!res.online) allOnline = false;
+          d[field][targetLang] = res.text;
+        }
+      }
+      return allOnline;
+    }
+
+    // Switch form editing language (CS / AR / EN)
+    container.querySelectorAll('[data-edit-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncProductDraftFromForm();
+        state.adminEditLang = btn.dataset.editLang;
+        renderAdminTab();
+      });
     });
 
+    // One-click "Translate to Other Languages" button
+    const translateBtn = document.getElementById('translateProductBtn');
+    translateBtn?.addEventListener('click', async () => {
+      translateBtn.disabled = true;
+      translateBtn.textContent = t('admin.translatingBtn');
+      const online = await translateProductDraftFields(true);
+      renderAdminTab();
+      showToast(online ? t('admin.translateSuccess') : t('admin.translateFallback'));
+    });
+
+    const czkInput = document.getElementById('prodPriceCZK');
+    const eurInput = document.getElementById('prodPriceEUR');
+    czkInput?.addEventListener('input', () => {
+      const rate = Number(state.data.site.exchangeRateEurToCzk) || 25;
+      if (eurInput && czkInput.value) eurInput.value = String(Math.round(Number(czkInput.value) / rate));
+    });
+
+    const urlInput = document.getElementById('prodImageUrl');
+    const previewImg = document.getElementById('prodImagePreview');
     urlInput?.addEventListener('input', () => {
       if (urlInput.value.trim()) {
         previewImg.src = urlInput.value.trim();
@@ -1686,27 +3087,30 @@
       }
     });
 
-    fileInput?.addEventListener('change', () => {
-      const file = fileInput.files && fileInput.files[0];
+    document.getElementById('prodImageFile')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
       if (!file) return;
       compressImageFileToDataUrl(file, 1400, 0.84)
         .then((dataUrl) => {
           urlInput.value = dataUrl;
           previewImg.src = dataUrl;
           previewImg.hidden = false;
-          showToast('Image loaded for instant preview.');
+          d.image = dataUrl;
+          showToast(t('admin.imageLoaded'));
         })
-        .catch(() => showToast('Could not read the selected image file.'));
+        .catch(() => showToast(t('admin.imageError')));
     });
 
     document.getElementById('adminNewProductBtn')?.addEventListener('click', () => {
       state.editingProductId = null;
       state.pendingDeleteId = null;
+      state.productDraft = createEmptyProductDraft();
       renderAdminTab();
     });
 
     document.getElementById('cancelEditProductBtn')?.addEventListener('click', () => {
       state.editingProductId = null;
+      state.productDraft = createEmptyProductDraft();
       renderAdminTab();
     });
 
@@ -1714,6 +3118,7 @@
       btn.addEventListener('click', () => {
         state.editingProductId = btn.dataset.adminEditProduct;
         state.pendingDeleteId = null;
+        initDraftsForCurrentTab();
         renderAdminTab();
       });
     });
@@ -1727,43 +3132,64 @@
           return;
         }
         state.data.products = state.data.products.filter((p) => p.id !== id);
-        if (state.editingProductId === id) state.editingProductId = null;
+        if (state.editingProductId === id) {
+          state.editingProductId = null;
+          state.productDraft = createEmptyProductDraft();
+        }
         state.pendingDeleteId = null;
         closeLightboxWindow(id);
         saveSiteDataToLocal();
         applyThemeAndSiteCopy();
         renderAdminTab();
-        showToast('Artwork removed from catalog.');
+        showToast(t('admin.artworkRemoved'));
       });
     });
 
-    document.getElementById('adminProductForm')?.addEventListener('submit', (e) => {
+    document.getElementById('adminProductForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const form = e.currentTarget;
       if (!form.reportValidity()) return;
-      const fd = new FormData(form);
+
+      syncProductDraftFromForm();
+      const autoTranslate = document.getElementById('prodAutoTranslateOnSave')?.checked;
+      const submitBtn = document.getElementById('saveProductSubmitBtn');
+
+      if (autoTranslate) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = t('admin.translatingBtn');
+        }
+        await translateProductDraftFields(isEdit);
+      } else {
+        // Fill any completely empty languages with active language text so no blank card renders
+        ['title', 'medium', 'mathNote', 'story', 'shippingNote'].forEach((f) => {
+          SUPPORTED_LANGS.forEach((l) => {
+            if (!d[f][l] && d[f][elang]) d[f][l] = d[f][elang];
+          });
+        });
+      }
 
       const record = {
-        id: editing ? editing.id : `art-${Date.now()}`,
-        catalogNo: String(fd.get('catalogNo') || '').trim() || `No. ${state.data.products.length + 1}`,
-        type: String(fd.get('type') || 'painting'),
-        title: String(fd.get('title') || '').trim(),
-        year: String(fd.get('year') || '').trim(),
-        medium: String(fd.get('medium') || '').trim(),
-        dimensions: String(fd.get('dimensions') || '').trim(),
-        priceCZK: Number(fd.get('priceCZK')) || 0,
-        priceEUR: Number(fd.get('priceEUR')) || 0,
-        available: String(fd.get('available')) === 'true',
-        featured: editing ? Boolean(editing.featured) : false,
-        aspectRatio: editing ? editing.aspectRatio || '4:3' : '4:3',
-        image: String(fd.get('image') || '').trim(),
-        mathNote: String(fd.get('mathNote') || '').trim(),
-        story: String(fd.get('story') || '').trim(),
-        shippingNote: String(fd.get('shippingNote') || '').trim()
+        id: isEdit ? d.id : `art-${Date.now()}`,
+        catalogNo: d.catalogNo || `No. ${state.data.products.length + 1}`,
+        type: d.type,
+        title: cloneDeep(d.title),
+        year: d.year,
+        medium: cloneDeep(d.medium),
+        dimensions: d.dimensions,
+        priceCZK: d.priceCZK,
+        priceEUR: d.priceEUR,
+        available: d.available,
+        featured: d.featured,
+        aspectRatio: d.aspectRatio || '4:3',
+        image: d.image,
+        mathNote: cloneDeep(d.mathNote),
+        story: cloneDeep(d.story),
+        shippingNote: cloneDeep(d.shippingNote)
       };
 
-      if (editing) {
-        const idx = state.data.products.findIndex((p) => p.id === editing.id);
+      if (isEdit) {
+        const idx = state.data.products.findIndex((p) => p.id === d.id);
         if (idx !== -1) state.data.products[idx] = record;
       } else {
         state.data.products.unshift(record);
@@ -1771,129 +3197,217 @@
 
       if (saveSiteDataToLocal()) {
         state.editingProductId = null;
+        state.productDraft = createEmptyProductDraft();
         applyThemeAndSiteCopy();
+        refreshOpenLightboxWindows();
         renderAdminTab();
-        showToast(editing ? 'Artwork updated.' : 'New artwork published locally.');
+        showToast(isEdit ? t('admin.artworkUpdated') : t('admin.artworkAdded'));
       }
     });
   }
 
+  /* ---- Admin Tab 2: Site Content & Theme ---- */
   function renderAdminContentTab(container) {
-    const s = state.data.site;
+    if (!state.contentDraft) initDraftsForCurrentTab();
+    const d = state.contentDraft;
+    const elang = state.adminEditLang;
+    const dirAttr = elang === 'ar' ? 'dir="rtl"' : 'dir="ltr"';
     const themes = [
-      { id: 'lapis', label: 'Deep Lapis', color: '#1E3A8A' },
-      { id: 'forest', label: 'Forest Ink', color: '#14532D' },
-      { id: 'umber', label: 'Bronze Umber', color: '#78350F' },
-      { id: 'cinnabar', label: 'Venetian Cinnabar', color: '#9A3412' }
+      { id: 'lapis', label: t('admin.themeLapis'), color: '#1E3A8A' },
+      { id: 'forest', label: t('admin.themeForest'), color: '#14532D' },
+      { id: 'umber', label: t('admin.themeUmber'), color: '#78350F' },
+      { id: 'cinnabar', label: t('admin.themeCinnabar'), color: '#9A3412' }
     ];
 
     container.innerHTML = `
+      ${renderAdminLangToolbar('translateContentBtn')}
+
       <form id="adminContentForm">
         <div class="form-grid">
           <div class="form-field full-width">
-            <label class="form-label">Curated Gallery Accent Theme</label>
+            <label class="form-label">${escapeHtml(t('admin.themeLabel'))}</label>
             <div class="theme-swatches">
               ${themes
                 .map(
-                  (t) => `
-                  <button type="button" class="theme-swatch-btn ${s.accentTheme === t.id ? 'is-active' : ''}" data-select-theme="${t.id}">
-                    <span class="swatch-chip" style="background:${t.color};"></span>
-                    <span class="swatch-label">${t.label}</span>
+                  (th) => `
+                  <button type="button" class="theme-swatch-btn ${d.accentTheme === th.id ? 'is-active' : ''}" data-select-theme="${th.id}">
+                    <span class="swatch-chip" style="background:${th.color};"></span>
+                    <span class="swatch-label">${escapeHtml(th.label)}</span>
                   </button>
                 `
                 )
                 .join('')}
             </div>
-            <input type="hidden" name="accentTheme" id="adminThemeInput" value="${escapeHtml(s.accentTheme)}" />
+            <input type="hidden" name="accentTheme" id="adminThemeInput" value="${escapeHtml(d.accentTheme)}" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteTitleInput">Website / Atelier Title</label>
-            <input class="form-input" id="siteTitleInput" name="title" type="text" required value="${escapeHtml(s.title)}" />
+            <label class="form-label" for="siteTitleInput">${escapeHtml(t('admin.siteTitleLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteTitleInput" name="title" type="text" required value="${escapeHtml(d.title[elang])}" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteEmailInput">Contact Email</label>
-            <input class="form-input" id="siteEmailInput" name="contactEmail" type="email" required value="${escapeHtml(s.contactEmail)}" />
+            <label class="form-label" for="siteEmailInput">${escapeHtml(t('admin.siteEmailLabel'))}</label>
+            <input class="form-input" id="siteEmailInput" name="contactEmail" type="email" required value="${escapeHtml(d.contactEmail)}" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteAvatarFile">Upload New Artist Avatar</label>
+            <label class="form-label" for="siteAvatarFile">${escapeHtml(t('admin.uploadAvatarLabel'))}</label>
             <input class="form-input" id="siteAvatarFile" type="file" accept="image/*" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteAvatarUrl">Or Avatar Image Path / URL</label>
-            <input class="form-input mono" id="siteAvatarUrl" name="avatarImage" type="text" value="${escapeHtml(s.avatarImage || '')}" placeholder="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg" />
+            <label class="form-label" for="siteAvatarUrl">${escapeHtml(t('admin.avatarUrlLabel'))}</label>
+            <input class="form-input mono" id="siteAvatarUrl" name="avatarImage" type="text" value="${escapeHtml(d.avatarImage)}" />
           </div>
 
           <div class="form-field full-width">
-            <label class="form-label" for="siteHeroHeading">Hero Heading</label>
-            <input class="form-input" id="siteHeroHeading" name="heroHeading" type="text" required value="${escapeHtml(s.heroHeading)}" />
+            <label class="form-label" for="siteHeroKicker">${escapeHtml(t('admin.heroKickerLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteHeroKicker" name="heroKicker" type="text" value="${escapeHtml(d.heroKicker[elang])}" />
           </div>
 
           <div class="form-field full-width">
-            <label class="form-label" for="siteHeroSubtitle">Hero Subtitle</label>
-            <textarea class="form-textarea" id="siteHeroSubtitle" name="heroSubtitle" style="min-height:84px;">${escapeHtml(s.heroSubtitle)}</textarea>
+            <label class="form-label" for="siteHeroHeading">${escapeHtml(t('admin.heroHeadingLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteHeroHeading" name="heroHeading" type="text" required value="${escapeHtml(d.heroHeading[elang])}" />
           </div>
 
           <div class="form-field full-width">
-            <label class="form-label" for="siteAboutHeading">About Me Heading</label>
-            <input class="form-input" id="siteAboutHeading" name="aboutHeading" type="text" value="${escapeHtml(s.aboutHeading)}" />
+            <label class="form-label" for="siteHeroSubtitle">${escapeHtml(t('admin.heroSubtitleLabel'))} (${elang.toUpperCase()})</label>
+            <textarea class="form-textarea" ${dirAttr} id="siteHeroSubtitle" name="heroSubtitle" style="min-height:84px;">${escapeHtml(d.heroSubtitle[elang])}</textarea>
           </div>
 
           <div class="form-field full-width">
-            <label class="form-label" for="siteAboutLead">About Me Pull Quote</label>
-            <textarea class="form-textarea" id="siteAboutLead" name="aboutLead" style="min-height:76px;">${escapeHtml(s.aboutLead)}</textarea>
+            <label class="form-label" for="siteAboutHeading">${escapeHtml(t('admin.aboutHeadingLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteAboutHeading" name="aboutHeading" type="text" value="${escapeHtml(d.aboutHeading[elang])}" />
           </div>
 
           <div class="form-field full-width">
-            <label class="form-label" for="siteAboutParagraphs">About Me Paragraphs (Separate paragraphs with a blank line)</label>
-            <textarea class="form-textarea" id="siteAboutParagraphs" name="aboutParagraphs" style="min-height:150px;">${escapeHtml((s.aboutParagraphs || []).join('\n\n'))}</textarea>
+            <label class="form-label" for="siteAboutLead">${escapeHtml(t('admin.aboutLeadLabel'))} (${elang.toUpperCase()})</label>
+            <textarea class="form-textarea" ${dirAttr} id="siteAboutLead" name="aboutLead" style="min-height:76px;">${escapeHtml(d.aboutLead[elang])}</textarea>
+          </div>
+
+          <div class="form-field full-width">
+            <label class="form-label" for="siteAboutParagraphs">${escapeHtml(t('admin.aboutParagraphsLabel'))} (${elang.toUpperCase()})</label>
+            <textarea class="form-textarea" ${dirAttr} id="siteAboutParagraphs" name="aboutParagraphs" style="min-height:150px;">${escapeHtml(d.aboutParagraphsText[elang])}</textarea>
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteLocationInput">Studio Location</label>
-            <input class="form-input" id="siteLocationInput" name="contactLocation" type="text" value="${escapeHtml(s.contactLocation)}" />
+            <label class="form-label" for="siteLocationInput">${escapeHtml(t('admin.locationLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteLocationInput" name="contactLocation" type="text" value="${escapeHtml(d.contactLocation[elang])}" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteFormspreeInput">Formspree Endpoint URL (Optional)</label>
-            <input class="form-input mono" id="siteFormspreeInput" name="formspreeEndpoint" type="url" value="${escapeHtml(s.formspreeEndpoint || '')}" placeholder="https://formspree.io/f/yourId" />
+            <label class="form-label" for="siteHoursInput">${escapeHtml(t('admin.studioHoursLabel'))} (${elang.toUpperCase()})</label>
+            <input class="form-input" ${dirAttr} id="siteHoursInput" name="studioHours" type="text" value="${escapeHtml(d.studioHours[elang])}" />
           </div>
 
           <div class="form-field">
-            <label class="form-label" for="siteShowCourses">Digital Courses Shop Category</label>
+            <label class="form-label" for="siteFormspreeInput">${escapeHtml(t('admin.formspreeLabel'))}</label>
+            <input class="form-input mono" id="siteFormspreeInput" name="formspreeEndpoint" type="url" value="${escapeHtml(d.formspreeEndpoint)}" placeholder="https://formspree.io/f/yourId" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="siteShowCourses">${escapeHtml(t('admin.showCoursesLabel'))}</label>
             <select class="form-select" id="siteShowCourses" name="showCourses">
-              <option value="false" ${!s.showCourses ? 'selected' : ''}>Hidden (Paintings Only)</option>
-              <option value="true" ${s.showCourses ? 'selected' : ''}>Visible in Gallery &amp; Shop</option>
+              <option value="false" ${!d.showCourses ? 'selected' : ''}>${escapeHtml(t('admin.coursesHiddenOpt'))}</option>
+              <option value="true" ${d.showCourses ? 'selected' : ''}>${escapeHtml(t('admin.coursesVisibleOpt'))}</option>
             </select>
           </div>
 
-          <div class="form-field">
-            <label class="form-label" for="siteFeaturedId">Hero Featured Painting</label>
+          <div class="form-field full-width">
+            <label class="form-label" for="siteFeaturedId">${escapeHtml(t('admin.featuredPaintingLabel'))}</label>
             <select class="form-select" id="siteFeaturedId" name="heroFeaturedId">
               ${state.data.products
                 .filter((p) => p.type === 'painting')
                 .map(
                   (p) =>
-                    `<option value="${escapeHtml(p.id)}" ${s.heroFeaturedId === p.id ? 'selected' : ''}>${escapeHtml(p.title)}</option>`
+                    `<option value="${escapeHtml(p.id)}" ${d.heroFeaturedId === p.id ? 'selected' : ''}>${escapeHtml(loc(p.title))}</option>`
                 )
                 .join('')}
             </select>
           </div>
         </div>
 
+        <label class="admin-auto-translate-row">
+          <input type="checkbox" id="contentAutoTranslateOnSave" />
+          <span>${escapeHtml(t('admin.replaceTranslateCheckbox'))}</span>
+        </label>
+
         <div class="form-footer">
-          <span class="form-note">Changes apply immediately in your browser.</span>
-          <button type="submit" class="btn btn-primary">Save Site Content &amp; Theme</button>
+          <span class="form-note">${escapeHtml(t('admin.localChangesNote'))}</span>
+          <button type="submit" class="btn btn-primary" id="saveContentSubmitBtn">${escapeHtml(t('admin.saveContentBtn'))}</button>
         </div>
       </form>
     `;
 
+    function syncContentDraftFromForm() {
+      const form = document.getElementById('adminContentForm');
+      if (!form) return;
+      const fd = new FormData(form);
+      d.accentTheme = String(fd.get('accentTheme') || 'lapis');
+      d.contactEmail = String(fd.get('contactEmail') || '').trim();
+      d.avatarImage = String(fd.get('avatarImage') || '').trim();
+      d.formspreeEndpoint = String(fd.get('formspreeEndpoint') || '').trim();
+      d.showCourses = String(fd.get('showCourses')) === 'true';
+      d.heroFeaturedId = String(fd.get('heroFeaturedId') || '');
+      d.title[elang] = String(fd.get('title') || '').trim();
+      d.heroKicker[elang] = String(fd.get('heroKicker') || '').trim();
+      d.heroHeading[elang] = String(fd.get('heroHeading') || '').trim();
+      d.heroSubtitle[elang] = String(fd.get('heroSubtitle') || '').trim();
+      d.aboutHeading[elang] = String(fd.get('aboutHeading') || '').trim();
+      d.aboutLead[elang] = String(fd.get('aboutLead') || '').trim();
+      d.aboutParagraphsText[elang] = String(fd.get('aboutParagraphs') || '').trim();
+      d.contactLocation[elang] = String(fd.get('contactLocation') || '').trim();
+      d.studioHours[elang] = String(fd.get('studioHours') || '').trim();
+    }
+
+    async function translateContentDraftFields() {
+      syncContentDraftFromForm();
+      const src = state.adminEditLang;
+      const fields = [
+        'heroKicker',
+        'heroHeading',
+        'heroSubtitle',
+        'aboutHeading',
+        'aboutLead',
+        'aboutParagraphsText',
+        'contactLocation',
+        'studioHours'
+      ];
+      const targets = SUPPORTED_LANGS.filter((l) => l !== src);
+      let allOnline = true;
+      for (const targetLang of targets) {
+        for (const f of fields) {
+          if (!d[f][src]) continue;
+          const res = await translateText(d[f][src], src, targetLang);
+          if (!res.online) allOnline = false;
+          d[f][targetLang] = res.text;
+        }
+      }
+      return allOnline;
+    }
+
+    container.querySelectorAll('[data-edit-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncContentDraftFromForm();
+        state.adminEditLang = btn.dataset.editLang;
+        renderAdminTab();
+      });
+    });
+
+    const translateBtn = document.getElementById('translateContentBtn');
+    translateBtn?.addEventListener('click', async () => {
+      translateBtn.disabled = true;
+      translateBtn.textContent = t('admin.translatingBtn');
+      const online = await translateContentDraftFields();
+      renderAdminTab();
+      showToast(online ? t('admin.translateSuccess') : t('admin.translateFallback'));
+    });
+
     container.querySelectorAll('[data-select-theme]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const theme = btn.dataset.selectTheme;
+        d.accentTheme = theme;
         document.getElementById('adminThemeInput').value = theme;
         document.documentElement.setAttribute('data-theme', theme);
         container.querySelectorAll('[data-select-theme]').forEach((b) =>
@@ -1907,54 +3421,77 @@
       if (!file) return;
       compressImageFileToDataUrl(file, 800, 0.88)
         .then((dataUrl) => {
-          const avatarUrlInput = document.getElementById('siteAvatarUrl');
-          if (avatarUrlInput) avatarUrlInput.value = dataUrl;
-          showToast('Avatar image loaded — click Save to apply.');
+          const inp = document.getElementById('siteAvatarUrl');
+          if (inp) inp.value = dataUrl;
+          d.avatarImage = dataUrl;
+          showToast(t('admin.avatarLoaded'));
         })
-        .catch(() => showToast('Could not read the selected avatar image.'));
+        .catch(() => showToast(t('admin.imageError')));
     });
 
-    document.getElementById('adminContentForm')?.addEventListener('submit', (e) => {
+    document.getElementById('adminContentForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
-      const rawParas = String(fd.get('aboutParagraphs') || '')
-        .split(/\n\s*\n/)
-        .map((p) => p.trim())
-        .filter(Boolean);
+      syncContentDraftFromForm();
+      const autoTranslate = document.getElementById('contentAutoTranslateOnSave')?.checked;
+      const submitBtn = document.getElementById('saveContentSubmitBtn');
+      if (autoTranslate) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = t('admin.translatingBtn');
+        }
+        await translateContentDraftFields();
+      }
+
+      const splitParas = (txt) =>
+        String(txt || '')
+          .split(/\n\s*\n/)
+          .map((p) => p.trim())
+          .filter(Boolean);
 
       Object.assign(state.data.site, {
-        title: String(fd.get('title') || '').trim(),
-        contactEmail: String(fd.get('contactEmail') || '').trim(),
-        avatarImage: String(fd.get('avatarImage') || '').trim() || DEFAULT_DATA.site.avatarImage,
-        heroHeading: String(fd.get('heroHeading') || '').trim(),
-        heroSubtitle: String(fd.get('heroSubtitle') || '').trim(),
-        aboutHeading: String(fd.get('aboutHeading') || '').trim(),
-        aboutLead: String(fd.get('aboutLead') || '').trim(),
-        aboutParagraphs: rawParas,
-        contactLocation: String(fd.get('contactLocation') || '').trim(),
-        formspreeEndpoint: String(fd.get('formspreeEndpoint') || '').trim(),
-        accentTheme: String(fd.get('accentTheme') || 'lapis'),
-        showCourses: String(fd.get('showCourses')) === 'true',
-        heroFeaturedId: String(fd.get('heroFeaturedId') || '')
+        title: cloneDeep(d.title),
+        artistName: cloneDeep(d.title),
+        contactEmail: d.contactEmail,
+        avatarImage: d.avatarImage || DEFAULT_DATA.site.avatarImage,
+        heroKicker: cloneDeep(d.heroKicker),
+        heroHeading: cloneDeep(d.heroHeading),
+        heroSubtitle: cloneDeep(d.heroSubtitle),
+        aboutHeading: cloneDeep(d.aboutHeading),
+        aboutLead: cloneDeep(d.aboutLead),
+        aboutParagraphs: {
+          cs: splitParas(d.aboutParagraphsText.cs),
+          ar: splitParas(d.aboutParagraphsText.ar),
+          en: splitParas(d.aboutParagraphsText.en)
+        },
+        contactLocation: cloneDeep(d.contactLocation),
+        studioHours: cloneDeep(d.studioHours),
+        formspreeEndpoint: d.formspreeEndpoint,
+        accentTheme: d.accentTheme,
+        showCourses: d.showCourses,
+        heroFeaturedId: d.heroFeaturedId
       });
 
       saveSiteDataToLocal();
       applyThemeAndSiteCopy();
-      showToast('Site content and appearance updated.');
+      renderAdminTab();
+      showToast(t('admin.contentSaved'));
     });
   }
 
+  /* ---- Admin Tab 3: Videos Hub ---- */
   function renderAdminVideosTab(container) {
-    const editing = state.editingVideoId
-      ? state.data.videos.find((v) => v.id === state.editingVideoId)
-      : null;
+    if (!state.videoDraft) initDraftsForCurrentTab();
+    const d = state.videoDraft;
+    const elang = state.adminEditLang;
+    const isEdit = Boolean(d.id);
+    const dirAttr = elang === 'ar' ? 'dir="rtl"' : 'dir="ltr"';
 
     container.innerHTML = `
       <div class="admin-layout-split">
         <div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:0.85rem;">
-            <strong style="font-size:0.95rem;">Embedded Videos (${state.data.videos.length})</strong>
-            <button type="button" class="btn btn-secondary btn-sm" id="adminNewVideoBtn">+ New Video</button>
+            <strong style="font-size:0.95rem;">${escapeHtml(t('admin.embeddedVideos'))} (${state.data.videos.length})</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="adminNewVideoBtn">${escapeHtml(t('admin.newVideoBtn'))}</button>
           </div>
           <div class="admin-list">
             ${state.data.videos
@@ -1962,13 +3499,13 @@
                 (v) => `
                 <div class="admin-list-row" style="grid-template-columns:minmax(0,1fr) auto;">
                   <div style="min-width:0;">
-                    <div class="admin-row-title">${escapeHtml(v.title)}</div>
-                    <div class="admin-row-meta mono">${escapeHtml(v.category)} · ${escapeHtml(v.duration)} · ID: ${escapeHtml(v.youtubeId)}</div>
+                    <div class="admin-row-title">${escapeHtml(loc(v.title))}</div>
+                    <div class="admin-row-meta mono">${escapeHtml(translateVideoCategoryLabel(v.category))} · ${escapeHtml(v.duration)} · ID: ${escapeHtml(v.youtubeId)}</div>
                   </div>
                   <div class="admin-row-actions">
-                    <button type="button" class="btn btn-secondary btn-sm" data-edit-video="${escapeHtml(v.id)}">Edit</button>
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit-video="${escapeHtml(v.id)}">${escapeHtml(t('admin.editBtn'))}</button>
                     <button type="button" class="btn btn-danger btn-sm" data-delete-video="${escapeHtml(v.id)}">
-                      ${state.pendingDeleteId === v.id ? 'Confirm?' : 'Delete'}
+                      ${escapeHtml(state.pendingDeleteId === v.id ? t('admin.confirmDeleteBtn') : t('admin.deleteBtn'))}
                     </button>
                   </div>
                 </div>
@@ -1979,53 +3516,114 @@
         </div>
 
         <div class="admin-form-box">
-          <h3 style="margin:0 0 1rem;font-family:var(--font-display);font-size:1.35rem;">
-            ${editing ? 'Edit Video' : 'Add YouTube Video'}
+          <h3 style="margin:0 0 0.85rem;font-family:var(--font-display);font-size:1.35rem;">
+            ${escapeHtml(isEdit ? t('admin.editVideoHeading') : t('admin.addVideoHeading'))}
           </h3>
+
+          ${renderAdminLangToolbar('translateVideoBtn')}
+
           <form id="adminVideoForm">
             <div class="form-grid">
               <div class="form-field full-width">
-                <label class="form-label" for="vidTitle">Video Title</label>
-                <input class="form-input" id="vidTitle" name="title" type="text" required value="${escapeHtml(editing ? editing.title : '')}" />
+                <label class="form-label" for="vidTitle">${escapeHtml(t('admin.videoTitleLabel'))} (${elang.toUpperCase()})</label>
+                <input class="form-input" ${dirAttr} id="vidTitle" name="title" type="text" required value="${escapeHtml(d.title[elang])}" />
               </div>
               <div class="form-field">
-                <label class="form-label" for="vidCategory">Category</label>
+                <label class="form-label" for="vidCategory">${escapeHtml(t('admin.videoCategoryLabel'))}</label>
                 <select class="form-select" id="vidCategory" name="category">
-                  <option value="Painting Process" ${editing && editing.category === 'Painting Process' ? 'selected' : ''}>Painting Process</option>
-                  <option value="Math Concepts" ${editing && editing.category === 'Math Concepts' ? 'selected' : ''}>Math Concepts</option>
-                  <option value="Studio Notes" ${editing && editing.category === 'Studio Notes' ? 'selected' : ''}>Studio Notes</option>
+                  <option value="Painting Process" ${d.category === 'Painting Process' ? 'selected' : ''}>${escapeHtml(t('videos.catPainting'))}</option>
+                  <option value="Math Concepts" ${d.category === 'Math Concepts' ? 'selected' : ''}>${escapeHtml(t('videos.catMath'))}</option>
+                  <option value="Studio Notes" ${d.category === 'Studio Notes' ? 'selected' : ''}>${escapeHtml(t('videos.catStudio'))}</option>
                 </select>
               </div>
               <div class="form-field">
-                <label class="form-label" for="vidDuration">Duration</label>
-                <input class="form-input mono" id="vidDuration" name="duration" type="text" value="${escapeHtml(editing ? editing.duration : '10:00')}" />
+                <label class="form-label" for="vidDuration">${escapeHtml(t('admin.videoDurationLabel'))}</label>
+                <input class="form-input mono" id="vidDuration" name="duration" type="text" value="${escapeHtml(d.duration)}" />
               </div>
               <div class="form-field full-width">
-                <label class="form-label" for="vidYoutube">YouTube URL or Video ID</label>
-                <input class="form-input mono" id="vidYoutube" name="youtubeId" type="text" required value="${escapeHtml(editing ? editing.youtubeId : '')}" placeholder="https://www.youtube.com/watch?v=... or 11-char ID" />
+                <label class="form-label" for="vidYoutube">${escapeHtml(t('admin.videoYoutubeLabel'))}</label>
+                <input class="form-input mono" id="vidYoutube" name="youtubeId" type="text" required value="${escapeHtml(d.youtubeId)}" placeholder="https://www.youtube.com/watch?v=..." />
               </div>
               <div class="form-field full-width">
-                <label class="form-label" for="vidDesc">Description</label>
-                <textarea class="form-textarea" id="vidDesc" name="description" style="min-height:96px;">${escapeHtml(editing ? editing.description : '')}</textarea>
+                <label class="form-label" for="vidDesc">${escapeHtml(t('admin.videoDescLabel'))} (${elang.toUpperCase()})</label>
+                <textarea class="form-textarea" ${dirAttr} id="vidDesc" name="description" style="min-height:96px;">${escapeHtml(d.description[elang])}</textarea>
               </div>
             </div>
+
+            <label class="admin-auto-translate-row">
+              <input type="checkbox" id="videoAutoTranslateOnSave" ${isEdit ? '' : 'checked'} />
+              <span>${escapeHtml(isEdit ? t('admin.replaceTranslateCheckbox') : t('admin.autoTranslateCheckbox'))}</span>
+            </label>
+
             <div class="form-footer">
               <span></span>
-              <button type="submit" class="btn btn-primary">${editing ? 'Save Video' : 'Add Video'}</button>
+              <button type="submit" class="btn btn-primary" id="saveVideoSubmitBtn">${escapeHtml(isEdit ? t('admin.saveVideoBtn') : t('admin.addVideoBtn'))}</button>
             </div>
           </form>
         </div>
       </div>
     `;
 
+    function syncVideoDraftFromForm() {
+      const form = document.getElementById('adminVideoForm');
+      if (!form) return;
+      const fd = new FormData(form);
+      d.category = String(fd.get('category') || 'Painting Process');
+      d.duration = String(fd.get('duration') || '').trim();
+      d.youtubeId = String(fd.get('youtubeId') || '').trim();
+      d.title[elang] = String(fd.get('title') || '').trim();
+      d.description[elang] = String(fd.get('description') || '').trim();
+    }
+
+    async function translateVideoDraftFields(forceOverwrite) {
+      syncVideoDraftFromForm();
+      const src = state.adminEditLang;
+      const fields = ['title', 'description'];
+      if (!fields.some((f) => d[f][src])) {
+        showToast(t('admin.translateNothing'));
+        return false;
+      }
+      const targets = SUPPORTED_LANGS.filter((l) => l !== src);
+      let allOnline = true;
+      for (const targetLang of targets) {
+        for (const f of fields) {
+          if (!d[f][src]) continue;
+          if (!forceOverwrite && d[f][targetLang]) continue;
+          const res = await translateText(d[f][src], src, targetLang);
+          if (!res.online) allOnline = false;
+          d[f][targetLang] = res.text;
+        }
+      }
+      return allOnline;
+    }
+
+    container.querySelectorAll('[data-edit-lang]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        syncVideoDraftFromForm();
+        state.adminEditLang = btn.dataset.editLang;
+        renderAdminTab();
+      });
+    });
+
+    const translateBtn = document.getElementById('translateVideoBtn');
+    translateBtn?.addEventListener('click', async () => {
+      translateBtn.disabled = true;
+      translateBtn.textContent = t('admin.translatingBtn');
+      const online = await translateVideoDraftFields(true);
+      renderAdminTab();
+      showToast(online ? t('admin.translateSuccess') : t('admin.translateFallback'));
+    });
+
     document.getElementById('adminNewVideoBtn')?.addEventListener('click', () => {
       state.editingVideoId = null;
+      state.videoDraft = createEmptyVideoDraft();
       renderAdminTab();
     });
 
     container.querySelectorAll('[data-edit-video]').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.editingVideoId = btn.dataset.editVideo;
+        initDraftsForCurrentTab();
         renderAdminTab();
       });
     });
@@ -2040,67 +3638,85 @@
         }
         state.data.videos = state.data.videos.filter((v) => v.id !== id);
         state.pendingDeleteId = null;
-        if (state.editingVideoId === id) state.editingVideoId = null;
+        if (state.editingVideoId === id) {
+          state.editingVideoId = null;
+          state.videoDraft = createEmptyVideoDraft();
+        }
         saveSiteDataToLocal();
         applyThemeAndSiteCopy();
         renderAdminTab();
-        showToast('Video removed.');
+        showToast(t('admin.videoRemoved'));
       });
     });
 
-    document.getElementById('adminVideoForm')?.addEventListener('submit', (e) => {
+    document.getElementById('adminVideoForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const fd = new FormData(e.currentTarget);
-      const ytId = extractYouTubeId(fd.get('youtubeId'));
+      syncVideoDraftFromForm();
+      const ytId = extractYouTubeId(d.youtubeId);
       if (!ytId) {
-        showToast('Please enter a valid YouTube URL or 11-character Video ID.');
+        showToast(t('admin.invalidYoutubeToast'));
         return;
       }
 
+      const autoTranslate = document.getElementById('videoAutoTranslateOnSave')?.checked;
+      const submitBtn = document.getElementById('saveVideoSubmitBtn');
+      if (autoTranslate) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = t('admin.translatingBtn');
+        }
+        await translateVideoDraftFields(isEdit);
+      } else {
+        ['title', 'description'].forEach((f) => {
+          SUPPORTED_LANGS.forEach((l) => {
+            if (!d[f][l] && d[f][elang]) d[f][l] = d[f][elang];
+          });
+        });
+      }
+
       const record = {
-        id: editing ? editing.id : `vid-${Date.now()}`,
-        title: String(fd.get('title') || '').trim(),
-        category: String(fd.get('category') || 'Painting Process'),
-        duration: String(fd.get('duration') || '').trim(),
-        date: editing ? editing.date : new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' }),
+        id: isEdit ? d.id : `vid-${Date.now()}`,
+        title: cloneDeep(d.title),
+        category: d.category,
+        duration: d.duration,
+        date: cloneDeep(d.date),
         youtubeId: ytId,
-        description: String(fd.get('description') || '').trim()
+        description: cloneDeep(d.description)
       };
 
-      if (editing) {
-        const idx = state.data.videos.findIndex((v) => v.id === editing.id);
+      if (isEdit) {
+        const idx = state.data.videos.findIndex((v) => v.id === d.id);
         if (idx !== -1) state.data.videos[idx] = record;
       } else {
         state.data.videos.unshift(record);
       }
 
       state.editingVideoId = null;
+      state.videoDraft = createEmptyVideoDraft();
       saveSiteDataToLocal();
       applyThemeAndSiteCopy();
       renderAdminTab();
-      showToast(editing ? 'Video updated.' : 'Video added to Videos & Lessons.');
+      showToast(isEdit ? t('admin.videoUpdated') : t('admin.videoAdded'));
     });
   }
 
+  /* ---- Admin Tab 4: Export / Import JSON ---- */
   function renderAdminSyncTab(container) {
     container.innerHTML = `
       <div class="sync-card">
-        <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">Publish Permanently to GitHub Pages</h3>
-        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">
-          Live edits are saved automatically in your browser's <span class="mono">localStorage</span> for instant previewing.
-          To make your changes visible to every visitor on GitHub Pages, download the updated <span class="mono">gallery-data.json</span> file below and replace the file in your GitHub repository.
-        </p>
+        <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.syncHeading'))}</h3>
+        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.syncBody'))}</p>
         <div class="artwork-meta-line">
-          <span>Status:</span>
-          <strong>${state.hasLocalOverride ? 'Unsynced local edits active in this browser' : 'Matching repository gallery-data.json'}</strong>
+          <span>${escapeHtml(t('admin.syncStatusLabel'))}</span>
+          <strong>${escapeHtml(state.hasLocalOverride ? t('admin.syncStatusLocal') : t('admin.syncStatusRepo'))}</strong>
         </div>
         <div class="sync-actions">
-          <button type="button" class="btn btn-primary" id="downloadJsonBtn">Download Updated Site Data (JSON)</button>
+          <button type="button" class="btn btn-primary" id="downloadJsonBtn">${escapeHtml(t('admin.downloadJsonBtn'))}</button>
           <label class="btn btn-secondary" style="cursor:pointer;">
-            Import gallery-data.json
+            ${escapeHtml(t('admin.importJsonBtn'))}
             <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
           </label>
-          <button type="button" class="btn btn-danger" id="resetLocalDataBtn">Reset Local Edits</button>
+          <button type="button" class="btn btn-danger" id="resetLocalDataBtn">${escapeHtml(t('admin.resetLocalBtn'))}</button>
         </div>
       </div>
     `;
@@ -2115,16 +3731,17 @@
         try {
           const parsed = JSON.parse(String(reader.result || ''));
           if (!parsed || !parsed.site || !Array.isArray(parsed.products)) {
-            showToast('Invalid gallery-data.json format.');
+            showToast(t('admin.invalidJsonToast'));
             return;
           }
           state.data = normalizeData(parsed);
           saveSiteDataToLocal();
           applyThemeAndSiteCopy();
+          initDraftsForCurrentTab();
           renderAdminTab();
-          showToast('Imported gallery-data.json successfully.');
+          showToast(t('admin.importedToast'));
         } catch (_) {
-          showToast('Could not parse JSON file.');
+          showToast(t('admin.invalidJsonToast'));
         }
       };
       reader.readAsText(file);
@@ -2136,8 +3753,9 @@
       state.data = cloneDeep(DEFAULT_DATA);
       await loadSiteData();
       applyThemeAndSiteCopy();
+      initDraftsForCurrentTab();
       renderAdminTab();
-      showToast('Restored default repository data.');
+      showToast(t('admin.restoredToast'));
     });
   }
 
@@ -2152,7 +3770,7 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast('Downloaded gallery-data.json — commit it to your GitHub repo to publish.');
+    showToast(t('admin.downloadedToast'));
   }
 
   function compressImageFileToDataUrl(file, maxDimension, quality) {
@@ -2183,20 +3801,23 @@
   }
 
   /* --------------------------------------------------------------------------
-     12. Modal Helpers & Global Event Wiring
+     14. Modals & Global Event Wiring
      -------------------------------------------------------------------------- */
   function openModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.add('is-open');
+    document.getElementById(id)?.classList.add('is-open');
   }
 
   function closeModal(id) {
-    const el = document.getElementById(id);
-    if (el) el.classList.remove('is-open');
+    document.getElementById(id)?.classList.remove('is-open');
   }
 
   function wireGlobalEvents() {
-    // Mobile menu toggle
+    // Language Switcher Buttons (Hero + Footer)
+    document.querySelectorAll('[data-lang-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => setLanguage(btn.dataset.langSwitch));
+    });
+
+    // Mobile Menu
     const menuBtn = document.getElementById('mobileMenuBtn');
     const mobileNav = document.getElementById('mobileNavPanel');
     menuBtn?.addEventListener('click', () => {
@@ -2210,13 +3831,13 @@
       });
     });
 
-    // Featured painting click in Hero
+    // Hero Featured Painting Lightbox
     document.getElementById('heroFeaturedBtn')?.addEventListener('click', (e) => {
       const id = e.currentTarget.dataset.productId || state.data.site.heroFeaturedId;
       if (id) openLightboxWindow(id);
     });
 
-    // Gallery Filter Tabs
+    // Gallery Filters
     document.getElementById('galleryFilters')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-filter]');
       if (!btn) return;
@@ -2239,31 +3860,24 @@
         syncCurrencyButtons();
         renderGallery();
         renderCart();
+        refreshOpenLightboxWindows();
       });
     });
 
-    // Gallery Card Delegation (Lightbox Open, Add to Cart, Inquire)
+    // Gallery Card Actions
     document.getElementById('artworkGrid')?.addEventListener('click', (e) => {
       const quickBtn = e.target.closest('[data-quick-action]');
       if (quickBtn) {
         e.stopPropagation();
         const id = quickBtn.dataset.productId;
-        if (quickBtn.dataset.quickAction === 'cart') {
-          addToCart(id);
-        } else {
-          const prod = state.data.products.find((p) => p.id === id);
-          prefillContactInquiry(prod);
-        }
+        if (quickBtn.dataset.quickAction === 'cart') addToCart(id);
+        else prefillContactInquiry(state.data.products.find((p) => p.id === id));
         return;
       }
-
       const openTarget = e.target.closest('[data-open-lightbox]');
-      if (openTarget) {
-        openLightboxWindow(openTarget.dataset.openLightbox);
-      }
+      if (openTarget) openLightboxWindow(openTarget.dataset.openLightbox);
     });
 
-    // Keyboard activation for artwork frames
     document.getElementById('artworkGrid')?.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       const frame = e.target.closest('.artwork-frame[data-open-lightbox]');
@@ -2273,7 +3887,7 @@
       }
     });
 
-    // Video Filter Tabs (videos.html)
+    // Video Filters
     document.getElementById('videoFilters')?.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-video-filter]');
       if (!btn) return;
@@ -2286,7 +3900,7 @@
       renderVideos();
     });
 
-    // Cart Drawer Triggers & Item Delegation
+    // Cart Drawer
     document.getElementById('openCartBtn')?.addEventListener('click', openCartDrawer);
     document.getElementById('closeCartBtn')?.addEventListener('click', closeCartDrawer);
     document.getElementById('cartBackdrop')?.addEventListener('click', closeCartDrawer);
@@ -2301,7 +3915,7 @@
       if (rem) return removeFromCart(rem.dataset.cartRemove);
     });
 
-    // Modal Backdrop & Close Buttons
+    // Modal Closers
     document.addEventListener('click', (e) => {
       const closeBtn = e.target.closest('[data-close-modal]');
       if (closeBtn) {
@@ -2313,7 +3927,7 @@
       }
     });
 
-    // Admin Access Triggers (Footer button + Ctrl/Cmd + Shift + A)
+    // Admin Triggers
     document.getElementById('openAdminBtn')?.addEventListener('click', openAdminFlow);
     document.getElementById('quickExportJsonBtn')?.addEventListener('click', downloadGalleryJson);
 
@@ -2327,7 +3941,7 @@
         openAdminDashboard();
       } else if (err) {
         err.hidden = false;
-        err.textContent = 'Incorrect studio passcode. Please try again.';
+        err.textContent = t('admin.wrongPasscode');
         input?.focus();
       }
     });
@@ -2336,11 +3950,12 @@
       btn.addEventListener('click', () => {
         state.adminTab = btn.dataset.adminTab;
         state.pendingDeleteId = null;
+        initDraftsForCurrentTab();
         renderAdminTab();
       });
     });
 
-    // Keyboard shortcuts: Escape closes topmost modal/drawer/window; Ctrl+Shift+A opens Admin
+    // Keyboard Shortcuts
     document.addEventListener('keydown', (e) => {
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
@@ -2358,7 +3973,6 @@
           return;
         }
         if (state.openWindows.size > 0) {
-          // Close topmost floating lightbox window
           let topId = null;
           let maxZ = -1;
           state.openWindows.forEach((win, id) => {
@@ -2377,12 +3991,14 @@
   }
 
   /* --------------------------------------------------------------------------
-     13. Expose Clean Public API for Future Payment Hooks & Initialize
+     15. Public API & Boot
      -------------------------------------------------------------------------- */
   window.AtelierShop = {
     handleCheckout,
     openLightboxWindow,
-    downloadGalleryJson
+    downloadGalleryJson,
+    setLanguage,
+    translateText
   };
 
   async function init() {

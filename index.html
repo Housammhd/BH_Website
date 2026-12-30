@@ -1,24 +1,24 @@
 <!doctype html>
-<html lang="en" data-theme="lapis">
+<html lang="cs" dir="ltr" data-theme="lapis">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Bara'ah Maya — Original Paintings & Mathematical Aesthetics</title>
+    <title>Bara'ah Maya — Originální malby a matematická estetika</title>
     <meta
       name="description"
-      content="Original fine-art paintings, mathematical aesthetics, collector web-shop, and studio lessons by artist and mathematician Bara'ah Maya."
+      content="Originální olejomalby, matematická estetika, sběratelský e-shop a lekce výtvarnice a matematičky Bara'ah Maya."
     />
     <meta property="og:title" content="Bara'ah Maya" />
     <meta
       property="og:description"
-      content="Original fine-art paintings, mathematical aesthetics, collector web-shop, and studio lessons by artist and mathematician Bara'ah Maya."
+      content="Originální olejomalby, matematická estetika, sběratelský e-shop a lekce výtvarnice a matematičky Bara'ah Maya."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -29,11 +29,11 @@
       <div class="container header-inner">
         <a href="./index.html" class="brand-wordmark" data-bind="site-title">Bara'ah Maya</a>
 
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="#gallery" class="nav-link">Gallery</a>
-          <a href="#about" class="nav-link">About</a>
-          <a href="./videos.html" class="nav-link">Videos &amp; Lessons</a>
-          <a href="#contact" class="nav-link">Contact</a>
+        <nav class="primary-nav" aria-label="Hlavní navigace">
+          <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
+          <a href="#about" class="nav-link" data-i18n="nav.about">O mně</a>
+          <a href="./videos.html" class="nav-link" data-i18n="nav.videos">Videa a lekce</a>
+          <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
         </nav>
 
         <div class="header-action-zone">
@@ -41,16 +41,16 @@
             type="button"
             class="btn cart-trigger"
             id="openCartBtn"
-            aria-label="Open shopping cart"
+            aria-label="Otevřít nákupní košík"
           >
-            <span>Cart</span>
+            <span data-i18n="nav.cart">Košík</span>
             <span class="cart-count-text" id="headerCartCount">(0)</span>
           </button>
           <button
             type="button"
             class="mobile-menu-btn"
             id="mobileMenuBtn"
-            aria-label="Toggle navigation menu"
+            aria-label="Otevřít menu"
             aria-expanded="false"
             aria-controls="mobileNavPanel"
           >
@@ -63,11 +63,11 @@
         </div>
       </div>
 
-      <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile navigation">
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#about" class="nav-link">About</a>
-        <a href="./videos.html" class="nav-link">Videos &amp; Lessons</a>
-        <a href="#contact" class="nav-link">Contact</a>
+      <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobilní navigace">
+        <a href="#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
+        <a href="#about" class="nav-link" data-i18n="nav.about">O mně</a>
+        <a href="./videos.html" class="nav-link" data-i18n="nav.videos">Videa a lekce</a>
+        <a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
       </nav>
     </header>
 
@@ -75,32 +75,41 @@
       <!-- Hero Section -->
       <section class="hero-section" aria-labelledby="heroHeading">
         <div class="container">
+          <div class="hero-top-utility">
+            <div class="artist-byline" style="margin:0;">
+              <img
+                class="artist-byline-avatar"
+                data-bind="artist-avatar"
+                src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
+                alt="Portrét Bara'ah Maya"
+                referrerpolicy="no-referrer"
+              />
+              <div class="artist-byline-text">
+                <span class="artist-byline-name" data-bind="site-title">Bara'ah Maya</span>
+                <p class="section-kicker" id="heroKicker">
+                  Originální malby a matematická estetika
+                </p>
+              </div>
+            </div>
+
+            <div class="lang-switcher" role="group" aria-label="Výběr jazyka">
+              <button type="button" class="lang-btn is-active" data-lang-switch="cs">Čeština</button>
+              <button type="button" class="lang-btn" data-lang-switch="ar">العربية</button>
+              <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+            </div>
+          </div>
+
           <div class="hero-grid">
             <div class="hero-copy">
-              <div class="artist-byline">
-                <img
-                  class="artist-byline-avatar"
-                  data-bind="artist-avatar"
-                  src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
-                  alt="Portrait avatar of Bara'ah Maya"
-                  referrerpolicy="no-referrer"
-                />
-                <div class="artist-byline-text">
-                  <span class="artist-byline-name" data-bind="site-title">Bara'ah Maya</span>
-                  <p class="section-kicker" id="heroKicker">
-                    Prague Atelier · Original Paintings &amp; Mathematical Aesthetics
-                  </p>
-                </div>
-              </div>
               <h1 class="hero-heading" id="heroHeading">
-                Where Brushwork Meets Quiet Geometry
+                Kde se tah štětce setkává s tichou geometrií
               </h1>
               <p class="hero-subtitle" id="heroSubtitle">
-                Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light.
+                Originální olejomalby na přírodním lnu formované více než desetiletím výuky matematiky — zkoumající zlaté proporce, harmonickou rezonanci a hmatatelné světlo.
               </p>
               <div class="hero-actions">
-                <a href="#gallery" class="btn btn-primary" id="heroCtaBtn">Explore the Gallery</a>
-                <a href="#about" class="hero-secondary-link">Artist &amp; Educator Story</a>
+                <a href="#gallery" class="btn btn-primary" id="heroCtaBtn">Prozkoumat galerii</a>
+                <a href="#about" class="hero-secondary-link" data-i18n="hero.secondaryLink">Příběh umělkyně a učitelky</a>
               </div>
             </div>
 
@@ -109,43 +118,43 @@
                 type="button"
                 class="hero-frame-btn"
                 id="heroFeaturedBtn"
-                aria-label="Inspect featured painting in floating window"
+                aria-label="Prohlédnout vybraný obraz v plovoucím okně"
               >
                 <img
                   id="heroFeaturedImg"
                   src="./src/assets/images/painting_golden_solstice_1798605364486.jpg"
-                  alt="Golden Solstice Study — original oil and gold leaf painting on raw linen"
+                  alt="Studie zlatého slunovratu — originální olejomalba a plátkové zlato na surovém lnu"
                   referrerpolicy="no-referrer"
                 />
                 <div class="hero-frame-scrim">
-                  <span>Inspect brushwork &amp; story</span>
+                  <span data-i18n="hero.inspectPrompt">Prohlédnout tahy štětce a příběh</span>
                   <span class="mono" id="heroFeaturedDims">90 × 68 cm</span>
                 </div>
               </button>
               <div class="hero-plate-caption">
-                <span class="hero-plate-title" id="heroFeaturedTitle">Golden Solstice Study</span>
-                <span class="mono" id="heroFeaturedMeta">No. 01 · Oil &amp; 23k Gold Leaf</span>
+                <span class="hero-plate-title" id="heroFeaturedTitle">Studie zlatého slunovratu</span>
+                <span class="mono" id="heroFeaturedMeta">No. 01 · 2026</span>
               </div>
             </div>
           </div>
 
-          <!-- Studio Credentials Strip (Full-Width Row Below Hero Split) -->
-          <div class="hero-credentials" aria-label="Studio highlights">
+          <!-- Studio Credentials Strip -->
+          <div class="hero-credentials" aria-label="Přednosti ateliéru">
             <div class="credential-item">
-              <span class="credential-value">Original 1/1</span>
-              <span class="credential-label">Signed oil &amp; mixed media on archival linen</span>
+              <span class="credential-value" data-i18n="cred.c1Title">Originál 1/1</span>
+              <span class="credential-label" data-i18n="cred.c1Desc">Signované oleje a kombinovaná technika na lnu</span>
             </div>
             <div class="credential-item">
-              <span class="credential-value tabular">12+ Years</span>
-              <span class="credential-label">Teaching mathematics &amp; visual geometry</span>
+              <span class="credential-value tabular" data-i18n="cred.c2Title">12+ let</span>
+              <span class="credential-label" data-i18n="cred.c2Desc">Výuky matematiky a vizuální geometrie</span>
             </div>
             <div class="credential-item">
-              <span class="credential-value">Prague Studio</span>
-              <span class="credential-label">Private viewings &amp; custom commissions</span>
+              <span class="credential-value" data-i18n="cred.c3Title">Osobní přístup</span>
+              <span class="credential-label" data-i18n="cred.c3Desc">Soukromé prohlídky a tvorba na zakázku</span>
             </div>
             <div class="credential-item">
-              <span class="credential-value">Insured Crates</span>
-              <span class="credential-label">Tracked shipping across EU &amp; worldwide</span>
+              <span class="credential-value" data-i18n="cred.c4Title">Pojištěné bedny</span>
+              <span class="credential-label" data-i18n="cred.c4Desc">Sledovaná přeprava po EU i celém světě</span>
             </div>
           </div>
         </div>
@@ -156,33 +165,33 @@
         <div class="container">
           <div class="section-header-row">
             <div>
-              <p class="section-kicker">Exhibition &amp; Collector Web-Shop</p>
-              <h2 class="section-title" id="galleryHeading">Selected Paintings</h2>
-              <p class="section-lead">
-                Click any painting to open a movable, zoomable inspection window—compare multiple works side by side and examine linen weave and brushwork up close.
+              <p class="section-kicker" data-i18n="gallery.kicker">Výstava a sběratelský e-shop</p>
+              <h2 class="section-title" id="galleryHeading" data-i18n="gallery.heading">Vybrané obrazy</h2>
+              <p class="section-lead" data-i18n="gallery.lead">
+                Kliknutím na libovolný obraz otevřete pohyblivé a zvětšitelné prohlížecí okno — porovnejte více děl vedle sebe a prozkoumejte strukturu plátna i tahy štětce zblízka.
               </p>
             </div>
           </div>
 
           <div class="gallery-toolbar">
-            <div class="filter-group" id="galleryFilters" role="tablist" aria-label="Filter gallery works">
-              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true">
-                All Works
+            <div class="filter-group" id="galleryFilters" role="tablist" aria-label="Filtrovat díla">
+              <button type="button" class="filter-btn is-active" data-filter="all" role="tab" aria-selected="true" data-i18n="gallery.filterAll">
+                Všechna díla
               </button>
-              <button type="button" class="filter-btn" data-filter="available" role="tab" aria-selected="false">
-                Available
+              <button type="button" class="filter-btn" data-filter="available" role="tab" aria-selected="false" data-i18n="gallery.filterAvailable">
+                K dispozici
               </button>
-              <button type="button" class="filter-btn" data-filter="sold" role="tab" aria-selected="false">
-                Sold Archive
+              <button type="button" class="filter-btn" data-filter="sold" role="tab" aria-selected="false" data-i18n="gallery.filterSold">
+                Prodáno
               </button>
-              <button type="button" class="filter-btn" data-filter="course" id="coursesFilterBtn" role="tab" aria-selected="false" hidden>
-                Digital Courses
+              <button type="button" class="filter-btn" data-filter="course" id="coursesFilterBtn" role="tab" aria-selected="false" hidden data-i18n="gallery.filterCourses">
+                Digitální kurzy
               </button>
             </div>
 
             <div class="toolbar-right">
-              <span class="gallery-hint">Multiple windows supported</span>
-              <div class="filter-group" role="group" aria-label="Display currency">
+              <span class="gallery-hint" data-i18n="gallery.multiWindowHint">Podpora více oken současně</span>
+              <div class="filter-group" role="group" aria-label="Měna">
                 <button type="button" class="filter-btn is-active" data-currency="CZK">CZK</button>
                 <button type="button" class="filter-btn" data-currency="EUR">EUR</button>
               </div>
@@ -200,50 +209,50 @@
         <div class="container">
           <div class="about-grid">
             <div>
-              <p class="section-kicker">Biography · Studio &amp; Classroom</p>
-              <h2 class="section-title" id="aboutHeading">A Painter's Hand, a Mathematician's Eye</h2>
+              <p class="section-kicker" data-i18n="about.kicker">Biografie · Ateliér a výuka</p>
+              <h2 class="section-title" id="aboutHeading">Ruka malířky, oko matematičky</h2>
               <blockquote class="about-lead" id="aboutLead">
-                Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room.
+                Než se pigment vůbec dotkne syrového lnu, začíná každé plátno otázkou proporce — jak logaritmická spirála dýchá v impastovém horizontu nebo jak prvočíselné intervaly ztiší celý prostor.
               </blockquote>
               <div class="about-prose" id="aboutProse">
                 <!-- Populated by app.js -->
               </div>
             </div>
 
-            <aside class="about-plate-column" aria-label="Artist portrait, studio details, and geometric proportion study">
+            <aside class="about-plate-column" aria-label="Portrét umělkyně a geometrická studie">
               <figure class="artist-portrait-plate">
                 <div class="artist-portrait-frame">
                   <img
                     class="artist-portrait-img"
                     data-bind="artist-avatar"
                     src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
-                    alt="Illustrated portrait of Bara'ah Maya surrounded by calculus integrals and geometric arcs"
+                    alt="Ilustrovaný portrét Bara'ah Maya obklopený integrály a geometrickými oblouky"
                     referrerpolicy="no-referrer"
                   />
                 </div>
-                <figcaption class="figure-caption">
-                  Fig. 01 — Bara'ah Maya · Fine artist, mathematician, and educator.
+                <figcaption class="figure-caption" data-i18n="about.fig1">
+                  Obr. 01 — Bara'ah Maya · Výtvarnice, matematička a pedagožka.
                 </figcaption>
               </figure>
 
               <dl class="accession-dl">
                 <div class="accession-row">
-                  <dt>Practice</dt>
-                  <dd>Oil, cold wax, mineral pigment &amp; gold leaf on Belgian linen</dd>
+                  <dt data-i18n="about.dtPractice">Tvorba</dt>
+                  <dd data-i18n="about.ddPractice">Olej, studený vosk, minerální pigmenty a plátkové zlato na belgickém lnu</dd>
                 </div>
                 <div class="accession-row">
-                  <dt>Mathematics</dt>
-                  <dd>M.Sc. Mathematics Education · 12+ years classroom &amp; private mentoring</dd>
+                  <dt data-i18n="about.dtMath">Matematika</dt>
+                  <dd data-i18n="about.ddMath">Výuka matematiky · 12+ let školní i individuální praxe</dd>
                 </div>
                 <div class="accession-row">
-                  <dt>Provenance</dt>
-                  <dd>Signed Certificate of Authenticity included with every original work</dd>
+                  <dt data-i18n="about.dtProvenance">Pravost</dt>
+                  <dd data-i18n="about.ddProvenance">Podepsaný certifikát pravosti ke každému originálnímu dílu</dd>
                 </div>
                 <div class="accession-row">
-                  <dt>Lessons</dt>
+                  <dt data-i18n="about.dtLessons">Lekce</dt>
                   <dd>
-                    <a href="./videos.html" style="color: var(--accent); text-decoration: underline;">
-                      Browse studio &amp; math videos
+                    <a href="./videos.html" style="color: var(--accent); text-decoration: underline;" data-i18n="about.ddLessonsLink">
+                      Prohlédnout videa z ateliéru a matematiky
                     </a>
                   </dd>
                 </div>
@@ -256,7 +265,7 @@
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   role="img"
-                  aria-label="Golden rectangle subdivision and logarithmic spiral diagram"
+                  aria-label="Zlatý obdélník a logaritmická spirála"
                 >
                   <rect x="10" y="10" width="400" height="240" stroke="#CEC5B7" stroke-width="1" />
                   <line x1="250" y1="10" x2="250" y2="250" stroke="#CEC5B7" stroke-width="1" />
@@ -264,13 +273,11 @@
                   <line x1="310" y1="160" x2="310" y2="250" stroke="#CEC5B7" stroke-width="1" />
                   <line x1="250" y1="196" x2="310" y2="196" stroke="#CEC5B7" stroke-width="0.9" />
                   <line x1="286" y1="160" x2="286" y2="196" stroke="#CEC5B7" stroke-width="0.9" />
-                  <!-- Golden Spiral Arcs -->
                   <path
                     d="M 10 250 A 240 240 0 0 1 250 10 A 150 150 0 0 1 400 160 A 90 90 0 0 1 310 250 A 54 54 0 0 1 256 196 A 36 36 0 0 1 292 160"
                     stroke="var(--accent)"
                     stroke-width="1.6"
                   />
-                  <!-- Subtle Harmonic Construction Diagonal -->
                   <line x1="10" y1="250" x2="410" y2="10" stroke="#D8D0C3" stroke-width="0.8" stroke-dasharray="4 4" />
                   <circle cx="292" cy="184" r="3" fill="var(--accent)" />
                   <text x="20" y="34" fill="#78716C" font-family="JetBrains Mono, monospace" font-size="11">
@@ -283,8 +290,8 @@
                     e^(iπ) + 1 = 0
                   </text>
                 </svg>
-                <figcaption class="figure-caption">
-                  Fig. 02 — Studio armature template: golden-rectangle subdivision and focal spiral used in underdrawing studies.
+                <figcaption class="figure-caption" data-i18n="about.fig2">
+                  Obr. 02 — Ateliérová šablona proporcí: dělení zlatého obdélníku a ohnisková spirála používaná v podkresbách.
                 </figcaption>
               </figure>
             </aside>
@@ -297,72 +304,68 @@
         <div class="container">
           <div class="contact-grid">
             <div>
-              <p class="section-kicker">Studio Inquiries &amp; Commissions</p>
-              <h2 class="section-title" id="contactHeading">Get in Touch</h2>
-              <p class="section-lead">
-                Whether you would like to reserve an original painting, discuss a custom commission tailored to your space, or inquire about mathematics lessons, I reply personally from the studio.
+              <p class="section-kicker" data-i18n="contact.kicker">Dotazy a zakázky</p>
+              <h2 class="section-title" id="contactHeading" data-i18n="contact.heading">Napište mi</h2>
+              <p class="section-lead" data-i18n="contact.lead">
+                Ať už si přejete rezervovat originální obraz, probrat tvorbu na zakázku do vašeho interiéru, nebo se zeptat na lekce matematiky, odpovídám osobně.
               </p>
 
               <div class="contact-details">
                 <div class="contact-detail-row">
-                  <span class="contact-detail-label">Direct Email</span>
+                  <span class="contact-detail-label" data-i18n="contact.emailLabel">Přímý e-mail</span>
                   <span class="contact-detail-value">
                     <a href="mailto:studio@baraahmaya.art" id="contactEmailLink">studio@baraahmaya.art</a>
                   </span>
                 </div>
                 <div class="contact-detail-row">
-                  <span class="contact-detail-label">Atelier Location</span>
-                  <span class="contact-detail-value" id="contactLocationText">Vinohrady, Prague · Czech Republic</span>
+                  <span class="contact-detail-label" data-i18n="contact.locationLabel">Působiště</span>
+                  <span class="contact-detail-value" id="contactLocationText">Praha · Česká republika</span>
                 </div>
                 <div class="contact-detail-row">
-                  <span class="contact-detail-label">Viewings &amp; Shipping</span>
+                  <span class="contact-detail-label" data-i18n="contact.hoursLabel">Prohlídky a doprava</span>
                   <span class="contact-detail-value" id="contactHoursText">
-                    Visits by private appointment · Worldwide insured crate shipping
+                    Návštěvy po předchozí domluvě · Pojištěná přeprava v dřevěných bednách po celém světě
                   </span>
                 </div>
               </div>
             </div>
 
             <div class="contact-form-card">
-              <!--
-                Ready for Formspree or EmailJS on GitHub Pages:
-                Set `formspreeEndpoint` in Admin → Site Content (or gallery-data.json)
-                to e.g. "https://formspree.io/f/yourFormId" to send real emails directly.
-              -->
               <form id="contactForm" novalidate>
                 <div class="form-grid">
                   <div class="form-field">
-                    <label class="form-label" for="contactName">Your Name</label>
-                    <input class="form-input" id="contactName" name="name" type="text" required placeholder="Anna Dvořáková" />
+                    <label class="form-label" for="contactName" data-i18n="contact.nameLabel">Vaše jméno</label>
+                    <input class="form-input" id="contactName" name="name" type="text" required data-i18n-placeholder="contact.namePlaceholder" placeholder="Anna Dvořáková" />
                   </div>
                   <div class="form-field">
-                    <label class="form-label" for="contactEmail">Email Address</label>
+                    <label class="form-label" for="contactEmail" data-i18n="contact.emailInputLabel">E-mailová adresa</label>
                     <input class="form-input" id="contactEmail" name="email" type="email" required placeholder="anna@example.com" />
                   </div>
                   <div class="form-field full-width">
-                    <label class="form-label" for="contactTopic">Subject</label>
+                    <label class="form-label" for="contactTopic" data-i18n="contact.topicLabel">Předmět</label>
                     <select class="form-select" id="contactTopic" name="topic">
-                      <option value="Painting Acquisition">Painting Acquisition</option>
-                      <option value="Custom Commission">Custom Commission</option>
-                      <option value="Math Lessons & Workshops">Math Lessons &amp; Workshops</option>
-                      <option value="Exhibition / Press Inquiry">Exhibition / Press Inquiry</option>
-                      <option value="General Message">General Message</option>
+                      <option value="acquisition" data-i18n="contact.topicAcquisition">Koupě obrazu</option>
+                      <option value="commission" data-i18n="contact.topicCommission">Zakázková tvorba</option>
+                      <option value="lessons" data-i18n="contact.topicLessons">Lekce matematiky a workshopy</option>
+                      <option value="press" data-i18n="contact.topicPress">Výstava / média</option>
+                      <option value="general" data-i18n="contact.topicGeneral">Obecný dotaz</option>
                     </select>
                   </div>
                   <div class="form-field full-width">
-                    <label class="form-label" for="contactMessage">Message</label>
+                    <label class="form-label" for="contactMessage" data-i18n="contact.messageLabel">Zpráva</label>
                     <textarea
                       class="form-textarea"
                       id="contactMessage"
                       name="message"
                       required
-                      placeholder="Share the painting title, room dimensions, or question you have in mind..."
+                      data-i18n-placeholder="contact.messagePlaceholder"
+                      placeholder="Napište název obrazu, rozměry prostoru nebo váš dotaz..."
                     ></textarea>
                   </div>
                 </div>
                 <div class="form-footer">
-                  <span class="form-note">Typically answered within 1–2 studio days.</span>
-                  <button type="submit" class="btn btn-primary">Send Message</button>
+                  <span class="form-note" data-i18n="contact.replyNote">Obvykle odpovídám do 1–2 pracovních dnů.</span>
+                  <button type="submit" class="btn btn-primary" data-i18n="contact.submitBtn">Odeslat zprávu</button>
                 </div>
                 <div class="form-feedback" id="contactFeedback" hidden role="status"></div>
               </form>
@@ -372,7 +375,7 @@
       </section>
     </main>
 
-    <!-- Quiet Archival Footer with Discreet Admin Button -->
+    <!-- Quiet Archival Footer with Language Switcher & Discreet Admin Access -->
     <footer class="site-footer">
       <div class="container footer-inner">
         <div>
@@ -381,12 +384,17 @@
           <span class="mono" title="Pi, Euler's number, Golden ratio">π · e · φ</span>
         </div>
         <div class="footer-links">
-          <a href="#gallery" class="footer-link">Gallery</a>
-          <a href="#about" class="footer-link">About</a>
-          <a href="./videos.html" class="footer-link">Videos &amp; Lessons</a>
-          <a href="#contact" class="footer-link">Contact</a>
-          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Studio Admin (Ctrl+Shift+A)">
-            Admin
+          <a href="#gallery" class="footer-link" data-i18n="nav.gallery">Galerie</a>
+          <a href="#about" class="footer-link" data-i18n="nav.about">O mně</a>
+          <a href="./videos.html" class="footer-link" data-i18n="nav.videos">Videa a lekce</a>
+          <a href="#contact" class="footer-link" data-i18n="nav.contact">Kontakt</a>
+          <div class="lang-switcher" role="group" aria-label="Jazyk v patičce">
+            <button type="button" class="lang-btn is-active" data-lang-switch="cs">CS</button>
+            <button type="button" class="lang-btn" data-lang-switch="ar">عربي</button>
+            <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+          </div>
+          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Správa (Ctrl+Shift+A)" data-i18n="nav.admin">
+            Správa
           </button>
         </div>
       </div>
@@ -397,21 +405,21 @@
 
     <!-- Sliding Shopping Cart Drawer -->
     <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Nákupní košík" aria-hidden="true">
       <div class="drawer-header">
-        <h2 class="drawer-title">Your Collection Cart</h2>
-        <button type="button" class="win-ctrl-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+        <h2 class="drawer-title" data-i18n="cart.title">Váš košík</h2>
+        <button type="button" class="win-ctrl-btn" id="closeCartBtn" aria-label="Zavřít košík">&times;</button>
       </div>
       <div class="drawer-body" id="cartItemsContainer"></div>
       <div class="drawer-footer">
         <div class="subtotal-row">
-          <span>Subtotal</span>
+          <span data-i18n="cart.subtotal">Mezisoučet</span>
           <div>
             <div class="subtotal-value" id="cartSubtotalPrimary">0 Kč</div>
             <div class="subtotal-secondary" id="cartSubtotalSecondary">≈ €0</div>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" id="proceedCheckoutBtn">Proceed to Checkout</button>
+        <button type="button" class="btn btn-primary" id="proceedCheckoutBtn" data-i18n="cart.checkoutBtn">Přejít k objednávce</button>
       </div>
     </aside>
 
@@ -419,8 +427,8 @@
     <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
       <div class="modal-card">
         <div class="modal-header">
-          <h2 class="modal-title" id="checkoutModalTitle">Collector Checkout</h2>
-          <button type="button" class="win-ctrl-btn" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+          <h2 class="modal-title" id="checkoutModalTitle" data-i18n="checkout.title">Objednávka sběratele</h2>
+          <button type="button" class="win-ctrl-btn" data-close-modal="checkoutModal" aria-label="Zavřít objednávku">&times;</button>
         </div>
         <div class="modal-body" id="checkoutModalBody"></div>
       </div>
@@ -430,26 +438,29 @@
     <div class="modal-overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
       <div class="modal-card modal-card-narrow">
         <div class="modal-header">
-          <h2 class="modal-title" id="adminAuthTitle">Studio Admin Access</h2>
-          <button type="button" class="win-ctrl-btn" data-close-modal="adminAuthModal" aria-label="Close admin login">&times;</button>
+          <h2 class="modal-title" id="adminAuthTitle" data-i18n="admin.authTitle">Přístup do správy</h2>
+          <button type="button" class="win-ctrl-btn" data-close-modal="adminAuthModal" aria-label="Zavřít přihlášení">&times;</button>
         </div>
         <div class="modal-body">
           <form id="adminLoginForm">
             <div class="form-field">
-              <label class="form-label" for="adminPasswordInput">Studio Passcode (<span class="mono">π · e</span>)</label>
+              <label class="form-label" for="adminPasswordInput">
+                <span data-i18n="admin.passcodeLabel">Přístupový kód</span> (<span class="mono">π · e</span>)
+              </label>
               <input
                 class="form-input mono"
                 id="adminPasswordInput"
                 type="password"
                 autocomplete="current-password"
                 required
-                placeholder="Enter numeric passcode"
+                data-i18n-placeholder="admin.passcodePlaceholder"
+                placeholder="Zadejte číselný kód"
               />
             </div>
             <div class="form-feedback" id="adminAuthError" hidden role="alert"></div>
             <div class="form-footer">
-              <span class="form-note">Local browser session</span>
-              <button type="submit" class="btn btn-primary">Unlock Studio</button>
+              <span class="form-note" data-i18n="admin.sessionNote">Lokální relace prohlížeče</span>
+              <button type="submit" class="btn btn-primary" data-i18n="admin.unlockBtn">Odemknout</button>
             </div>
           </form>
         </div>
@@ -460,17 +471,17 @@
     <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
       <div class="modal-card modal-card-wide">
         <div class="modal-header">
-          <h2 class="modal-title" id="adminModalTitle">Atelier CMS-Lite Dashboard</h2>
+          <h2 class="modal-title" id="adminModalTitle" data-i18n="admin.dashboardTitle">Správa obsahu (CMS-Lite)</h2>
           <div style="display:flex;align-items:center;gap:0.5rem;">
-            <button type="button" class="btn btn-secondary btn-sm" id="quickExportJsonBtn">Download JSON</button>
-            <button type="button" class="win-ctrl-btn" data-close-modal="adminModal" aria-label="Close admin dashboard">&times;</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="quickExportJsonBtn" data-i18n="admin.downloadJsonShort">Stáhnout JSON</button>
+            <button type="button" class="win-ctrl-btn" data-close-modal="adminModal" aria-label="Zavřít správu">&times;</button>
           </div>
         </div>
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab-btn is-active" data-admin-tab="artworks" role="tab">Artworks &amp; Shop</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="content" role="tab">Site Content &amp; Theme</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="videos" role="tab">Videos Hub</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="sync" role="tab">Export / Import JSON</button>
+          <button type="button" class="admin-tab-btn is-active" data-admin-tab="artworks" role="tab" data-i18n="admin.tabArtworks">Díla a e-shop</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="content" role="tab" data-i18n="admin.tabContent">Obsah a vzhled</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="videos" role="tab" data-i18n="admin.tabVideos">Videa</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="sync" role="tab" data-i18n="admin.tabSync">Export / Import JSON</button>
         </div>
         <div class="modal-body" id="adminTabContent"></div>
       </div>

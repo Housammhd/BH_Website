@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="en" data-theme="lapis">
+<html lang="cs" dir="ltr" data-theme="lapis">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Videos &amp; Lessons — Bara'ah Maya</title>
+    <title>Videa a lekce — Bara'ah Maya</title>
     <meta
       name="description"
-      content="Studio painting process films and visual mathematics lessons by fine artist and math educator Bara'ah Maya."
+      content="Filmy z procesu malby a vizuální lekce matematiky výtvarnice a pedagožky Bara'ah Maya."
     />
-    <meta property="og:title" content="Videos & Lessons — Bara'ah Maya" />
+    <meta property="og:title" content="Videa a lekce — Bara'ah Maya" />
     <meta
       property="og:description"
-      content="Studio painting process films and visual mathematics lessons by fine artist and math educator Bara'ah Maya."
+      content="Filmy z procesu malby a vizuální lekce matematiky výtvarnice a pedagožky Bara'ah Maya."
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
@@ -28,11 +28,11 @@
       <div class="container header-inner">
         <a href="./index.html" class="brand-wordmark" data-bind="site-title">Bara'ah Maya</a>
 
-        <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="./index.html#gallery" class="nav-link">Gallery</a>
-          <a href="./index.html#about" class="nav-link">About</a>
-          <a href="./videos.html" class="nav-link is-active" aria-current="page">Videos &amp; Lessons</a>
-          <a href="./index.html#contact" class="nav-link">Contact</a>
+        <nav class="primary-nav" aria-label="Hlavní navigace">
+          <a href="./index.html#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
+          <a href="./index.html#about" class="nav-link" data-i18n="nav.about">O mně</a>
+          <a href="./videos.html" class="nav-link is-active" aria-current="page" data-i18n="nav.videos">Videa a lekce</a>
+          <a href="./index.html#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
         </nav>
 
         <div class="header-action-zone">
@@ -40,16 +40,16 @@
             type="button"
             class="btn cart-trigger"
             id="openCartBtn"
-            aria-label="Open shopping cart"
+            aria-label="Otevřít nákupní košík"
           >
-            <span>Cart</span>
+            <span data-i18n="nav.cart">Košík</span>
             <span class="cart-count-text" id="headerCartCount">(0)</span>
           </button>
           <button
             type="button"
             class="mobile-menu-btn"
             id="mobileMenuBtn"
-            aria-label="Toggle navigation menu"
+            aria-label="Otevřít menu"
             aria-expanded="false"
             aria-controls="mobileNavPanel"
           >
@@ -62,57 +62,66 @@
         </div>
       </div>
 
-      <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobile navigation">
-        <a href="./index.html#gallery" class="nav-link">Gallery</a>
-        <a href="./index.html#about" class="nav-link">About</a>
-        <a href="./videos.html" class="nav-link is-active">Videos &amp; Lessons</a>
-        <a href="./index.html#contact" class="nav-link">Contact</a>
+      <nav class="mobile-nav-panel" id="mobileNavPanel" aria-label="Mobilní navigace">
+        <a href="./index.html#gallery" class="nav-link" data-i18n="nav.gallery">Galerie</a>
+        <a href="./index.html#about" class="nav-link" data-i18n="nav.about">O mně</a>
+        <a href="./videos.html" class="nav-link is-active" data-i18n="nav.videos">Videa a lekce</a>
+        <a href="./index.html#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a>
       </nav>
     </header>
 
     <main>
       <section class="page-hero" aria-labelledby="videosHeading">
         <div class="container">
-          <div class="artist-byline">
-            <img
-              class="artist-byline-avatar"
-              data-bind="artist-avatar"
-              src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
-              alt="Portrait avatar of Bara'ah Maya"
-              referrerpolicy="no-referrer"
-            />
-            <div class="artist-byline-text">
-              <span class="artist-byline-name" data-bind="site-title">Bara'ah Maya</span>
-              <p class="section-kicker">YouTube Video Hub · Studio Process &amp; Visual Mathematics</p>
+          <div class="hero-top-utility">
+            <div class="artist-byline" style="margin:0;">
+              <img
+                class="artist-byline-avatar"
+                data-bind="artist-avatar"
+                src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
+                alt="Portrét Bara'ah Maya"
+                referrerpolicy="no-referrer"
+              />
+              <div class="artist-byline-text">
+                <span class="artist-byline-name" data-bind="site-title">Bara'ah Maya</span>
+                <p class="section-kicker" data-i18n="videos.kicker">YouTube videa · Proces malby a vizuální matematika</p>
+              </div>
+            </div>
+
+            <div class="lang-switcher" role="group" aria-label="Výběr jazyka">
+              <button type="button" class="lang-btn is-active" data-lang-switch="cs">Čeština</button>
+              <button type="button" class="lang-btn" data-lang-switch="ar">العربية</button>
+              <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
             </div>
           </div>
-          <h1 class="hero-heading" id="videosHeading">Videos &amp; Lessons</h1>
-          <p class="hero-subtitle">
-            Quiet time-lapses from the easel alongside visual walks through geometry, golden proportion, and mathematical intuition. Watch directly below without leaving the studio.
+
+          <h1 class="hero-heading" id="videosHeading" data-i18n="videos.heading">Videa a lekce</h1>
+          <p class="hero-subtitle" data-i18n="videos.subtitle">
+            Klidné časosběry od malířského stojanu spolu s vizuálními procházkami geometrií, zlatou proporcí a matematickou intuicí. Sledujte přímo zde bez opuštění galerie.
           </p>
         </div>
       </section>
 
-      <section class="videos-section" aria-label="Embedded studio videos">
+      <section class="videos-section" aria-label="Vložená videa">
         <div class="container">
           <div class="gallery-toolbar">
-            <div class="filter-group" id="videoFilters" role="tablist" aria-label="Filter videos by category">
-              <button type="button" class="filter-btn is-active" data-video-filter="all" role="tab" aria-selected="true">
-                All Videos
+            <div class="filter-group" id="videoFilters" role="tablist" aria-label="Filtrovat videa podle kategorie">
+              <button type="button" class="filter-btn is-active" data-video-filter="all" role="tab" aria-selected="true" data-i18n="videos.filterAll">
+                Všechna videa
               </button>
-              <button type="button" class="filter-btn" data-video-filter="Painting Process" role="tab" aria-selected="false">
-                Painting Process
+              <button type="button" class="filter-btn" data-video-filter="Painting Process" role="tab" aria-selected="false" data-i18n="videos.catPainting">
+                Proces malby
               </button>
-              <button type="button" class="filter-btn" data-video-filter="Math Concepts" role="tab" aria-selected="false">
-                Math Concepts
+              <button type="button" class="filter-btn" data-video-filter="Math Concepts" role="tab" aria-selected="false" data-i18n="videos.catMath">
+                Matematické koncepty
               </button>
-              <button type="button" class="filter-btn" data-video-filter="Studio Notes" role="tab" aria-selected="false">
-                Studio Notes
+              <button type="button" class="filter-btn" data-video-filter="Studio Notes" role="tab" aria-selected="false" data-i18n="videos.catStudio">
+                Zápisky z ateliéru
               </button>
             </div>
 
             <div class="toolbar-right">
-              <a href="./index.html#gallery" class="hero-secondary-link">Return to Painting Gallery</a>
+              <a href="./index.html#gallery" class="hero-secondary-link" data-i18n="videos.returnGallery">Zpět do galerie obrazů</a>
             </div>
           </div>
 
@@ -131,12 +140,17 @@
           <span class="mono" title="Pi, Euler's number, Golden ratio">π · e · φ</span>
         </div>
         <div class="footer-links">
-          <a href="./index.html#gallery" class="footer-link">Gallery</a>
-          <a href="./index.html#about" class="footer-link">About</a>
-          <a href="./videos.html" class="footer-link">Videos &amp; Lessons</a>
-          <a href="./index.html#contact" class="footer-link">Contact</a>
-          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Studio Admin (Ctrl+Shift+A)">
-            Admin
+          <a href="./index.html#gallery" class="footer-link" data-i18n="nav.gallery">Galerie</a>
+          <a href="./index.html#about" class="footer-link" data-i18n="nav.about">O mně</a>
+          <a href="./videos.html" class="footer-link" data-i18n="nav.videos">Videa a lekce</a>
+          <a href="./index.html#contact" class="footer-link" data-i18n="nav.contact">Kontakt</a>
+          <div class="lang-switcher" role="group" aria-label="Jazyk v patičce">
+            <button type="button" class="lang-btn is-active" data-lang-switch="cs">CS</button>
+            <button type="button" class="lang-btn" data-lang-switch="ar">عربي</button>
+            <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+          </div>
+          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Správa (Ctrl+Shift+A)" data-i18n="nav.admin">
+            Správa
           </button>
         </div>
       </div>
@@ -144,29 +158,29 @@
 
     <!-- Shared Cart Drawer & Modals -->
     <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true"></div>
-    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Nákupní košík" aria-hidden="true">
       <div class="drawer-header">
-        <h2 class="drawer-title">Your Collection Cart</h2>
-        <button type="button" class="win-ctrl-btn" id="closeCartBtn" aria-label="Close cart">&times;</button>
+        <h2 class="drawer-title" data-i18n="cart.title">Váš košík</h2>
+        <button type="button" class="win-ctrl-btn" id="closeCartBtn" aria-label="Zavřít košík">&times;</button>
       </div>
       <div class="drawer-body" id="cartItemsContainer"></div>
       <div class="drawer-footer">
         <div class="subtotal-row">
-          <span>Subtotal</span>
+          <span data-i18n="cart.subtotal">Mezisoučet</span>
           <div>
             <div class="subtotal-value" id="cartSubtotalPrimary">0 Kč</div>
             <div class="subtotal-secondary" id="cartSubtotalSecondary">≈ €0</div>
           </div>
         </div>
-        <button type="button" class="btn btn-primary" id="proceedCheckoutBtn">Proceed to Checkout</button>
+        <button type="button" class="btn btn-primary" id="proceedCheckoutBtn" data-i18n="cart.checkoutBtn">Přejít k objednávce</button>
       </div>
     </aside>
 
     <div class="modal-overlay" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
       <div class="modal-card">
         <div class="modal-header">
-          <h2 class="modal-title" id="checkoutModalTitle">Collector Checkout</h2>
-          <button type="button" class="win-ctrl-btn" data-close-modal="checkoutModal" aria-label="Close checkout">&times;</button>
+          <h2 class="modal-title" id="checkoutModalTitle" data-i18n="checkout.title">Objednávka sběratele</h2>
+          <button type="button" class="win-ctrl-btn" data-close-modal="checkoutModal" aria-label="Zavřít objednávku">&times;</button>
         </div>
         <div class="modal-body" id="checkoutModalBody"></div>
       </div>
@@ -175,26 +189,29 @@
     <div class="modal-overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
       <div class="modal-card modal-card-narrow">
         <div class="modal-header">
-          <h2 class="modal-title" id="adminAuthTitle">Studio Admin Access</h2>
-          <button type="button" class="win-ctrl-btn" data-close-modal="adminAuthModal" aria-label="Close admin login">&times;</button>
+          <h2 class="modal-title" id="adminAuthTitle" data-i18n="admin.authTitle">Přístup do správy</h2>
+          <button type="button" class="win-ctrl-btn" data-close-modal="adminAuthModal" aria-label="Zavřít přihlášení">&times;</button>
         </div>
         <div class="modal-body">
           <form id="adminLoginForm">
             <div class="form-field">
-              <label class="form-label" for="adminPasswordInput">Studio Passcode (<span class="mono">π · e</span>)</label>
+              <label class="form-label" for="adminPasswordInput">
+                <span data-i18n="admin.passcodeLabel">Přístupový kód</span> (<span class="mono">π · e</span>)
+              </label>
               <input
                 class="form-input mono"
                 id="adminPasswordInput"
                 type="password"
                 autocomplete="current-password"
                 required
-                placeholder="Enter numeric passcode"
+                data-i18n-placeholder="admin.passcodePlaceholder"
+                placeholder="Zadejte číselný kód"
               />
             </div>
             <div class="form-feedback" id="adminAuthError" hidden role="alert"></div>
             <div class="form-footer">
-              <span class="form-note">Local browser session</span>
-              <button type="submit" class="btn btn-primary">Unlock Studio</button>
+              <span class="form-note" data-i18n="admin.sessionNote">Lokální relace prohlížeče</span>
+              <button type="submit" class="btn btn-primary" data-i18n="admin.unlockBtn">Odemknout</button>
             </div>
           </form>
         </div>
@@ -204,17 +221,17 @@
     <div class="modal-overlay" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
       <div class="modal-card modal-card-wide">
         <div class="modal-header">
-          <h2 class="modal-title" id="adminModalTitle">Atelier CMS-Lite Dashboard</h2>
+          <h2 class="modal-title" id="adminModalTitle" data-i18n="admin.dashboardTitle">Správa obsahu (CMS-Lite)</h2>
           <div style="display:flex;align-items:center;gap:0.5rem;">
-            <button type="button" class="btn btn-secondary btn-sm" id="quickExportJsonBtn">Download JSON</button>
-            <button type="button" class="win-ctrl-btn" data-close-modal="adminModal" aria-label="Close admin dashboard">&times;</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="quickExportJsonBtn" data-i18n="admin.downloadJsonShort">Stáhnout JSON</button>
+            <button type="button" class="win-ctrl-btn" data-close-modal="adminModal" aria-label="Zavřít správu">&times;</button>
           </div>
         </div>
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab-btn is-active" data-admin-tab="artworks" role="tab">Artworks &amp; Shop</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="content" role="tab">Site Content &amp; Theme</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="videos" role="tab">Videos Hub</button>
-          <button type="button" class="admin-tab-btn" data-admin-tab="sync" role="tab">Export / Import JSON</button>
+          <button type="button" class="admin-tab-btn is-active" data-admin-tab="artworks" role="tab" data-i18n="admin.tabArtworks">Díla a e-shop</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="content" role="tab" data-i18n="admin.tabContent">Obsah a vzhled</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="videos" role="tab" data-i18n="admin.tabVideos">Videa</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="sync" role="tab" data-i18n="admin.tabSync">Export / Import JSON</button>
         </div>
         <div class="modal-body" id="adminTabContent"></div>
       </div>

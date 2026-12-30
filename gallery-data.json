@@ -1,23 +1,76 @@
 {
   "site": {
-    "title": "Bara'ah Maya",
-    "artistName": "Bara'ah Maya",
+    "title": {
+      "cs": "Bara'ah Maya",
+      "ar": "براءة مايا",
+      "en": "Bara'ah Maya"
+    },
+    "artistName": {
+      "cs": "Bara'ah Maya",
+      "ar": "براءة مايا",
+      "en": "Bara'ah Maya"
+    },
     "avatarImage": "./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg",
-    "heroKicker": "Prague Atelier · Original Paintings & Mathematical Aesthetics",
-    "heroHeading": "Where Brushwork Meets Quiet Geometry",
-    "heroSubtitle": "Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light.",
-    "heroCtaText": "Explore the Gallery",
+    "heroKicker": {
+      "cs": "Originální malby a matematická estetika",
+      "ar": "لوحات أصلية وجماليات الرياضيات",
+      "en": "Original Paintings & Mathematical Aesthetics"
+    },
+    "heroHeading": {
+      "cs": "Kde se tah štětce setkává s tichou geometrií",
+      "ar": "حيث تلتقي ضربات الفرشاة بهدوء الهندسة",
+      "en": "Where Brushwork Meets Quiet Geometry"
+    },
+    "heroSubtitle": {
+      "cs": "Originální olejomalby na přírodním lnu formované více než desetiletím výuky matematiky — zkoumající zlaté proporce, harmonickou rezonanci a hmatatelné světlo.",
+      "ar": "لوحات زيتية أصلية على الكتان الخام، صاغتها أكثر من عشر سنوات في تدريس الرياضيات — تستكشف النسب الذهبية، التناغم الموجي، والضوء الملموس.",
+      "en": "Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light."
+    },
+    "heroCtaText": {
+      "cs": "Prozkoumat galerii",
+      "ar": "استكشف المعرض",
+      "en": "Explore the Gallery"
+    },
     "heroFeaturedId": "art-01",
-    "aboutHeading": "A Painter's Hand, a Mathematician's Eye",
-    "aboutLead": "Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room.",
-    "aboutParagraphs": [
-      "I am a self-employed fine artist based in Prague, working primarily in oil, cold wax, and raw mineral pigments on hand-primed Belgian linen. Alongside my studio practice, I have spent over twelve years as a mathematics educator and lifelong student of geometry, calculus, and number theory.",
-      "To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.",
-      "Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition."
-    ],
+    "aboutHeading": {
+      "cs": "Ruka malířky, oko matematičky",
+      "ar": "يد فنانة، وعين عالمة رياضيات",
+      "en": "A Painter's Hand, a Mathematician's Eye"
+    },
+    "aboutLead": {
+      "cs": "Než se pigment vůbec dotkne syrového lnu, začíná každé plátno otázkou proporce — jak logaritmická spirála dýchá v impastovém horizontu nebo jak prvočíselné intervaly ztiší celý prostor.",
+      "ar": "قبل أن يلامس اللون نسيج الكتان الخام، تبدأ كل لوحة بسؤال عن التناسب — كيف يتنفس اللولب اللوغاريتمي وسط أفق غني بالملمس، وكيف تمنح فواصل الأعداد الأولية سكوناً للمكان.",
+      "en": "Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room."
+    },
+    "aboutParagraphs": {
+      "cs": [
+        "Jsem nezávislá výtvarnice tvořící především olejem, studeným voskem a přírodními minerálními pigmenty na ručně šepsovaném belgickém lnu. Vedle ateliérové tvorby se více než dvanáct let věnuji výuce matematiky a studiu geometrie, matematické analýzy a teorie čísel.",
+        "Malba a matematika jsou pro mě dvěma jazyky pro vnímání skrytého řádu. Ve výuce pomáhám studentům vidět důkazy jako vizuální příběhy; v ateliéru nechávám expresivní strukturu špachtle zjemňovat přesnost kružnic, vlnové interference a mnohostěnného světla.",
+        "Každý originální obraz odchází z ateliéru signovaný, ošetřený ochranným lakem a doplněný podepsaným certifikátem pravosti s poznámkou o geometrické konstrukci kompozice."
+      ],
+      "ar": [
+        "أنا فنانة تشكيلية مستقلة أعمل أساساً بالألوان الزيتية والشمع البارد والأصباغ المعدنية الطبيعية على الكتان البلجيكي المُجهّز يدوياً. وإلى جانب عملي في المرسم، أمضيت أكثر من اثني عشر عاماً في تدريس الرياضيات ودراسة الهندسة والتفاضل والتكامل ونظرية الأعداد.",
+        "بالنسبة لي، الرسم والرياضيات لغتان توأمتان لإدراك النظام الخفي في العالم. في قاعة الدرس، أساعد الطلاب على رؤية البراهين كقصص بصرية؛ وفي المرسم، أترك الملمس الغني لسكين الرسم يُليّن صرامة الأقواس الهندسية وتداخل الموجات وضوء المجسمات.",
+        "تغادر كل لوحة أصلية المرسم موقّعة ومحمية بطبقة ورنيش أرشيفية، ومرفقة بشهادة أصالة موقّعة توثّق البنية الهندسية التي قامت عليها اللوحة."
+      ],
+      "en": [
+        "I am a self-employed fine artist working primarily in oil, cold wax, and raw mineral pigments on hand-primed Belgian linen. Alongside my studio practice, I have spent over twelve years as a mathematics educator and lifelong student of geometry, calculus, and number theory.",
+        "To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.",
+        "Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition."
+      ]
+    },
     "contactEmail": "studio@baraahmaya.art",
-    "contactLocation": "Vinohrady, Prague · Czech Republic",
-    "studioHours": "Visits by private appointment · Worldwide insured crate shipping",
+    "contactLocation": {
+      "cs": "Praha · Česká republika",
+      "ar": "براغ · جمهورية التشيك",
+      "en": "Prague · Czech Republic"
+    },
+    "studioHours": {
+      "cs": "Návštěvy po předchozí domluvě · Pojištěná přeprava v dřevěných bednách po celém světě",
+      "ar": "الزيارات بموعد مسبق · شحن مؤمّن في صناديق خشبية إلى جميع أنحاء العالم",
+      "en": "Visits by private appointment · Worldwide insured crate shipping"
+    },
+    "defaultLanguage": "cs",
     "currencyDefault": "CZK",
     "exchangeRateEurToCzk": 25,
     "accentTheme": "lapis",
@@ -29,9 +82,17 @@
       "id": "art-01",
       "catalogNo": "No. 01",
       "type": "painting",
-      "title": "Golden Solstice Study",
+      "title": {
+        "cs": "Studie zlatého slunovratu",
+        "ar": "دراسة الانقلاب الذهبي",
+        "en": "Golden Solstice Study"
+      },
       "year": "2026",
-      "medium": "Oil, burnt ochre pigment & 23k gold leaf on raw linen",
+      "medium": {
+        "cs": "Olej, pálený okr a 23k plátkové zlato na surovém lnu",
+        "ar": "ألوان زيتية، صبغة المغرة المحروقة وورق ذهب عيار ٢٣ على كتان خام",
+        "en": "Oil, burnt ochre pigment & 23k gold leaf on raw linen"
+      },
       "dimensions": "90 × 68 cm",
       "priceCZK": 28500,
       "priceEUR": 1140,
@@ -39,17 +100,37 @@
       "featured": true,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_golden_solstice_1798605364486.jpg",
-      "mathNote": "Constructed on nested φ = (1 + √5)/2 divisions with hand-burnished logarithmic arcs.",
-      "story": "Painted across six weeks of winter morning light, Golden Solstice Study balances raw, unprimed linen fibers against sweeping impasto strokes of Prussian blue and warm burnt sienna. A delicate 23-karat gold leaf spiral anchors the lower-right horizon, recalling how natural erosion and mathematical proportion converge at equilibrium.",
-      "shippingNote": "Ships stretched and wired in a custom wooden art crate with full transit insurance."
+      "mathNote": {
+        "cs": "Konstruováno na vnořených děleních φ = (1 + √5)/2 s ručně hlazenými logaritmickými oblouky.",
+        "ar": "بُنيت اللوحة على تقسيمات النسبة الذهبية φ = (1 + √5)/2 مع أقواس لوغاريتمية مذهّبة يدوياً.",
+        "en": "Constructed on nested φ = (1 + √5)/2 divisions with hand-burnished logarithmic arcs."
+      },
+      "story": {
+        "cs": "Malováno během šesti týdnů zimního ranního světla. Studie zlatého slunovratu vyvažuje surová vlákna nešepsovaného lnu proti rozmáchlým impastovým tahům pruské modři a teplé pálené sieny. Jemná spirála z 23karátového zlata ukotvuje pravý dolní horizont a připomíná, jak se přírodní eroze a matematická proporce setkávají v rovnováze.",
+        "ar": "رُسمت على مدى ستة أسابيع في ضوء الصباح الشتوي، وتوازن «دراسة الانقلاب الذهبي» بين ألياف الكتان الخام وضربات كثيفة من الأزرق البروسي والمغرة الدافئة. يرسّخ لولب دقيق من ورق الذهب عيار ٢٣ الأفق السفلي الأيمن، مستحضراً التقاء التآكل الطبيعي بالتناسب الرياضي في لحظة اتزان.",
+        "en": "Painted across six weeks of winter morning light, Golden Solstice Study balances raw, unprimed linen fibers against sweeping impasto strokes of Prussian blue and warm burnt sienna. A delicate 23-karat gold leaf spiral anchors the lower-right horizon, recalling how natural erosion and mathematical proportion converge at equilibrium."
+      },
+      "shippingNote": {
+        "cs": "Zasíláno napnuté na rámu v zakázkové dřevěné přepravní bedně s plným pojištěním.",
+        "ar": "تُشحن مشدودة وجاهزة للتعليق داخل صندوق خشبي مخصص مع تأمين شامل أثناء النقل.",
+        "en": "Ships stretched and wired in a custom wooden art crate with full transit insurance."
+      }
     },
     {
       "id": "art-02",
       "catalogNo": "No. 02",
       "type": "painting",
-      "title": "Lapis Harmonics II",
+      "title": {
+        "cs": "Lapisové harmonie II",
+        "ar": "تناغمات اللازورد ٢",
+        "en": "Lapis Harmonics II"
+      },
       "year": "2026",
-      "medium": "Oil & cold wax medium on gessoed birch panel",
+      "medium": {
+        "cs": "Olej a studený vosk na šepsované březové desce",
+        "ar": "ألوان زيتية وشمع بارد على لوح خشب بتولا مُجهّز",
+        "en": "Oil & cold wax medium on gessoed birch panel"
+      },
       "dimensions": "60 × 80 cm",
       "priceCZK": 22000,
       "priceEUR": 880,
@@ -57,17 +138,37 @@
       "featured": false,
       "aspectRatio": "3:4",
       "image": "./src/assets/images/painting_lapis_harmonics_1798605364732.jpg",
-      "mathNote": "Incised chalk-white curves trace superposed sine waves y = sin(kx) + ½sin(2kx).",
-      "story": "Inspired by Fourier series and evening light across blue stone facades, this vertical panel layers twelve translucent glazes of ultramarine, indigo, and warm parchment ivory. Fine standing-wave lines were drawn directly into damp cold wax with an etching needle, catching subtle side light from every viewing angle.",
-      "shippingNote": "Ready to hang on recessed birch cradle; shipped in archival foam-lined art packaging."
+      "mathNote": {
+        "cs": "Ryté křídově bílé křivky sledují superpozici sinusových vln y = sin(kx) + ½sin(2kx).",
+        "ar": "الخطوط البيضاء المحفورة تتبع تراكب موجات الجيب y = sin(kx) + ½sin(2kx).",
+        "en": "Incised chalk-white curves trace superposed sine waves y = sin(kx) + ½sin(2kx)."
+      },
+      "story": {
+        "cs": "Inspirováno Fourierovými řadami a večerním světlem na modrošedých kamenných fasádách. Tato vertikální deska vrství dvanáct průsvitných lazur ultramarínu, indiga a teplé pergamenové slonoviny. Jemné linie stojatého vlnění byly vyryty přímo do vlhkého studeného vosku rycí jehlou a zachycují světlo z každého úhlu.",
+        "ar": "استلهمت هذه اللوحة العمودية من متسلسلات فورييه وضوء المساء على الواجهات الحجرية الزرقاء، حيث تتراكب اثنتا عشرة طبقة شفافة من اللازورد والنيلي والعاج الدافئ. حُفرت خطوط الموجات المستقرة مباشرة داخل الشمع البارد الرطب لتلتقط الضوء الجانبي من كل زاوية.",
+        "en": "Inspired by Fourier series and evening light across blue stone facades, this vertical panel layers twelve translucent glazes of ultramarine, indigo, and warm parchment ivory. Fine standing-wave lines were drawn directly into damp cold wax with an etching needle, catching subtle side light from every viewing angle."
+      },
+      "shippingNote": {
+        "cs": "Připraveno k zavěšení na zapuštěném březovém rámu; zasíláno v archivním ochranném obalu.",
+        "ar": "جاهزة للتعليق على إطار خشبي غائر؛ تُشحن في تغليف أرشيفي مبطّن.",
+        "en": "Ready to hang on recessed birch cradle; shipped in archival foam-lined art packaging."
+      }
     },
     {
       "id": "art-03",
       "catalogNo": "No. 03",
       "type": "painting",
-      "title": "Bohemian Polyhedra",
+      "title": {
+        "cs": "České mnohostěny",
+        "ar": "متعددات السطوح البوهيمية",
+        "en": "Bohemian Polyhedra"
+      },
       "year": "2025",
-      "medium": "Oil on hand-primed Belgian linen",
+      "medium": {
+        "cs": "Olej na ručně šepsovaném belgickém lnu",
+        "ar": "ألوان زيتية على كتان بلجيكي مُجهّز يدوياً",
+        "en": "Oil on hand-primed Belgian linen"
+      },
       "dimensions": "75 × 56 cm",
       "priceCZK": 24800,
       "priceEUR": 990,
@@ -75,17 +176,37 @@
       "featured": false,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_bohemian_polyhedra_1798605367469.jpg",
-      "mathNote": "A quiet dialogue between the regular icosahedron (V − E + F = 2), sphere, and proportional divider.",
-      "story": "A contemporary nod to Renaissance studio still lifes, Bohemian Polyhedra gathers three objects from my teaching desk—a hand-blown Bohemian glass icosahedron, a warm alabaster sphere, and my grandfather's brass proportional divider—resting on fractured limestone beside an open afternoon window.",
-      "shippingNote": "Ships stretched on museum-grade kiln-dried pine bars with Certificate of Authenticity."
+      "mathNote": {
+        "cs": "Tichý dialog mezi pravidelným dvacetistěnem (V − E + F = 2), koulí a proporčním kružítkem.",
+        "ar": "حوار هادئ بين المجسم العشريني المنتظم (V − E + F = 2) والكرة والفرجار النسبي النحاسي.",
+        "en": "A quiet dialogue between the regular icosahedron (V − E + F = 2), sphere, and proportional divider."
+      },
+      "story": {
+        "cs": "Současná pocta renesančním zátiším z ateliéru. České mnohostěny shromažďují tři předměty z mého učitelského stolu — ručně foukaný český skleněný dvacetistěn, teplou alabastrovou kouli a mosazné proporční kružítko — položené na lámaném vápenci vedle otevřeného odpoledního okna.",
+        "ar": "تحية معاصرة لطبيعة المراسم الصامتة في عصر النهضة، تجمع اللوحة ثلاثة أشياء من مكتب التدريس الخاص بي: مجسم عشريني من الزجاج البوهيمي المنفوخ يدوياً، وكرة من المرمر الدافئ، وفرجار نسبي نحاسي عتيق على حجر جيري بجوار نافذة تفيض بضوء العصر.",
+        "en": "A contemporary nod to Renaissance studio still lifes, Bohemian Polyhedra gathers three objects from my teaching desk—a hand-blown Bohemian glass icosahedron, a warm alabaster sphere, and my grandfather's brass proportional divider—resting on fractured limestone beside an open afternoon window."
+      },
+      "shippingNote": {
+        "cs": "Zasíláno napnuté na muzejních klínových lištách s certifikátem pravosti.",
+        "ar": "تُشحن مشدودة على إطار خشبي متحفي مع شهادة أصالة موقّعة.",
+        "en": "Ships stretched on museum-grade kiln-dried pine bars with Certificate of Authenticity."
+      }
     },
     {
       "id": "art-04",
       "catalogNo": "No. 04",
       "type": "painting",
-      "title": "Euler's Nocturne",
+      "title": {
+        "cs": "Eulerovo nokturno",
+        "ar": "ليلية أويلر",
+        "en": "Euler's Nocturne"
+      },
       "year": "2025",
-      "medium": "Oil on unstretched archival linen (mounted on panel)",
+      "medium": {
+        "cs": "Olej na archivním lnu (kašírováno na desce)",
+        "ar": "ألوان زيتية على كتان أرشيفي مثبّت على لوح",
+        "en": "Oil on unstretched archival linen (mounted on panel)"
+      },
       "dimensions": "50 × 66 cm",
       "priceCZK": 18500,
       "priceEUR": 740,
@@ -93,17 +214,37 @@
       "featured": false,
       "aspectRatio": "3:4",
       "image": "./src/assets/images/painting_euler_nocturne_1798605367092.jpg",
-      "mathNote": "Concentric nocturnal ripples echo periodic circular motion on the complex unit circle e^(iθ).",
-      "story": "Painted from sketches made along the Vltava at dusk, Euler's Nocturne meditates on quiet rotational symmetry. Deep indigo brushwork recedes into wooded silhouettes while thick, pale-gold impasto ripples catch a slender crescent moon in the center of the water.",
-      "shippingNote": "Private Collection, Vienna. Commissions in a related palette available upon request."
+      "mathNote": {
+        "cs": "Soustředné noční vlnky odrážejí periodický kruhový pohyb na komplexní jednotkové kružnici e^(iθ).",
+        "ar": "التموجات الدائرية المتراكزة تستحضر الحركة الدورية على دائرة الوحدة المركّبة e^(iθ).",
+        "en": "Concentric nocturnal ripples echo periodic circular motion on the complex unit circle e^(iθ)."
+      },
+      "story": {
+        "cs": "Namalováno podle soumrakových skic u řeky. Eulerovo nokturno rozjímá nad tichou rotační symetrií: hluboké tahy indiga ustupují do siluet stromů, zatímco husté světle zlaté vlnky zachycují štíhlý srpek měsíce ve středu vodní hladiny.",
+        "ar": "رُسمت من تخطيطات الغسق على ضفة النهر، وتتأمل «ليلية أويلر» سكون التماثل الدوراني. تتراجع ضربات النيلي العميق نحو ظلال الأشجار بينما تعكس تموجات ذهبية شاحبة كثيفة هلالاً رقيقاً في قلب الماء.",
+        "en": "Painted from sketches made along the river at dusk, Euler's Nocturne meditates on quiet rotational symmetry. Deep indigo brushwork recedes into wooded silhouettes while thick, pale-gold impasto ripples catch a slender crescent moon in the center of the water."
+      },
+      "shippingNote": {
+        "cs": "Soukromá sbírka, Vídeň. Zakázky v příbuzné barevnosti na vyžádání.",
+        "ar": "ضمن مجموعة خاصة في فيينا. يمكن طلب أعمال مخصصة بروح لونية مشابهة.",
+        "en": "Private Collection, Vienna. Commissions in a related palette available upon request."
+      }
     },
     {
       "id": "art-05",
       "catalogNo": "No. 05",
       "type": "painting",
-      "title": "Tessellation Botanica",
+      "title": {
+        "cs": "Botanická teselace",
+        "ar": "تبليط نباتي",
+        "en": "Tessellation Botanica"
+      },
       "year": "2026",
-      "medium": "Oil glaze, raw umber & archival graphite on raw linen",
+      "medium": {
+        "cs": "Olejová lazura, přírodní umbra a archivní grafit na surovém lnu",
+        "ar": "طبقات زيتية شفافة وأومبر طبيعي وغرافيت أرشيفي على كتان خام",
+        "en": "Oil glaze, raw umber & archival graphite on raw linen"
+      },
       "dimensions": "80 × 60 cm",
       "priceCZK": 21200,
       "priceEUR": 850,
@@ -111,17 +252,37 @@
       "featured": false,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_tessellation_botanica_1798605366025.jpg",
-      "mathNote": "Phyllotaxis spiral divergence angle ≈ 137.5° paired with equiangular chamber growth.",
-      "story": "Botanical growth follows quiet mathematical economy. In Tessellation Botanica, I left the initial compass-and-straightedge graphite construction lines visible beneath translucent washes of forest sage, raw umber, and muted bronze—revealing the invisible scaffolding shared by a wild teasel head and a chambered nautilus.",
-      "shippingNote": "Sealed with matte UV archival varnish; ships worldwide with tracked courier."
+      "mathNote": {
+        "cs": "Fylotaxní úhel rozbíhavosti spirály ≈ 137,5° ve spojení s rovnoramenným růstem komůrek loděnky.",
+        "ar": "زاوية التباعد الحلزوني النباتي ≈ ١٣٧٫٥° مقترنة بنمو حجرات النوتيلوس اللوغاريتمي.",
+        "en": "Phyllotaxis spiral divergence angle ≈ 137.5° paired with equiangular chamber growth."
+      },
+      "story": {
+        "cs": "Botanický růst se řídí tichou matematickou úsporností. V obraze Botanická teselace jsem ponechala původní konstrukční čáry tužkou a kružítkem viditelné pod průsvitnými lazurami šalvějové zeleně, umbry a tlumeného bronzu — odhalují tak neviditelnou osnovu společnou divoké štětce a schránce loděnky.",
+        "ar": "يتّبع النمو النباتي اقتصاداً رياضياً هادئاً. في «تبليط نباتي» أبقيت خطوط الإنشاء الهندسي الأولية بقلم الرصاص والفرجار ظاهرة تحت طبقات شفافة من الأخضر المريمي والبني الترابي والبرونز الهادئ، لتكشف البنية الخفية المشتركة بين النبات وقوقعة النوتيلوس.",
+        "en": "Botanical growth follows quiet mathematical economy. In Tessellation Botanica, I left the initial compass-and-straightedge graphite construction lines visible beneath translucent washes of forest sage, raw umber, and muted bronze—revealing the invisible scaffolding shared by a wild teasel head and a chambered nautilus."
+      },
+      "shippingNote": {
+        "cs": "Ošetřeno matným UV archivním lakem; celosvětová sledovaná přeprava.",
+        "ar": "محمية بورنيش أرشيفي غير لامع مقاوم للأشعة؛ شحن دولي مع رقم تتبّع.",
+        "en": "Sealed with matte UV archival varnish; ships worldwide with tracked courier."
+      }
     },
     {
       "id": "art-06",
       "catalogNo": "No. 06",
       "type": "painting",
-      "title": "Prime Horizons",
+      "title": {
+        "cs": "Prvočíselné horizonty",
+        "ar": "آفاق الأعداد الأولية",
+        "en": "Prime Horizons"
+      },
       "year": "2025",
-      "medium": "Heavy impasto oil on raw linen canvas",
+      "medium": {
+        "cs": "Silné olejové impasto špachtlí na surovém lnu",
+        "ar": "ألوان زيتية كثيفة بسكين الرسم على كتان خام",
+        "en": "Heavy impasto oil on raw linen canvas"
+      },
       "dimensions": "70 × 70 cm",
       "priceCZK": 19600,
       "priceEUR": 785,
@@ -129,74 +290,162 @@
       "featured": false,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_prime_horizons_1798605367325.jpg",
-      "mathNote": "Vertical and horizontal column widths correspond proportionally to the sequence 2, 3, 5, 7, 11.",
-      "story": "Built strictly with wide steel palette knives, Prime Horizons translates the irregular yet deeply balanced rhythm of prime numbers into warm architectural slabs of Venetian red, slate indigo, travertine cream, and raw sienna. Every edge retains physical ridges that cast subtle micro-shadows across the canvas.",
-      "shippingNote": "Ready to hang unframed or in a natural oak floater frame upon request."
+      "mathNote": {
+        "cs": "Šířky svislých i vodorovných polí odpovídají proporcím posloupnosti prvočísel 2, 3, 5, 7, 11.",
+        "ar": "تتناسب أعراض الأعمدة الأفقية والرأسية مع متتالية الأعداد الأولية ٢، ٣، ٥، ٧، ١١.",
+        "en": "Vertical and horizontal column widths correspond proportionally to the sequence 2, 3, 5, 7, 11."
+      },
+      "story": {
+        "cs": "Vytvořeno výhradně širokými ocelovými špachtlemi. Prvočíselné horizonty převádějí nepravidelný, a přesto hluboce vyvážený rytmus prvočísel do teplých architektonických ploch benátské červeně, břidlicového indiga, travertinové krémové a surové sieny.",
+        "ar": "بُنيت اللوحة بالكامل باستخدام سكاكين الرسم الفولاذية العريضة، لتترجم الإيقاع غير المنتظم والمتوازن في آنٍ واحد للأعداد الأولية إلى كتل لونية دافئة من الأحمر البندقي والنيلي الرمادي والكريمي والترابي.",
+        "en": "Built strictly with wide steel palette knives, Prime Horizons translates the irregular yet deeply balanced rhythm of prime numbers into warm architectural slabs of Venetian red, slate indigo, travertine cream, and raw sienna. Every edge retains physical ridges that cast subtle micro-shadows across the canvas."
+      },
+      "shippingNote": {
+        "cs": "Připraveno k zavěšení bez rámu nebo na přání v dubovém stínovém rámu.",
+        "ar": "جاهزة للتعليق دون إطار أو داخل إطار بلوط طبيعي عائم حسب الطلب.",
+        "en": "Ready to hang unframed or in a natural oak floater frame upon request."
+      }
     },
     {
       "id": "course-01",
       "catalogNo": "Course 01",
       "type": "course",
-      "title": "Geometry of Composition for Painters",
+      "title": {
+        "cs": "Geometrie kompozice pro malíře",
+        "ar": "هندسة التكوين للرسامين",
+        "en": "Geometry of Composition for Painters"
+      },
       "year": "2026",
-      "medium": "Self-paced Digital Video Course · 8 HD Lessons + PDF Worksheets",
-      "dimensions": "4.5 hours total",
+      "medium": {
+        "cs": "Online videokurz vlastním tempem · 8 HD lekcí + PDF pracovní listy",
+        "ar": "دورة فيديو رقمية ذاتية الوتيرة · ٨ دروس عالية الدقة + أوراق عمل PDF",
+        "en": "Self-paced Digital Video Course · 8 HD Lessons + PDF Worksheets"
+      },
+      "dimensions": "4,5 hod.",
       "priceCZK": 2400,
       "priceEUR": 96,
       "available": true,
       "featured": false,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_golden_solstice_1798605364486.jpg",
-      "mathNote": "Covers golden rectangles, harmonic armatures, root-2 grids, and organic focal balance.",
-      "story": "A practical, studio-filmed course showing painters how to use classical geometric armatures without stiffening their brushwork. Includes downloadable transparent grid overlays, live oil-sketch demonstrations, and composition critiques.",
-      "shippingNote": "Instant digital access link delivered via email upon purchase."
+      "mathNote": {
+        "cs": "Zlaté obdélníky, harmonické osnovy, mřížky √2 a přirozená kompoziční rovnováha.",
+        "ar": "تغطي المستطيلات الذهبية والشبكات التوافقية وجذر ٢ والتوازن البصري العضوي.",
+        "en": "Covers golden rectangles, harmonic armatures, root-2 grids, and organic focal balance."
+      },
+      "story": {
+        "cs": "Praktický kurz natočený v ateliéru, který malířům ukazuje, jak využívat klasické geometrické osnovy, aniž by jejich rukopis ztratil uvolněnost. Zahrnuje mřížky ke stažení a živé ukázky olejových skic.",
+        "ar": "دورة عملية مصوّرة في المرسم توضح للرسامين كيفية استخدام البنى الهندسية الكلاسيكية دون تقييد عفوية ضربات الفرشاة، وتشمل شبكات قابلة للتحميل وعروض رسم زيتي مباشرة.",
+        "en": "A practical, studio-filmed course showing painters how to use classical geometric armatures without stiffening their brushwork. Includes downloadable transparent grid overlays, live oil-sketch demonstrations, and composition critiques."
+      },
+      "shippingNote": {
+        "cs": "Okamžitý digitální přístup doručený e-mailem po dokončení objednávky.",
+        "ar": "يُرسل رابط الوصول الرقمي الفوري عبر البريد الإلكتروني فور إتمام الطلب.",
+        "en": "Instant digital access link delivered via email upon purchase."
+      }
     },
     {
       "id": "course-02",
       "catalogNo": "Course 02",
       "type": "course",
-      "title": "Visual Calculus & Mathematical Intuition",
+      "title": {
+        "cs": "Vizuální matematická analýza a intuice",
+        "ar": "التفاضل والتكامل البصري والحدس الرياضي",
+        "en": "Visual Calculus & Mathematical Intuition"
+      },
       "year": "2026",
-      "medium": "Digital Lesson Series · 10 Illustrated Lectures + Problem Guide",
-      "dimensions": "6 hours total",
+      "medium": {
+        "cs": "Digitální série lekcí · 10 ilustrovaných přednášek + průvodce příklady",
+        "ar": "سلسلة دروس رقمية · ١٠ محاضرات مصوّرة + دليل تمارين",
+        "en": "Digital Lesson Series · 10 Illustrated Lectures + Problem Guide"
+      },
+      "dimensions": "6 hod.",
       "priceCZK": 1950,
       "priceEUR": 78,
       "available": true,
       "featured": false,
       "aspectRatio": "4:3",
       "image": "./src/assets/images/painting_lapis_harmonics_1798605364732.jpg",
-      "mathNote": "Limits, derivatives, integrals, and Fourier waves taught through hand-drawn visual geometry.",
-      "story": "Designed for curious adults, high school students, and creative minds who want to truly understand why calculus works rather than memorize formulas. Every concept is drawn visually from first principles.",
-      "shippingNote": "Instant digital access link delivered via email upon purchase."
+      "mathNote": {
+        "cs": "Limity, derivace, integrály a Fourierovy vlny vysvětlené pomocí ručně kreslené geometrie.",
+        "ar": "النهايات والمشتقات والتكاملات وموجات فورييه مشروحة بالرسم الهندسي اليدوي.",
+        "en": "Limits, derivatives, integrals, and Fourier waves taught through hand-drawn visual geometry."
+      },
+      "story": {
+        "cs": "Určeno zvídavým studentům i tvořivým dospělým, kteří chtějí skutečně pochopit, proč diferenciální a integrální počet funguje, místo pouhého memorování vzorců.",
+        "ar": "مُصمّمة للطلاب الفضوليين والعقول المبدعة الراغبة في فهم جوهر التفاضل والتكامل بصرياً بدلاً من حفظ القوانين الصماء.",
+        "en": "Designed for curious adults, high school students, and creative minds who want to truly understand why calculus works rather than memorize formulas. Every concept is drawn visually from first principles."
+      },
+      "shippingNote": {
+        "cs": "Okamžitý digitální přístup doručený e-mailem po dokončení objednávky.",
+        "ar": "يُرسل رابط الوصول الرقمي الفوري عبر البريد الإلكتروني فور إتمام الطلب.",
+        "en": "Instant digital access link delivered via email upon purchase."
+      }
     }
   ],
   "videos": [
     {
       "id": "vid-01",
-      "title": "Laying Gold Leaf Along a Fibonacci Spiral on Raw Linen",
+      "title": {
+        "cs": "Nanášení plátkového zlata podél Fibonacciho spirály na surový len",
+        "ar": "تذهيب لولب فيبوناتشي بورق الذهب على الكتان الخام",
+        "en": "Laying Gold Leaf Along a Fibonacci Spiral on Raw Linen"
+      },
       "category": "Painting Process",
       "duration": "12:18",
-      "date": "March 2026",
+      "date": {
+        "cs": "Březen 2026",
+        "ar": "مارس ٢٠٢٦",
+        "en": "March 2026"
+      },
       "youtubeId": "M7lc1UVf-VE",
-      "description": "A quiet studio time-lapse and commentary showing how I prime raw Belgian linen, map compass arcs in charcoal, and apply 23k gold leaf over textured burnt ochre oil glazes."
+      "description": {
+        "cs": "Klidný časosběr z ateliéru s komentářem: jak šepsuji belgický len, rýsuji kružítkem oblouky uhlem a pokládám 23karátové zlato na strukturované lazury páleného okru.",
+        "ar": "فيلم هادئ من داخل المرسم مع شرح تفصيلي لطريقة تجهيز الكتان البلجيكي ورسم الأقواس بالفحم ووضع ورق الذهب عيار ٢٣ فوق طبقات الزيت.",
+        "en": "A quiet studio time-lapse and commentary showing how I prime raw Belgian linen, map compass arcs in charcoal, and apply 23k gold leaf over textured burnt ochre oil glazes."
+      }
     },
     {
       "id": "vid-02",
-      "title": "Why Euler's Identity Feels Like a Painting",
+      "title": {
+        "cs": "Proč Eulerova identita působí jako obraz",
+        "ar": "لماذا تشبه متطابقة أويلر لوحة فنية",
+        "en": "Why Euler's Identity Feels Like a Painting"
+      },
       "category": "Math Concepts",
       "duration": "14:45",
-      "date": "February 2026",
+      "date": {
+        "cs": "Únor 2026",
+        "ar": "فبراير ٢٠٢٦",
+        "en": "February 2026"
+      },
       "youtubeId": "mvmuCPvRoWQ",
-      "description": "An intuitive visual walk through e^(iπ) + 1 = 0 using rotation, growth, and symmetry—drawn step by step on studio paper so every symbol becomes tangible."
+      "description": {
+        "cs": "Intuitivní vizuální průvodce rovnicí e^(iπ) + 1 = 0 skrze rotaci, růst a symetrii — kresleno krok za krokem na ateliérový papír.",
+        "ar": "رحلة بصرية بديهية في معادلة e^(iπ) + 1 = 0 عبر الدوران والنمو والتماثل، مرسومة خطوة بخطوة على ورق المرسم.",
+        "en": "An intuitive visual walk through e^(iπ) + 1 = 0 using rotation, growth, and symmetry—drawn step by step on studio paper so every symbol becomes tangible."
+      }
     },
     {
       "id": "vid-03",
-      "title": "Mixing Cold Wax & Ultramarine Glazes for Atmospheric Depth",
+      "title": {
+        "cs": "Míchání studeného vosku a ultramarínových lazur pro hloubku prostoru",
+        "ar": "مزج الشمع البارد وطبقات اللازورد لخلق عمق بصري",
+        "en": "Mixing Cold Wax & Ultramarine Glazes for Atmospheric Depth"
+      },
       "category": "Painting Process",
       "duration": "09:52",
-      "date": "January 2026",
+      "date": {
+        "cs": "Leden 2026",
+        "ar": "يناير ٢٠٢٦",
+        "en": "January 2026"
+      },
       "youtubeId": "aqz-KE-bpKQ",
-      "description": "How cold wax medium transforms oil pigment into a luminous, matte surface ideal for incising fine geometric lines and standing-wave textures."
+      "description": {
+        "cs": "Jak médium studeného vosku proměňuje olejový pigment v zářivý matný povrch ideální pro rytí jemných geometrických linií a vlnových struktur.",
+        "ar": "كيف يحوّل وسيط الشمع البارد الصبغة الزيتية إلى سطح مخملي مضيء مثالي لحفر الخطوط الهندسية الدقيقة.",
+        "en": "How cold wax medium transforms oil pigment into a luminous, matte surface ideal for incising fine geometric lines and standing-wave textures."
+      }
     }
   ]
 }
