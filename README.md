@@ -1,4 +1,4 @@
-# Atelier Klára Novotná — Fine Art Portfolio & Web-Shop (GitHub Pages Ready)
+# Bara'ah Maya — Fine Art Portfolio & Web-Shop (GitHub Pages Ready)
 
 A static, zero-build personal portfolio and e-commerce storefront crafted in pure **HTML5**, **CSS3**, and **vanilla JavaScript**.
 

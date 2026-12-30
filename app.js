@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * Atelier Klára Novotná — Static Portfolio, E-Commerce & CMS-Lite Engine
+ * Bara'ah Maya — Static Portfolio, E-Commerce & CMS-Lite Engine
  * Pure modern vanilla JavaScript (zero build step, GitHub Pages ready)
  *
  * Modules inside this file:
@@ -21,15 +21,15 @@
      1. Configuration & Embedded Default Data (Mirrors gallery-data.json)
      -------------------------------------------------------------------------- */
   const ADMIN_PASSCODE = '3142718'; // Playful nod to π (3.14) and e (2.718)
-  const STORAGE_DATA_KEY = 'atelier_gallery_data_v1';
+  const STORAGE_DATA_KEY = 'atelier_gallery_data_v2';
   const STORAGE_CART_KEY = 'atelier_cart_v1';
   const STORAGE_CURRENCY_KEY = 'atelier_currency_v1';
   const SESSION_ADMIN_KEY = 'atelier_admin_unlocked_v1';
 
   const DEFAULT_DATA = {
     site: {
-      title: 'Atelier Klára Novotná',
-      artistName: 'Klára Novotná',
+      title: "Bara'ah Maya",
+      artistName: "Bara'ah Maya",
       heroKicker: 'Prague Atelier · Original Paintings & Mathematical Aesthetics',
       heroHeading: 'Where Brushwork Meets Quiet Geometry',
       heroSubtitle:
@@ -44,7 +44,7 @@
         'To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.',
         'Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition.'
       ],
-      contactEmail: 'studio@klaranovotna.art',
+      contactEmail: 'studio@baraahmaya.art',
       contactLocation: 'Vinohrady, Prague · Czech Republic',
       studioHours: 'Visits by private appointment · Worldwide insured crate shipping',
       currencyDefault: 'CZK',
@@ -979,8 +979,8 @@
     if (product && msg) {
       if (topic) topic.value = product.available ? 'Painting Acquisition' : 'Custom Commission';
       msg.value = product.available
-        ? `Hello Klára, I would like to inquire about "${product.title}" (${product.catalogNo}, ${product.dimensions}).`
-        : `Hello Klára, I admired "${product.title}" (${product.catalogNo}) in your archive and would love to discuss a related commission.`;
+        ? `Hello Bara'ah, I would like to inquire about "${product.title}" (${product.catalogNo}, ${product.dimensions}).`
+        : `Hello Bara'ah, I admired "${product.title}" (${product.catalogNo}) in your archive and would love to discuss a related commission.`;
     }
     if (section) {
       section.scrollIntoView({ behavior: 'smooth' });
@@ -1175,7 +1175,7 @@
    * ==========================================================================
    */
   async function handleCheckout(cartItems, customerData) {
-    const orderRef = `AKN-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const orderRef = `BM-${new Date().getFullYear()}-${Math.floor(1000 + Math.random() * 9000)}`;
     const currency = state.currency;
     const totalCZK = cartItems.reduce((s, item) => s + item.unitPriceCZK * item.qty, 0);
     const totalEUR = cartItems.reduce((s, item) => s + item.unitPriceEUR * item.qty, 0);
