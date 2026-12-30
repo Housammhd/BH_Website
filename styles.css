@@ -906,17 +906,77 @@ a {
   color: var(--ink-primary);
 }
 
+.artist-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+}
+
+.artist-byline-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  flex-shrink: 0;
+}
+
+.artist-byline-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.artist-byline-name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
+}
+
+.artist-byline .section-kicker {
+  margin: 0;
+}
+
 .about-plate-column {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.geometry-plate {
+.artist-portrait-plate {
+  margin: 0;
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
-  padding: 1.75rem;
+  padding: 1.25rem;
+}
+
+.artist-portrait-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-subtle);
+}
+
+.artist-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.geometry-plate {
+  margin: 0;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
 }
 
 .geometry-svg {

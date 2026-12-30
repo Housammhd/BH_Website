@@ -77,9 +77,21 @@
         <div class="container">
           <div class="hero-grid">
             <div class="hero-copy">
-              <p class="section-kicker" id="heroKicker">
-                Prague Atelier · Original Paintings &amp; Mathematical Aesthetics
-              </p>
+              <div class="artist-byline">
+                <img
+                  class="artist-byline-avatar"
+                  data-bind="artist-avatar"
+                  src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
+                  alt="Portrait avatar of Bara'ah Maya"
+                  referrerpolicy="no-referrer"
+                />
+                <div class="artist-byline-text">
+                  <span class="artist-byline-name" data-bind="site-title">Bara'ah Maya</span>
+                  <p class="section-kicker" id="heroKicker">
+                    Prague Atelier · Original Paintings &amp; Mathematical Aesthetics
+                  </p>
+                </div>
+              </div>
               <h1 class="hero-heading" id="heroHeading">
                 Where Brushwork Meets Quiet Geometry
               </h1>
@@ -198,7 +210,45 @@
               </div>
             </div>
 
-            <aside class="about-plate-column" aria-label="Geometric proportion study and studio details">
+            <aside class="about-plate-column" aria-label="Artist portrait, studio details, and geometric proportion study">
+              <figure class="artist-portrait-plate">
+                <div class="artist-portrait-frame">
+                  <img
+                    class="artist-portrait-img"
+                    data-bind="artist-avatar"
+                    src="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg"
+                    alt="Illustrated portrait of Bara'ah Maya surrounded by calculus integrals and geometric arcs"
+                    referrerpolicy="no-referrer"
+                  />
+                </div>
+                <figcaption class="figure-caption">
+                  Fig. 01 — Bara'ah Maya · Fine artist, mathematician, and educator.
+                </figcaption>
+              </figure>
+
+              <dl class="accession-dl">
+                <div class="accession-row">
+                  <dt>Practice</dt>
+                  <dd>Oil, cold wax, mineral pigment &amp; gold leaf on Belgian linen</dd>
+                </div>
+                <div class="accession-row">
+                  <dt>Mathematics</dt>
+                  <dd>M.Sc. Mathematics Education · 12+ years classroom &amp; private mentoring</dd>
+                </div>
+                <div class="accession-row">
+                  <dt>Provenance</dt>
+                  <dd>Signed Certificate of Authenticity included with every original work</dd>
+                </div>
+                <div class="accession-row">
+                  <dt>Lessons</dt>
+                  <dd>
+                    <a href="./videos.html" style="color: var(--accent); text-decoration: underline;">
+                      Browse studio &amp; math videos
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+
               <figure class="geometry-plate">
                 <svg
                   class="geometry-svg"
@@ -234,32 +284,9 @@
                   </text>
                 </svg>
                 <figcaption class="figure-caption">
-                  Fig. 01 — Studio armature template: golden-rectangle subdivision and focal spiral used in underdrawing studies.
+                  Fig. 02 — Studio armature template: golden-rectangle subdivision and focal spiral used in underdrawing studies.
                 </figcaption>
               </figure>
-
-              <dl class="accession-dl">
-                <div class="accession-row">
-                  <dt>Practice</dt>
-                  <dd>Oil, cold wax, mineral pigment &amp; gold leaf on Belgian linen</dd>
-                </div>
-                <div class="accession-row">
-                  <dt>Mathematics</dt>
-                  <dd>M.Sc. Mathematics Education · 12+ years classroom &amp; private mentoring</dd>
-                </div>
-                <div class="accession-row">
-                  <dt>Provenance</dt>
-                  <dd>Signed Certificate of Authenticity included with every original work</dd>
-                </div>
-                <div class="accession-row">
-                  <dt>Lessons</dt>
-                  <dd>
-                    <a href="./videos.html" style="color: var(--accent); text-decoration: underline;">
-                      Browse studio &amp; math videos
-                    </a>
-                  </dd>
-                </div>
-              </dl>
             </aside>
           </div>
         </div>

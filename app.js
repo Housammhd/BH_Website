@@ -30,6 +30,7 @@
     site: {
       title: "Bara'ah Maya",
       artistName: "Bara'ah Maya",
+      avatarImage: './assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg',
       heroKicker: 'Prague Atelier · Original Paintings & Mathematical Aesthetics',
       heroHeading: 'Where Brushwork Meets Quiet Geometry',
       heroSubtitle:
@@ -402,6 +403,13 @@
     document.querySelectorAll('[data-bind="site-title"]').forEach((el) => {
       el.textContent = s.title;
     });
+
+    if (s.avatarImage) {
+      document.querySelectorAll('[data-bind="artist-avatar"]').forEach((img) => {
+        img.src = s.avatarImage;
+        img.alt = `Portrait of ${s.title}`;
+      });
+    }
 
     const footerYear = document.getElementById('footerYear');
     if (footerYear) footerYear.textContent = String(new Date().getFullYear());
@@ -1809,6 +1817,16 @@
             <input class="form-input" id="siteEmailInput" name="contactEmail" type="email" required value="${escapeHtml(s.contactEmail)}" />
           </div>
 
+          <div class="form-field">
+            <label class="form-label" for="siteAvatarFile">Upload New Artist Avatar</label>
+            <input class="form-input" id="siteAvatarFile" type="file" accept="image/*" />
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="siteAvatarUrl">Or Avatar Image Path / URL</label>
+            <input class="form-input mono" id="siteAvatarUrl" name="avatarImage" type="text" value="${escapeHtml(s.avatarImage || '')}" placeholder="./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg" />
+          </div>
+
           <div class="form-field full-width">
             <label class="form-label" for="siteHeroHeading">Hero Heading</label>
             <input class="form-input" id="siteHeroHeading" name="heroHeading" type="text" required value="${escapeHtml(s.heroHeading)}" />
@@ -1884,6 +1902,18 @@
       });
     });
 
+    document.getElementById('siteAvatarFile')?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      compressImageFileToDataUrl(file, 800, 0.88)
+        .then((dataUrl) => {
+          const avatarUrlInput = document.getElementById('siteAvatarUrl');
+          if (avatarUrlInput) avatarUrlInput.value = dataUrl;
+          showToast('Avatar image loaded — click Save to apply.');
+        })
+        .catch(() => showToast('Could not read the selected avatar image.'));
+    });
+
     document.getElementById('adminContentForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.currentTarget);
@@ -1895,6 +1925,7 @@
       Object.assign(state.data.site, {
         title: String(fd.get('title') || '').trim(),
         contactEmail: String(fd.get('contactEmail') || '').trim(),
+        avatarImage: String(fd.get('avatarImage') || '').trim() || DEFAULT_DATA.site.avatarImage,
         heroHeading: String(fd.get('heroHeading') || '').trim(),
         heroSubtitle: String(fd.get('heroSubtitle') || '').trim(),
         aboutHeading: String(fd.get('aboutHeading') || '').trim(),
