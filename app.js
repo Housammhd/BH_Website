@@ -2307,6 +2307,16 @@
 
     if (s.avatarImage) {
       document.querySelectorAll('[data-bind="artist-avatar"]').forEach((img) => {
+        if (!img.dataset.avatarFallbackBound) {
+          img.dataset.avatarFallbackBound = '1';
+          img.addEventListener('error', () => {
+            if (img.dataset.avatarFallbackTried) return;
+            img.dataset.avatarFallbackTried = '1';
+            if (img.getAttribute('src')?.includes('./assets/aistudio/')) {
+              img.src = img.getAttribute('src').replace('./assets/aistudio/', './public/assets/aistudio/');
+            }
+          });
+        }
         img.src = s.avatarImage;
         img.alt = siteTitle;
       });
