@@ -15,6 +15,9 @@ import {
   signInWithRedirect,
   getRedirectResult,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  updateProfile,
+  sendPasswordResetEmail,
   sendEmailVerification,
   signOut,
   onAuthStateChanged
@@ -170,6 +173,51 @@ const ALLOWED_PRODUCT_TYPES = ['painting', 'course'];
 const ALLOWED_VIDEO_CATS = ['Painting Process', 'Math Concepts', 'Studio Notes'];
 const ALLOWED_ORDER_STATUSES = ['new', 'confirmed', 'paid', 'shipped', 'cancelled'];
 const ALLOWED_INQUIRY_STATUSES = ['new', 'replied', 'archived'];
+const PRIMARY_ADMIN_EMAIL = 'mayabaraha@gmail.com';
+const ADMIN_EMAILS = ['mayabaraha@gmail.com', 'housamm81@gmail.com'];
+const MEMBER_AUTH_DOMAIN = 'members.barahamhd.app';
+const RESERVED_USERNAMES = ['admin', 'administrator', 'root', 'owner', 'mayabaraha', 'baraahmaya', 'studio', 'support'];
+
+function normalizeUsername(raw) {
+  return String(raw || '').trim().toLowerCase();
+}
+
+function validateUsername(raw) {
+  const original = String(raw || '').trim();
+  const lower = normalizeUsername(original);
+  if (lower.length < 3 || lower.length > 24) {
+    return { ok: false, reason: 'auth/invalid-username-length' };
+  }
+  if (!/^[a-z0-9](?:[a-z0-9._-]{1,22}[a-z0-9])$/.test(lower) || lower.includes('..')) {
+    return { ok: false, reason: 'auth/invalid-username-format' };
+  }
+  if (RESERVED_USERNAMES.includes(lower)) {
+    return { ok: false, reason: 'auth/reserved-username' };
+  }
+  return { ok: true, username: original, usernameLower: lower };
+}
+
+function usernameToAuthEmail(usernameLower) {
+  return `u.${usernameLower}@${MEMBER_AUTH_DOMAIN}`;
+}
+
+function isMemberAuthEmail(email) {
+  const e = String(email || '').trim().toLowerCase();
+  return e.startsWith('u.') && e.endsWith(`@${MEMBER_AUTH_DOMAIN}`);
+}
+
+function extractUsernameFromAuthEmail(email) {
+  if (!isMemberAuthEmail(email)) return '';
+  return String(email)
+    .trim()
+    .toLowerCase()
+    .slice(2, -(MEMBER_AUTH_DOMAIN.length + 1));
+}
+
+function isAdminUser(user) {
+  if (!user || !user.email) return false;
+  return ADMIN_EMAILS.includes(String(user.email).trim().toLowerCase());
+}
 
 function clampStr(val, maxLen) {
   return String(val == null ? '' : val).trim().slice(0, maxLen);
@@ -294,8 +342,15 @@ function buildVideoMutableFields(video, uid, sortOrder) {
 const AtelierFirebase = {
   projectId: firebaseConfig.projectId,
   storageBucket: firebaseConfig.storageBucket,
+  primaryAdminEmail: PRIMARY_ADMIN_EMAIL,
+  adminEmails: ADMIN_EMAILS,
   OperationType,
   handleFirestoreError,
+  isAdminUser,
+  isMemberAuthEmail,
+  extractUsernameFromAuthEmail,
+  normalizeUsername,
+  validateUsername,
 
   getCurrentUser() {
     return auth.currentUser;
@@ -346,10 +401,193 @@ const AtelierFirebase = {
     return signInWithEmailAndPassword(auth, String(email || '').trim(), String(password || ''));
   },
 
+  async signInWithUsernameOrEmail(identity, password) {
+    const raw = String(identity || '').trim();
+    if (!raw) {
+      const err = new Error('Missing username or email');
+      err.code = 'auth/invalid-email';
+      throw err;
+    }
+    const authEmail = raw.includes('@') ? raw : usernameToAuthEmail(normalizeUsername(raw));
+    return signInWithEmailAndPassword(auth, authEmail, String(password || ''));
+  },
+
+  async registerWithUsername({ username, password, displayName = '', contactEmail = '' }) {
+    const check = validateUsername(username);
+    if (!check.ok) {
+      const err = new Error(check.reason);
+      err.code = check.reason;
+      throw err;
+    }
+    const pw = String(password || '');
+    if (pw.length < 6) {
+      const err = new Error('Password too short');
+      err.code = 'auth/weak-password';
+      throw err;
+    }
+
+    const cleanDisplayName = clampStr(displayName || check.username, 80);
+    const cleanContactEmail = clampStr(contactEmail, 200);
+    const authEmail = usernameToAuthEmail(check.usernameLower);
+
+    // Optional uniqueness pre-check (gracefully skipped if Firestore rules aren't updated yet)
+    try {
+      const lockSnap = await getDoc(doc(db, 'usernames', check.usernameLower));
+      if (lockSnap.exists()) {
+        const err = new Error('Username already taken');
+        err.code = 'auth/username-already-in-use';
+        throw err;
+      }
+    } catch (e) {
+      if (e?.code === 'auth/username-already-in-use') throw e;
+    }
+
+    let cred;
+    try {
+      cred = await createUserWithEmailAndPassword(auth, authEmail, pw);
+    } catch (e) {
+      if (e?.code === 'auth/email-already-in-use') {
+        const err = new Error('Username already taken');
+        err.code = 'auth/username-already-in-use';
+        throw err;
+      }
+      throw e;
+    }
+
+    const user = cred.user;
+    try {
+      await updateProfile(user, { displayName: cleanDisplayName });
+    } catch (_) {}
+
+    const profilePayload = {
+      uid: user.uid,
+      username: check.username,
+      usernameLower: check.usernameLower,
+      displayName: cleanDisplayName,
+      contactEmail: cleanContactEmail,
+      role: 'member',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+
+    let profileSaved = false;
+    try {
+      await setDoc(doc(db, 'usernames', check.usernameLower), {
+        uid: user.uid,
+        createdAt: serverTimestamp()
+      });
+    } catch (e) {
+      console.warn('Username lock write skipped:', e?.code || e?.message || e);
+    }
+
+    try {
+      await setDoc(doc(db, 'users', user.uid), profilePayload);
+      profileSaved = true;
+    } catch (e) {
+      console.warn('User profile write skipped:', e?.code || e?.message || e);
+    }
+
+    return {
+      user,
+      profileSaved,
+      profile: {
+        uid: user.uid,
+        username: check.username,
+        usernameLower: check.usernameLower,
+        displayName: cleanDisplayName,
+        contactEmail: cleanContactEmail,
+        role: 'member'
+      }
+    };
+  },
+
+  async loadMyProfile(uid) {
+    const targetUid = uid || auth.currentUser?.uid;
+    if (!targetUid) return null;
+    try {
+      const snap = await getDoc(doc(db, 'users', targetUid));
+      return snap.exists() ? snap.data() : null;
+    } catch (e) {
+      console.warn('Load profile skipped:', e?.code || e?.message || e);
+      return null;
+    }
+  },
+
+  async saveMyProfile({ displayName, contactEmail }) {
+    const user = auth.currentUser;
+    if (!user) throw new Error('AUTH_REQUIRED');
+    const cleanDisplayName = clampStr(displayName, 80);
+    const cleanContactEmail = clampStr(contactEmail, 200);
+
+    try {
+      await updateProfile(user, { displayName: cleanDisplayName || user.displayName || '' });
+    } catch (_) {}
+
+    const ref = doc(db, 'users', user.uid);
+    const existing = await getDoc(ref);
+    if (existing.exists()) {
+      await updateDoc(ref, {
+        displayName: cleanDisplayName,
+        contactEmail: cleanContactEmail,
+        updatedAt: serverTimestamp()
+      });
+      return { ...existing.data(), displayName: cleanDisplayName, contactEmail: cleanContactEmail };
+    }
+
+    const fallbackUsername =
+      extractUsernameFromAuthEmail(user.email) ||
+      String(user.email || user.uid)
+        .split('@')[0]
+        .replace(/[^a-zA-Z0-9._-]/g, '')
+        .slice(0, 24) ||
+      'member';
+    const payload = {
+      uid: user.uid,
+      username: fallbackUsername,
+      usernameLower: fallbackUsername.toLowerCase(),
+      displayName: cleanDisplayName || fallbackUsername,
+      contactEmail: cleanContactEmail,
+      role: 'member',
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    await setDoc(ref, payload);
+    return payload;
+  },
+
+  async loadAdminUsers() {
+    const user = auth.currentUser;
+    if (!user) throw new Error('AUTH_REQUIRED');
+    try {
+      const snap = await getDocs(query(collection(db, 'users'), limit(100)));
+      return snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+    } catch (error) {
+      handleFirestoreError(error, OperationType.LIST, 'users');
+    }
+  },
+
+  async sendAdminPasswordReset(email) {
+    const cleanEmail = String(email || '').trim();
+    if (!cleanEmail) {
+      const err = new Error('Missing email');
+      err.code = 'auth/invalid-email';
+      throw err;
+    }
+    await sendPasswordResetEmail(auth, cleanEmail);
+    return true;
+  },
+
   async sendAdminVerificationEmail() {
     if (!auth.currentUser) throw new Error('AUTH_REQUIRED');
     await sendEmailVerification(auth.currentUser);
     return true;
+  },
+
+  async refreshAuthUser() {
+    if (!auth.currentUser) return null;
+    await auth.currentUser.reload();
+    await auth.currentUser.getIdToken(true);
+    return auth.currentUser;
   },
 
   async signOutAdmin() {

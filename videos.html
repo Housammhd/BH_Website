@@ -88,10 +88,15 @@
               </div>
             </div>
 
-            <div class="lang-switcher" role="group" aria-label="Výběr jazyka">
-              <button type="button" class="lang-btn is-active" data-lang-switch="cs">Čeština</button>
-              <button type="button" class="lang-btn" data-lang-switch="ar">العربية</button>
-              <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+            <div class="hero-utility-controls">
+              <div class="lang-switcher" role="group" aria-label="Výběr jazyka">
+                <button type="button" class="lang-btn is-active" data-lang-switch="cs">Čeština</button>
+                <button type="button" class="lang-btn" data-lang-switch="ar">العربية</button>
+                <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
+              </div>
+              <button type="button" class="account-utility-btn" data-open-account data-bind="account-label" data-i18n="nav.account">
+                Účet / Přihlásit
+              </button>
             </div>
           </div>
 
@@ -149,8 +154,8 @@
             <button type="button" class="lang-btn" data-lang-switch="ar">عربي</button>
             <button type="button" class="lang-btn" data-lang-switch="en">EN</button>
           </div>
-          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Správa (Ctrl+Shift+A)" data-i18n="nav.admin">
-            Správa
+          <button type="button" class="footer-link admin-trigger-link" id="openAdminBtn" title="Účet a správa (Ctrl+Shift+A)" data-bind="account-label" data-i18n="nav.account">
+            Účet / Přihlásit
           </button>
         </div>
       </div>
@@ -186,76 +191,288 @@
       </div>
     </div>
 
+    <!-- Account & Administrator Sign-In Modal (Firebase Auth) -->
     <div class="modal-overlay" id="adminAuthModal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
       <div class="modal-card modal-card-narrow">
         <div class="modal-header">
-          <h2 class="modal-title" id="adminAuthTitle" data-i18n="admin.authTitle">Přístup do správy</h2>
+          <h2 class="modal-title" id="adminAuthTitle" data-i18n="auth.modalTitle">Účet a přihlášení</h2>
           <button type="button" class="win-ctrl-btn" data-close-modal="adminAuthModal" aria-label="Zavřít přihlášení">&times;</button>
         </div>
         <div class="modal-body">
-          <div class="admin-auth-google-box">
-            <p class="form-note" style="margin:0 0 0.75rem;" data-i18n="admin.googleIntro">
-              Přihlaste se účtem Google pro živou synchronizaci všech úprav přes Firebase pro všechny návštěvníky.
-            </p>
-            <button type="button" class="btn btn-primary" id="adminGoogleSignInBtn" style="width:100%;" data-i18n="admin.googleSignInBtn">
-              Přihlásit přes Google (Firebase živě)
-            </button>
+          <div id="authFormsView">
+            <div class="auth-tabs" role="tablist" aria-label="Režim přihlášení">
+              <button type="button" class="auth-tab-btn is-active" data-auth-tab="signin" role="tab" aria-selected="true" data-i18n="auth.tabSignIn">
+                Přihlásit se
+              </button>
+              <button type="button" class="auth-tab-btn" data-auth-tab="signup" role="tab" aria-selected="false" data-i18n="auth.tabSignUp">
+                Vytvořit účet
+              </button>
+              <button type="button" class="auth-tab-btn" data-auth-tab="admin" role="tab" aria-selected="false" data-i18n="auth.tabAdmin">
+                Administrátor
+              </button>
+            </div>
 
-            <details style="margin-top:0.85rem;">
-              <summary class="form-note" style="cursor:pointer;user-select:none;" data-i18n="admin.emailLoginToggle">
-                Přihlásit e-mailem a heslem Firebase (bez vyskakovacího okna)
-              </summary>
-              <form id="adminEmailLoginForm" style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.6rem;">
-                <input
-                  class="form-input"
-                  id="adminEmailInput"
-                  type="email"
-                  autocomplete="username"
-                  required
-                  placeholder="housamm81@gmail.com"
-                />
-                <input
-                  class="form-input"
-                  id="adminEmailPasswordInput"
-                  type="password"
-                  autocomplete="current-password"
-                  required
-                  data-i18n-placeholder="admin.emailPasswordPlaceholder"
-                  placeholder="Heslo účtu Firebase"
-                />
-                <button type="submit" class="btn btn-secondary btn-sm" id="adminEmailSignInBtn" data-i18n="admin.emailLoginBtn">
-                  Přihlásit do Firebase
+            <div class="auth-panel" data-auth-panel="signin">
+              <p class="form-note auth-panel-intro" data-i18n="auth.signInIntro">
+                Přihlaste se svým uživatelským jménem (nebo e-mailem) a heslem uloženým ve Firebase.
+              </p>
+              <form id="authSignInForm" class="auth-form">
+                <div class="form-field">
+                  <label class="form-label" for="authSignInIdentity" data-i18n="auth.usernameOrEmailLabel">
+                    Uživatelské jméno nebo e-mail
+                  </label>
+                  <input
+                    class="form-input"
+                    id="authSignInIdentity"
+                    type="text"
+                    autocomplete="username"
+                    required
+                    data-i18n-placeholder="auth.usernameOrEmailPlaceholder"
+                    placeholder="např. anna_novak nebo email@domena.cz"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="authSignInPassword" data-i18n="auth.passwordLabel">
+                    Heslo
+                  </label>
+                  <input
+                    class="form-input"
+                    id="authSignInPassword"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    data-i18n-placeholder="auth.passwordPlaceholder"
+                    placeholder="Zadejte heslo"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="authSignInSubmitBtn" data-i18n="auth.signInBtn">
+                  Přihlásit se
                 </button>
               </form>
-            </details>
+              <div class="auth-inline-links">
+                <button type="button" class="auth-link-btn" data-auth-switch="signup" data-i18n="auth.switchToSignUp">
+                  Nemáte účet? Vytvořte si ho
+                </button>
+                <button type="button" class="auth-link-btn" data-auth-switch="admin" data-i18n="auth.switchToAdmin">
+                  Přihlášení administrátora
+                </button>
+              </div>
+            </div>
 
-            <div class="form-feedback" id="adminAuthError" hidden role="alert" style="margin-top:0.75rem;"></div>
+            <div class="auth-panel" data-auth-panel="signup" hidden>
+              <p class="form-note auth-panel-intro" data-i18n="auth.signUpIntro">
+                Vytvořte si bezplatný účet návštěvníka. Přihlašovací údaje jsou bezpečně uloženy ve Firebase.
+              </p>
+              <form id="authSignUpForm" class="auth-form">
+                <div class="form-field">
+                  <label class="form-label" for="authSignUpUsername" data-i18n="auth.usernameLabel">
+                    Uživatelské jméno
+                  </label>
+                  <input
+                    class="form-input"
+                    id="authSignUpUsername"
+                    type="text"
+                    autocomplete="username"
+                    required
+                    minlength="3"
+                    maxlength="24"
+                    pattern="[a-zA-Z0-9](?:[a-zA-Z0-9._\-]{1,22}[a-zA-Z0-9])"
+                    data-i18n-placeholder="auth.usernamePlaceholder"
+                    placeholder="např. jana_galerie (3–24 znaků)"
+                  />
+                  <span class="form-note" data-i18n="auth.usernameHint">Písmena, číslice, tečka, podtržítko nebo pomlčka.</span>
+                </div>
+                <div class="auth-form-row">
+                  <div class="form-field">
+                    <label class="form-label" for="authSignUpDisplayName" data-i18n="auth.displayNameLabel">
+                      Zobrazované jméno
+                    </label>
+                    <input
+                      class="form-input"
+                      id="authSignUpDisplayName"
+                      type="text"
+                      maxlength="80"
+                      data-i18n-placeholder="auth.optionalPlaceholder"
+                      placeholder="Volitelné"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="authSignUpEmail" data-i18n="auth.contactEmailLabel">
+                      Kontaktní e-mail
+                    </label>
+                    <input
+                      class="form-input"
+                      id="authSignUpEmail"
+                      type="email"
+                      autocomplete="email"
+                      maxlength="200"
+                      data-i18n-placeholder="auth.optionalPlaceholder"
+                      placeholder="Volitelné"
+                    />
+                  </div>
+                </div>
+                <div class="auth-form-row">
+                  <div class="form-field">
+                    <label class="form-label" for="authSignUpPassword" data-i18n="auth.passwordLabel">
+                      Heslo
+                    </label>
+                    <input
+                      class="form-input"
+                      id="authSignUpPassword"
+                      type="password"
+                      autocomplete="new-password"
+                      required
+                      minlength="6"
+                      data-i18n-placeholder="auth.passwordMinPlaceholder"
+                      placeholder="Alespoň 6 znaků"
+                    />
+                  </div>
+                  <div class="form-field">
+                    <label class="form-label" for="authSignUpPasswordConfirm" data-i18n="auth.confirmPasswordLabel">
+                      Potvrzení hesla
+                    </label>
+                    <input
+                      class="form-input"
+                      id="authSignUpPasswordConfirm"
+                      type="password"
+                      autocomplete="new-password"
+                      required
+                      minlength="6"
+                      data-i18n-placeholder="auth.confirmPasswordPlaceholder"
+                      placeholder="Zopakujte heslo"
+                    />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="authSignUpSubmitBtn" data-i18n="auth.createAccountBtn">
+                  Vytvořit účet
+                </button>
+              </form>
+              <div class="auth-inline-links">
+                <button type="button" class="auth-link-btn" data-auth-switch="signin" data-i18n="auth.switchToSignIn">
+                  Již máte účet? Přihlaste se
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-panel" data-auth-panel="admin" hidden>
+              <p class="form-note auth-panel-intro" data-i18n="auth.adminIntro">
+                Správa galerie, cen, objednávek a živé publikování přes Firebase pro účet administrátora (mayabaraha@gmail.com).
+              </p>
+              <form id="adminEmailLoginForm" class="auth-form">
+                <div class="form-field">
+                  <label class="form-label" for="adminEmailInput" data-i18n="auth.adminEmailLabel">
+                    E-mail administrátora
+                  </label>
+                  <input
+                    class="form-input"
+                    id="adminEmailInput"
+                    type="email"
+                    autocomplete="username"
+                    required
+                    placeholder="mayabaraha@gmail.com"
+                  />
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="adminEmailPasswordInput" data-i18n="auth.passwordLabel">
+                    Heslo
+                  </label>
+                  <input
+                    class="form-input"
+                    id="adminEmailPasswordInput"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    data-i18n-placeholder="admin.emailPasswordPlaceholder"
+                    placeholder="Heslo účtu Firebase"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary auth-submit-btn" id="adminEmailSignInBtn" data-i18n="auth.adminSignInBtn">
+                  Přihlásit jako administrátor
+                </button>
+              </form>
+              <div class="auth-inline-links">
+                <button type="button" class="auth-link-btn" id="adminForgotPasswordBtn" data-i18n="auth.forgotPasswordBtn">
+                  Zapomenuté heslo?
+                </button>
+                <button type="button" class="auth-link-btn" data-auth-switch="signin" data-i18n="auth.backToVisitorBtn">
+                  Zpět na přihlášení návštěvníka
+                </button>
+              </div>
+
+              <details class="auth-extra-details">
+                <summary class="form-note" data-i18n="auth.moreAdminOptions">
+                  Další možnosti administrátora (Google / lokální kód)
+                </summary>
+                <div class="auth-extra-body">
+                  <button type="button" class="btn btn-secondary btn-sm" id="adminGoogleSignInBtn" style="width:100%;" data-i18n="admin.googleSignInBtn">
+                    Přihlásit přes Google (Firebase živě)
+                  </button>
+                  <div class="admin-auth-divider">
+                    <span data-i18n="admin.orLocalPasscode">nebo lokální náhled kódem</span>
+                  </div>
+                  <form id="adminLoginForm">
+                    <div class="form-field">
+                      <label class="form-label" for="adminPasswordInput">
+                        <span data-i18n="admin.passcodeLabel">Přístupový kód</span> (<span class="mono">π · e</span>)
+                      </label>
+                      <input
+                        class="form-input mono"
+                        id="adminPasswordInput"
+                        type="password"
+                        autocomplete="current-password"
+                        required
+                        data-i18n-placeholder="admin.passcodePlaceholder"
+                        placeholder="Zadejte číselný kód"
+                      />
+                    </div>
+                    <div class="form-footer">
+                      <span class="form-note" data-i18n="admin.sessionNote">Lokální relace prohlížeče</span>
+                      <button type="submit" class="btn btn-secondary btn-sm" data-i18n="admin.unlockBtn">Odemknout</button>
+                    </div>
+                  </form>
+                </div>
+              </details>
+            </div>
+
+            <div class="form-feedback" id="adminAuthError" hidden role="alert" style="margin-top:0.85rem;"></div>
+            <div class="form-feedback is-success" id="adminAuthSuccess" hidden role="status" style="margin-top:0.85rem;"></div>
           </div>
 
-          <div class="admin-auth-divider">
-            <span data-i18n="admin.orLocalPasscode">nebo lokální náhled kódem</span>
-          </div>
+          <div id="memberAccountView" hidden>
+            <div class="member-profile-header">
+              <div class="member-profile-identity">
+                <strong id="memberProfileUsername" class="mono">@member</strong>
+                <span class="member-role-badge" id="memberProfileRole">Člen</span>
+              </div>
+              <p class="form-note" style="margin:0;" id="memberProfileSubtitle" data-i18n="auth.memberSubtitle">
+                Váš účet je přihlášen přes Firebase.
+              </p>
+            </div>
 
-          <form id="adminLoginForm">
-            <div class="form-field">
-              <label class="form-label" for="adminPasswordInput">
-                <span data-i18n="admin.passcodeLabel">Přístupový kód</span> (<span class="mono">π · e</span>)
-              </label>
-              <input
-                class="form-input mono"
-                id="adminPasswordInput"
-                type="password"
-                autocomplete="current-password"
-                required
-                data-i18n-placeholder="admin.passcodePlaceholder"
-                placeholder="Zadejte číselný kód"
-              />
-            </div>
-            <div class="form-footer">
-              <span class="form-note" data-i18n="admin.sessionNote">Lokální relace prohlížeče</span>
-              <button type="submit" class="btn btn-secondary" data-i18n="admin.unlockBtn">Odemknout</button>
-            </div>
-          </form>
+            <form id="memberProfileForm" class="auth-form" style="margin-top:1rem;">
+              <div class="form-field">
+                <label class="form-label" for="memberDisplayNameInput" data-i18n="auth.displayNameLabel">
+                  Zobrazované jméno
+                </label>
+                <input class="form-input" id="memberDisplayNameInput" type="text" maxlength="80" />
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="memberContactEmailInput" data-i18n="auth.contactEmailLabel">
+                  Kontaktní e-mail
+                </label>
+                <input class="form-input" id="memberContactEmailInput" type="email" maxlength="200" />
+              </div>
+              <div class="form-footer">
+                <button type="button" class="btn btn-ghost" id="memberSignOutBtn" data-i18n="admin.signOutBtn">
+                  Odhlásit
+                </button>
+                <button type="submit" class="btn btn-primary" id="memberSaveProfileBtn" data-i18n="auth.saveProfileBtn">
+                  Uložit profil
+                </button>
+              </div>
+            </form>
+            <div class="form-feedback" id="memberProfileFeedback" hidden role="status" style="margin-top:0.75rem;"></div>
+          </div>
         </div>
       </div>
     </div>

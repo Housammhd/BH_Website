@@ -26,12 +26,24 @@ service cloud.firestore {
       return isSignedIn() && request.auth.token.email_verified == true;
     }
 
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
     function isValidId(id) {
       return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function isValidUsernameKey(name) {
+      return name is string &&
+        name.size() >= 3 &&
+        name.size() <= 24 &&
+        name.matches('^[a-z0-9][a-z0-9._\\-]{1,22}[a-z0-9]$');
+    }
+
     function isAdmin() {
       return isVerifiedUser() && (
+        request.auth.token.email == 'mayabaraha@gmail.com' ||
         request.auth.token.email == 'housamm81@gmail.com' ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
@@ -208,6 +220,32 @@ service cloud.firestore {
         data.updatedAt is timestamp;
     }
 
+    function isValidUserProfile(data, uid) {
+      return data.keys().hasAll([
+          'uid', 'username', 'usernameLower', 'displayName',
+          'contactEmail', 'role', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid', 'username', 'usernameLower', 'displayName',
+          'contactEmail', 'role', 'createdAt', 'updatedAt'
+        ]) &&
+        data.uid is string && data.uid == uid && isValidId(data.uid) &&
+        data.username is string && data.username.size() >= 3 && data.username.size() <= 24 &&
+        data.usernameLower is string && isValidUsernameKey(data.usernameLower) &&
+        data.displayName is string && data.displayName.size() <= 80 &&
+        data.contactEmail is string && data.contactEmail.size() <= 200 &&
+        data.role in ['member'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameLock(data) {
+      return data.keys().hasAll(['uid', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'createdAt']) &&
+        data.uid is string && isValidId(data.uid) &&
+        data.createdAt is timestamp;
+    }
+
     // -------------------------------------------------------------------------
     // Collection Rules
     // -------------------------------------------------------------------------
@@ -327,7 +365,46 @@ service cloud.firestore {
       allow delete: if isValidId(inquiryId) && isAdmin();
     }
 
-    // 6. Console-Managed Admin Registry (No client reads or writes)
+    // 6. Visitor Account Profiles (private to owner & Admin; zero passwords stored)
+    match /users/{uid} {
+      allow get: if isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isSignedIn() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUserProfile(incoming(), uid) &&
+        incoming().role == 'member' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isSignedIn() &&
+        isValidId(uid) &&
+        isOwner(uid) &&
+        isValidUserProfile(incoming(), uid) &&
+        incoming().uid == existing().uid &&
+        incoming().username == existing().username &&
+        incoming().usernameLower == existing().usernameLower &&
+        incoming().role == existing().role &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'contactEmail', 'updatedAt']);
+      allow delete: if isValidId(uid) && isAdmin();
+    }
+
+    // 7. Zero-PII Username Uniqueness Locks (no email or password stored)
+    match /usernames/{usernameLower} {
+      allow get: if isValidUsernameKey(usernameLower);
+      allow list: if false;
+      allow create: if isSignedIn() &&
+        isValidUsernameKey(usernameLower) &&
+        isValidUsernameLock(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isValidUsernameKey(usernameLower) &&
+        (isAdmin() || (isSignedIn() && existing().uid == request.auth.uid));
+    }
+
+    // 8. Console-Managed Admin Registry (No client reads or writes)
     match /admins/{uid} {
       allow read, write: if false;
     }

@@ -33,7 +33,8 @@
         videos: 'Videa a lekce',
         contact: 'Kontakt',
         cart: 'Košík',
-        admin: 'Správa'
+        admin: 'Správa',
+        account: 'Účet / Přihlásit'
       },
       hero: {
         secondaryLink: 'Příběh umělkyně a učitelky',
@@ -206,7 +207,7 @@
         googleSignedOutToast: 'Odhlášeno z Firebase.',
         signOutBtn: 'Odhlásit',
         cloudLiveLabel: 'Firebase živě (barahamhd):',
-        cloudLocalLabel: 'Lokální režim (změny vidíte jen vy) — přihlaste se přes Google pro živé publikování:',
+        cloudLocalLabel: 'Lokální režim (změny vidíte jen vy) — přihlaste se jako administrátor (mayabaraha@gmail.com) pro živé publikování:',
         passcodeLabel: 'Přístupový kód',
         passcodePlaceholder: 'Zadejte číselný kód',
         sessionNote: 'Lokální relace prohlížeče',
@@ -329,7 +330,7 @@
         cloudPublishedToast: 'Celý katalog, obsah i videa byly nahrány do Firebase a jsou živě pro všechny návštěvníky.',
         inboxOrdersTitle: 'Rezervace objednávek',
         inboxInquiriesTitle: 'Kontaktní zprávy',
-        inboxSignInRequired: 'Pro zobrazení soukromých objednávek a zpráv sběratelů se prosím přihlaste účtem Google administrátora výše.',
+        inboxSignInRequired: 'Pro zobrazení soukromých objednávek a zpráv sběratelů se prosím přihlaste účtem administrátora (mayabaraha@gmail.com).',
         inboxRefreshBtn: 'Obnovit',
         inboxEmptyOrders: 'Zatím žádné objednávky v databázi.',
         inboxEmptyInquiries: 'Zatím žádné zprávy z kontaktního formuláře.',
@@ -355,7 +356,8 @@
         videos: 'فيديوهات ودروس',
         contact: 'تواصل',
         cart: 'السلة',
-        admin: 'الإدارة'
+        admin: 'الإدارة',
+        account: 'الحساب / دخول'
       },
       hero: {
         secondaryLink: 'قصة الفنانة والمعلمة',
@@ -528,7 +530,7 @@
         googleSignedOutToast: 'تم تسجيل الخروج من Firebase.',
         signOutBtn: 'تسجيل الخروج',
         cloudLiveLabel: 'Firebase متصل مباشرة (barahamhd):',
-        cloudLocalLabel: 'وضع محلي (تظهر التعديلات لك فقط) — سجّل الدخول عبر Google للنشر المباشر:',
+        cloudLocalLabel: 'وضع محلي (تظهر التعديلات لك فقط) — سجّل الدخول كمدير (mayabaraha@gmail.com) للنشر المباشر:',
         passcodeLabel: 'رمز الدخول',
         passcodePlaceholder: 'أدخل الرمز الرقمي',
         sessionNote: 'جلسة محلية في المتصفح',
@@ -651,7 +653,7 @@
         cloudPublishedToast: 'تم نشر جميع اللوحات والمحتوى والفيديوهات إلى Firebase بنجاح.',
         inboxOrdersTitle: 'حجوزات الطلبات',
         inboxInquiriesTitle: 'رسائل التواصل',
-        inboxSignInRequired: 'يرجى تسجيل الدخول بحساب Google للمدير أعلاه لعرض الطلبات والرسائل الخاصة.',
+        inboxSignInRequired: 'يرجى تسجيل الدخول بحساب المدير (mayabaraha@gmail.com) لعرض الطلبات والرسائل الخاصة.',
         inboxRefreshBtn: 'تحديث',
         inboxEmptyOrders: 'لا توجد طلبات مسجلة في قاعدة البيانات بعد.',
         inboxEmptyInquiries: 'لا توجد رسائل من نموذج التواصل بعد.',
@@ -677,7 +679,8 @@
         videos: 'Videos & Lessons',
         contact: 'Contact',
         cart: 'Cart',
-        admin: 'Admin'
+        admin: 'Admin',
+        account: 'Account / Sign In'
       },
       hero: {
         secondaryLink: 'Artist & Educator Story',
@@ -850,7 +853,7 @@
         googleSignedOutToast: 'Signed out of Firebase.',
         signOutBtn: 'Sign Out',
         cloudLiveLabel: 'Firebase Live (barahamhd):',
-        cloudLocalLabel: 'Local preview mode (visible only to you) — sign in with Google to publish live:',
+        cloudLocalLabel: 'Local preview mode (visible only to you) — sign in as Admin (mayabaraha@gmail.com) to publish live:',
         passcodeLabel: 'Studio Passcode',
         passcodePlaceholder: 'Enter numeric passcode',
         sessionNote: 'Local browser session',
@@ -973,7 +976,7 @@
         cloudPublishedToast: 'All artworks, site content, and videos are now live in Firebase for every visitor.',
         inboxOrdersTitle: 'Order Reservations',
         inboxInquiriesTitle: 'Contact Messages',
-        inboxSignInRequired: 'Please sign in with your Admin Google account above to view private collector orders and inquiries.',
+        inboxSignInRequired: 'Please sign in with the Admin account (mayabaraha@gmail.com) to view private collector orders and inquiries.',
         inboxRefreshBtn: 'Refresh',
         inboxEmptyOrders: 'No collector orders recorded yet.',
         inboxEmptyInquiries: 'No contact form inquiries recorded yet.',
@@ -1412,6 +1415,9 @@
     contentDraft: null,
     videoDraft: null,
     firebaseUser: null,
+    userProfile: null,
+    isAdmin: false,
+    authTab: 'signin',
     cloudConnected: false,
     cloudSiteLoaded: false,
     cloudProductsLoaded: false,
@@ -1422,6 +1428,183 @@
     inboxLoading: false,
     inboxError: ''
   };
+
+  const AUTH_UI_STRINGS = {
+    cs: {
+      modalTitle: 'Účet a přihlášení',
+      tabSignIn: 'Přihlásit se',
+      tabSignUp: 'Vytvořit účet',
+      tabAdmin: 'Administrátor',
+      signInIntro: 'Přihlaste se svým uživatelským jménem (nebo e-mailem) a heslem uloženým ve Firebase.',
+      usernameOrEmailLabel: 'Uživatelské jméno nebo e-mail',
+      usernameOrEmailPlaceholder: 'např. anna_novak nebo email@domena.cz',
+      usernameLabel: 'Uživatelské jméno',
+      usernamePlaceholder: 'např. jana_galerie (3–24 znaků)',
+      usernameHint: 'Písmena, číslice, tečka, podtržítko nebo pomlčka.',
+      displayNameLabel: 'Zobrazované jméno',
+      contactEmailLabel: 'Kontaktní e-mail',
+      optionalPlaceholder: 'Volitelné',
+      passwordLabel: 'Heslo',
+      passwordPlaceholder: 'Zadejte heslo',
+      passwordMinPlaceholder: 'Alespoň 6 znaků',
+      confirmPasswordLabel: 'Potvrzení hesla',
+      confirmPasswordPlaceholder: 'Zopakujte heslo',
+      signInBtn: 'Přihlásit se',
+      createAccountBtn: 'Vytvořit účet',
+      switchToSignUp: 'Nemáte účet? Vytvořte si ho',
+      switchToSignIn: 'Již máte účet? Přihlaste se',
+      switchToAdmin: 'Přihlášení administrátora',
+      adminIntro: 'Správa galerie, cen, objednávek a živé publikování přes Firebase pro účet administrátora (mayabaraha@gmail.com).',
+      adminEmailLabel: 'E-mail administrátora',
+      adminSignInBtn: 'Přihlásit jako administrátor',
+      forgotPasswordBtn: 'Zapomenuté heslo?',
+      backToVisitorBtn: 'Zpět na přihlášení návštěvníka',
+      moreAdminOptions: 'Další možnosti administrátora (Google / lokální kód)',
+      memberSubtitle: 'Váš účet je přihlášen přes Firebase.',
+      saveProfileBtn: 'Uložit profil',
+      memberRoleLabel: 'Člen',
+      adminRoleLabel: 'Administrátor',
+      adminShortLabel: 'Správa (Admin)',
+      invalidUsernameLength: 'Uživatelské jméno musí mít 3 až 24 znaků.',
+      invalidUsernameFormat: 'Použijte jen písmena (a–z), číslice, tečku, podtržítko nebo pomlčku (bez dvojité tečky).',
+      reservedUsername: 'Toto uživatelské jméno je rezervováno. Zvolte jiné.',
+      usernameTaken: 'Toto uživatelské jméno je již obsazené. Zvolte prosím jiné.',
+      passwordMismatch: 'Zadaná hesla se neshodují.',
+      weakPassword: 'Heslo musí mít alespoň 6 znaků.',
+      invalidCredentials: 'Nesprávné uživatelské jméno/e-mail nebo heslo.',
+      operationNotAllowed: 'V Firebase Console zapněte: Authentication → Sign-in method → Email/Password.',
+      tooManyRequests: 'Příliš mnoho pokusů. Počkejte prosím chvíli a zkuste to znovu.',
+      signInError: 'Přihlášení se nezdařilo ({code}).',
+      accountCreatedToast: 'Účet @{username} byl vytvořen ve Firebase.',
+      signedInMemberToast: 'Přihlášeno jako @{username}.',
+      notAdminWarning: 'Přihlášeno jako @{username} — přístup administrátora je vyhrazen pro mayabaraha@gmail.com.',
+      resetEnterEmail: 'Nejprve zadejte e-mail administrátora výše.',
+      resetSentToast: 'Odkaz pro obnovení hesla byl odeslán na {email}.',
+      profileSavedToast: 'Profil byl uložen.',
+      profileSaveError: 'Profil se nepodařilo uložit. Zkontrolujte pravidla Firestore.',
+      refreshVerifyBtn: 'Obnovit stav',
+      verifyRefreshedToast: 'E-mail je ověřen — živé úpravy jsou aktivní.',
+      verifyStillPendingToast: 'E-mail zatím není ověřen. Klikněte na odkaz ve své poště a zkuste znovu.',
+      working: 'Pracuji…'
+    },
+    ar: {
+      modalTitle: 'الحساب وتسجيل الدخول',
+      tabSignIn: 'تسجيل الدخول',
+      tabSignUp: 'إنشاء حساب',
+      tabAdmin: 'المدير',
+      signInIntro: 'سجّل الدخول باستخدام اسم المستخدم (أو البريد الإلكتروني) وكلمة المرور المحفوظة في Firebase.',
+      usernameOrEmailLabel: 'اسم المستخدم أو البريد الإلكتروني',
+      usernameOrEmailPlaceholder: 'مثال: sara_art أو email@domain.com',
+      usernameLabel: 'اسم المستخدم',
+      usernamePlaceholder: 'مثال: sara_gallery (3–24 حرفاً)',
+      usernameHint: 'أحرف إنجليزية، أرقام، نقطة، شرطة سفلية أو شرطة.',
+      displayNameLabel: 'الاسم الظاهر',
+      contactEmailLabel: 'بريد التواصل',
+      optionalPlaceholder: 'اختياري',
+      passwordLabel: 'كلمة المرور',
+      passwordPlaceholder: 'أدخل كلمة المرور',
+      passwordMinPlaceholder: '6 أحرف على الأقل',
+      confirmPasswordLabel: 'تأكيد كلمة المرور',
+      confirmPasswordPlaceholder: 'أعد كتابة كلمة المرور',
+      signInBtn: 'تسجيل الدخول',
+      createAccountBtn: 'إنشاء حساب',
+      switchToSignUp: 'ليس لديك حساب؟ أنشئ حساباً جديداً',
+      switchToSignIn: 'لديك حساب بالفعل؟ سجّل الدخول',
+      switchToAdmin: 'تسجيل دخول المدير',
+      adminIntro: 'إدارة المعرض والأسعار والطلبات والنشر المباشر عبر Firebase لحساب المديرة (mayabaraha@gmail.com).',
+      adminEmailLabel: 'بريد المدير الإلكتروني',
+      adminSignInBtn: 'دخول كمدير',
+      forgotPasswordBtn: 'نسيت كلمة المرور؟',
+      backToVisitorBtn: 'العودة لدخول الزوار',
+      moreAdminOptions: 'خيارات إضافية للمدير (Google / الرمز المحلي)',
+      memberSubtitle: 'حسابك متصل الآن عبر Firebase.',
+      saveProfileBtn: 'حفظ الملف',
+      memberRoleLabel: 'عضو',
+      adminRoleLabel: 'المدير',
+      adminShortLabel: 'الإدارة (المدير)',
+      invalidUsernameLength: 'يجب أن يتراوح اسم المستخدم بين 3 و24 حرفاً.',
+      invalidUsernameFormat: 'استخدم أحرفاً إنجليزية أو أرقاماً أو (.) أو (_) أو (-) فقط.',
+      reservedUsername: 'اسم المستخدم هذا محجوز. اختر اسماً آخر.',
+      usernameTaken: 'اسم المستخدم هذا مستخدم بالفعل. اختر اسماً آخر.',
+      passwordMismatch: 'كلمتا المرور غير متطابقتين.',
+      weakPassword: 'يجب أن تكون كلمة المرور 6 أحرف على الأقل.',
+      invalidCredentials: 'اسم المستخدم/البريد الإلكتروني أو كلمة المرور غير صحيحة.',
+      operationNotAllowed: 'فعّل في Firebase Console: Authentication ← Sign-in method ← Email/Password.',
+      tooManyRequests: 'محاولات كثيرة جداً. يرجى الانتظار قليلاً ثم المحاولة مجدداً.',
+      signInError: 'تعذّر تسجيل الدخول ({code}).',
+      accountCreatedToast: 'تم إنشاء الحساب @{username} وحفظه في Firebase.',
+      signedInMemberToast: 'تم تسجيل الدخول كـ @{username}.',
+      notAdminWarning: 'تم الدخول كـ @{username} — صلاحيات الإدارة مخصصة لحساب mayabaraha@gmail.com.',
+      resetEnterEmail: 'أدخل بريد المدير الإلكتروني أعلاه أولاً.',
+      resetSentToast: 'تم إرسال رابط إعادة تعيين كلمة المرور إلى {email}.',
+      profileSavedToast: 'تم حفظ الملف الشخصي.',
+      profileSaveError: 'تعذّر حفظ الملف. تحقق من قواعد Firestore.',
+      refreshVerifyBtn: 'تحديث الحالة',
+      verifyRefreshedToast: 'تم تأكيد البريد الإلكتروني — التعديلات المباشرة مفعّلة.',
+      verifyStillPendingToast: 'لم يتم تأكيد البريد بعد. افتح الرابط في بريدك ثم أعد المحاولة.',
+      working: 'جارٍ التنفيذ…'
+    },
+    en: {
+      modalTitle: 'Account & Sign In',
+      tabSignIn: 'Sign In',
+      tabSignUp: 'Create Account',
+      tabAdmin: 'Admin',
+      signInIntro: 'Sign in with your username (or email) and password saved in Firebase.',
+      usernameOrEmailLabel: 'Username or email',
+      usernameOrEmailPlaceholder: 'e.g. anna_art or email@domain.com',
+      usernameLabel: 'Username',
+      usernamePlaceholder: 'e.g. anna_gallery (3–24 chars)',
+      usernameHint: 'Letters, numbers, dot, underscore, or hyphen.',
+      displayNameLabel: 'Display name',
+      contactEmailLabel: 'Contact email',
+      optionalPlaceholder: 'Optional',
+      passwordLabel: 'Password',
+      passwordPlaceholder: 'Enter your password',
+      passwordMinPlaceholder: 'At least 6 characters',
+      confirmPasswordLabel: 'Confirm password',
+      confirmPasswordPlaceholder: 'Repeat password',
+      signInBtn: 'Sign In',
+      createAccountBtn: 'Create Account',
+      switchToSignUp: 'No account yet? Create one',
+      switchToSignIn: 'Already have an account? Sign in',
+      switchToAdmin: 'Administrator sign-in',
+      adminIntro: 'Manage artworks, prices, orders, and live Firebase publishing as Administrator (mayabaraha@gmail.com).',
+      adminEmailLabel: 'Administrator email',
+      adminSignInBtn: 'Sign in as Administrator',
+      forgotPasswordBtn: 'Forgot password?',
+      backToVisitorBtn: 'Back to visitor sign-in',
+      moreAdminOptions: 'More admin options (Google / local passcode)',
+      memberSubtitle: 'Your account is signed in with Firebase.',
+      saveProfileBtn: 'Save Profile',
+      memberRoleLabel: 'Member',
+      adminRoleLabel: 'Administrator',
+      adminShortLabel: 'Admin Studio',
+      invalidUsernameLength: 'Username must be between 3 and 24 characters.',
+      invalidUsernameFormat: 'Use letters, numbers, dots, underscores, or hyphens only (no double dots).',
+      reservedUsername: 'That username is reserved. Please pick another one.',
+      usernameTaken: 'That username is already taken. Please choose another.',
+      passwordMismatch: 'Passwords do not match.',
+      weakPassword: 'Password must be at least 6 characters.',
+      invalidCredentials: 'Incorrect username/email or password.',
+      operationNotAllowed: 'Enable Email/Password in Firebase Console → Authentication → Sign-in method.',
+      tooManyRequests: 'Too many attempts. Please wait a moment and try again.',
+      signInError: 'Sign-in failed ({code}).',
+      accountCreatedToast: 'Account @{username} created and saved in Firebase.',
+      signedInMemberToast: 'Signed in as @{username}.',
+      notAdminWarning: 'Signed in as @{username} — administrator access is reserved for mayabaraha@gmail.com.',
+      resetEnterEmail: 'Enter your administrator email above first.',
+      resetSentToast: 'Password reset link sent to {email}.',
+      profileSavedToast: 'Profile saved.',
+      profileSaveError: 'Could not save profile. Check your Firestore rules.',
+      refreshVerifyBtn: 'Refresh Status',
+      verifyRefreshedToast: 'Email verified — live cloud publishing is active.',
+      verifyStillPendingToast: 'Email is not verified yet. Open the link in your inbox, then try again.',
+      working: 'Working…'
+    }
+  };
+  UI_STRINGS.cs.auth = AUTH_UI_STRINGS.cs;
+  UI_STRINGS.ar.auth = AUTH_UI_STRINGS.ar;
+  UI_STRINGS.en.auth = AUTH_UI_STRINGS.en;
 
   /* --------------------------------------------------------------------------
      5. Localization & Translation Helpers
@@ -1797,6 +1980,112 @@
     }
   }
 
+  function isLocalPasscodeUnlocked() {
+    try {
+      return sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true';
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function isUserAdmin(user) {
+    if (!user) return false;
+    const fb = window.AtelierFirebase;
+    if (fb && typeof fb.isAdminUser === 'function') return fb.isAdminUser(user);
+    const email = String(user.email || '').trim().toLowerCase();
+    return email === 'mayabaraha@gmail.com' || email === 'housamm81@gmail.com';
+  }
+
+  function getAccountHandle(user, profile) {
+    if (profile && profile.username) return profile.username;
+    const fb = window.AtelierFirebase;
+    if (user?.email && fb && typeof fb.extractUsernameFromAuthEmail === 'function') {
+      const u = fb.extractUsernameFromAuthEmail(user.email);
+      if (u) return u;
+    }
+    if (user?.displayName) return user.displayName;
+    if (user?.email) return user.email.split('@')[0];
+    return 'member';
+  }
+
+  function syncAccountLabels() {
+    let label = t('nav.account');
+    let signedIn = false;
+    if (state.isAdmin || isLocalPasscodeUnlocked()) {
+      label = t('auth.adminShortLabel');
+      signedIn = true;
+    } else if (state.firebaseUser) {
+      label = `@${getAccountHandle(state.firebaseUser, state.userProfile)}`;
+      signedIn = true;
+    }
+    document.querySelectorAll('[data-bind="account-label"]').forEach((el) => {
+      el.textContent = label;
+      el.classList.toggle('is-signed-in', signedIn);
+    });
+  }
+
+  function setAuthMessage(errMsg, successMsg) {
+    const errEl = document.getElementById('adminAuthError');
+    const okEl = document.getElementById('adminAuthSuccess');
+    if (errEl) {
+      errEl.hidden = !errMsg;
+      errEl.textContent = errMsg || '';
+    }
+    if (okEl) {
+      okEl.hidden = !successMsg;
+      okEl.textContent = successMsg || '';
+    }
+  }
+
+  function switchAuthTab(tabName) {
+    const next = ['signin', 'signup', 'admin'].includes(tabName) ? tabName : 'signin';
+    state.authTab = next;
+    document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
+      const active = btn.dataset.authTab === next;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    document.querySelectorAll('[data-auth-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.authPanel !== next;
+    });
+    setAuthMessage('', '');
+  }
+
+  function populateMemberAccountView() {
+    const formsView = document.getElementById('authFormsView');
+    const memberView = document.getElementById('memberAccountView');
+    if (formsView) formsView.hidden = true;
+    if (memberView) memberView.hidden = false;
+
+    const handle = getAccountHandle(state.firebaseUser, state.userProfile);
+    const usernameEl = document.getElementById('memberProfileUsername');
+    const roleEl = document.getElementById('memberProfileRole');
+    const displayInput = document.getElementById('memberDisplayNameInput');
+    const emailInput = document.getElementById('memberContactEmailInput');
+    const fbEl = document.getElementById('memberProfileFeedback');
+
+    if (usernameEl) usernameEl.textContent = `@${handle}`;
+    if (roleEl) roleEl.textContent = t('auth.memberRoleLabel');
+    if (displayInput) displayInput.value = state.userProfile?.displayName || state.firebaseUser?.displayName || handle;
+    if (emailInput) {
+      const realEmail =
+        state.userProfile?.contactEmail ||
+        (state.firebaseUser?.email && !window.AtelierFirebase?.isMemberAuthEmail?.(state.firebaseUser.email)
+          ? state.firebaseUser.email
+          : '');
+      emailInput.value = realEmail;
+    }
+    if (fbEl) fbEl.hidden = true;
+  }
+
+  function showAuthFormsView(tabName) {
+    const formsView = document.getElementById('authFormsView');
+    const memberView = document.getElementById('memberAccountView');
+    if (formsView) formsView.hidden = false;
+    if (memberView) memberView.hidden = true;
+    switchAuthTab(tabName || state.authTab || 'signin');
+  }
+
   function bindFirebaseBridge(fb) {
     if (!fb || firebaseBridgeInitialized) return;
     firebaseBridgeInitialized = true;
@@ -1809,13 +2098,25 @@
       }
     });
 
-    fb.onAuthChange((user) => {
+    fb.onAuthChange(async (user) => {
       state.firebaseUser = user || null;
-      if (user) {
+      state.isAdmin = Boolean(user && isUserAdmin(user));
+      state.userProfile = null;
+
+      if (user && state.isAdmin) {
         try {
           sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
         } catch (_) {}
       }
+
+      if (user && !state.isAdmin) {
+        state.userProfile = await fb.loadMyProfile?.(user.uid);
+        if (document.getElementById('adminAuthModal')?.classList.contains('is-open')) {
+          populateMemberAccountView();
+        }
+      }
+
+      syncAccountLabels();
       renderAdminCloudBar();
       if (document.getElementById('adminModal')?.classList.contains('is-open')) {
         if (state.adminTab === 'inbox') {
@@ -1857,24 +2158,36 @@
     }
   }
 
-  function formatGoogleAuthError(err) {
+  function formatAuthError(err) {
     const code = String(err?.code || 'unknown');
+    if (code === 'auth/invalid-username-length') return t('auth.invalidUsernameLength');
+    if (code === 'auth/invalid-username-format') return t('auth.invalidUsernameFormat');
+    if (code === 'auth/reserved-username') return t('auth.reservedUsername');
+    if (code === 'auth/username-already-in-use' || code === 'auth/email-already-in-use') return t('auth.usernameTaken');
+    if (code === 'auth/weak-password') return t('auth.weakPassword');
+    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+      return t('auth.invalidCredentials');
+    }
+    if (code === 'auth/operation-not-allowed') return t('auth.operationNotAllowed');
+    if (code === 'auth/too-many-requests') return t('auth.tooManyRequests');
     if (code === 'auth/unauthorized-domain') {
       return t('admin.googleUnauthorizedDomain', { host: window.location.hostname || 'current-domain' });
     }
-    if (code === 'auth/popup-blocked') {
-      return t('admin.googlePopupBlocked');
-    }
+    if (code === 'auth/popup-blocked') return t('admin.googlePopupBlocked');
     if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/internal-error') {
       return t('admin.googlePopupClosed', { code });
     }
-    return t('admin.googleSignInError', { code });
+    return t('auth.signInError', { code });
+  }
+
+  function formatGoogleAuthError(err) {
+    return formatAuthError(err);
   }
 
   async function triggerGoogleAdminSignIn(errorTargetEl) {
     const fb = window.AtelierFirebase;
     if (!fb) {
-      const msg = t('admin.googleSignInError', { code: 'firebase-not-loaded' });
+      const msg = t('auth.signInError', { code: 'firebase-not-loaded' });
       if (errorTargetEl) {
         errorTargetEl.hidden = false;
         errorTargetEl.textContent = msg;
@@ -1887,12 +2200,18 @@
       const cred = await fb.signInWithGoogle();
       const user = cred?.user || fb.getCurrentUser();
       state.firebaseUser = user || null;
+      state.isAdmin = Boolean(user && isUserAdmin(user));
       if (user) {
-        try {
-          sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
-        } catch (_) {}
+        if (state.isAdmin) {
+          try {
+            sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+          } catch (_) {}
+          showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
+        } else {
+          showToast(t('auth.notAdminWarning', { username: getAccountHandle(user, state.userProfile) }));
+        }
         if (errorTargetEl) errorTargetEl.hidden = true;
-        showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
+        syncAccountLabels();
       }
       return user;
     } catch (err) {
@@ -1956,6 +2275,7 @@
     document.querySelectorAll('[data-bind="site-title"]').forEach((el) => {
       el.textContent = siteTitle;
     });
+    syncAccountLabels();
 
     if (s.avatarImage) {
       document.querySelectorAll('[data-bind="artist-avatar"]').forEach((img) => {
@@ -3069,24 +3389,34 @@
       - One-click "Translate to Other Languages" button
       - "Auto-translate other languages on save" option
      -------------------------------------------------------------------------- */
-  function openAdminFlow() {
-    if (state.firebaseUser || sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true') {
+  function openAdminFlow(preferredTab) {
+    if (state.isAdmin || isLocalPasscodeUnlocked()) {
       openAdminDashboard();
       return;
     }
-    const errEl = document.getElementById('adminAuthError');
-    const pwInput = document.getElementById('adminPasswordInput');
-    if (errEl) errEl.hidden = true;
-    if (pwInput) pwInput.value = '';
+    if (state.firebaseUser && !state.isAdmin) {
+      populateMemberAccountView();
+      openModal('adminAuthModal');
+      return;
+    }
+    showAuthFormsView(typeof preferredTab === 'string' ? preferredTab : 'signin');
     openModal('adminAuthModal');
-    setTimeout(() => pwInput?.focus(), 60);
+    setTimeout(() => {
+      if (state.authTab === 'admin') {
+        document.getElementById('adminEmailInput')?.focus();
+      } else if (state.authTab === 'signup') {
+        document.getElementById('authSignUpUsername')?.focus();
+      } else {
+        document.getElementById('authSignInIdentity')?.focus();
+      }
+    }, 60);
   }
 
   function renderAdminCloudBar() {
     const bar = document.getElementById('adminCloudBar');
     if (!bar) return;
 
-    if (state.firebaseUser) {
+    if (state.firebaseUser && state.isAdmin) {
       const email = state.firebaseUser.email || state.firebaseUser.displayName || 'Admin';
       const needsVerify = state.firebaseUser.email && state.firebaseUser.emailVerified === false;
       bar.innerHTML = `
@@ -3094,10 +3424,11 @@
           <strong>${escapeHtml(t('admin.cloudLiveLabel'))}</strong>
           <span class="mono">${escapeHtml(email)}</span>
         </div>
-        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+        <div class="admin-cloud-bar-actions">
           ${
             needsVerify
-              ? `<button type="button" class="btn btn-secondary btn-sm" id="adminVerifyEmailBtn">${escapeHtml(t('admin.verifyEmailBtn'))}</button>`
+              ? `<button type="button" class="btn btn-secondary btn-sm" id="adminVerifyEmailBtn">${escapeHtml(t('admin.verifyEmailBtn'))}</button>
+                 <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshVerifyBtn">${escapeHtml(t('auth.refreshVerifyBtn'))}</button>`
               : ''
           }
           <button type="button" class="btn btn-ghost btn-sm" id="adminCloudSignOutBtn">
@@ -3113,14 +3444,34 @@
           showToast(t('admin.cloudErrorToast'));
         }
       });
+      document.getElementById('adminRefreshVerifyBtn')?.addEventListener('click', async () => {
+        try {
+          const refreshed = await window.AtelierFirebase?.refreshAuthUser();
+          state.firebaseUser = refreshed || state.firebaseUser;
+          renderAdminCloudBar();
+          if (refreshed?.emailVerified) {
+            showToast(t('auth.verifyRefreshedToast'));
+            if (state.adminTab === 'inbox') loadAndRenderInbox();
+          } else {
+            showToast(t('auth.verifyStillPendingToast'));
+          }
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
       document.getElementById('adminCloudSignOutBtn')?.addEventListener('click', async () => {
         try {
           await window.AtelierFirebase?.signOutAdmin();
+          try {
+            sessionStorage.removeItem(SESSION_ADMIN_KEY);
+          } catch (_) {}
           state.firebaseUser = null;
+          state.userProfile = null;
+          state.isAdmin = false;
           state.inboxOrders = [];
           state.inboxInquiries = [];
-          renderAdminCloudBar();
-          if (state.adminTab === 'inbox' || state.adminTab === 'sync') renderAdminTab();
+          syncAccountLabels();
+          closeModal('adminModal');
           showToast(t('admin.googleSignedOutToast'));
         } catch (_) {}
       });
@@ -3129,17 +3480,27 @@
         <div class="admin-cloud-status">
           <span>${escapeHtml(t('admin.cloudLocalLabel'))}</span>
         </div>
-        <button type="button" class="btn btn-primary btn-sm" id="adminCloudSignInBtn">
-          ${escapeHtml(t('admin.googleSignInBtn'))}
-        </button>
+        <div class="admin-cloud-bar-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="adminCloudSignInBtn">
+            ${escapeHtml(t('auth.adminSignInBtn'))}
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" id="adminLockLocalBtn">
+            ${escapeHtml(t('admin.signOutBtn'))}
+          </button>
+        </div>
       `;
-      document.getElementById('adminCloudSignInBtn')?.addEventListener('click', async () => {
-        const user = await triggerGoogleAdminSignIn(null);
-        if (user) {
-          renderAdminCloudBar();
-          if (state.adminTab === 'inbox') loadAndRenderInbox();
-          else if (state.adminTab === 'sync') renderAdminTab();
-        }
+      document.getElementById('adminCloudSignInBtn')?.addEventListener('click', () => {
+        closeModal('adminModal');
+        showAuthFormsView('admin');
+        openModal('adminAuthModal');
+        setTimeout(() => document.getElementById('adminEmailInput')?.focus(), 60);
+      });
+      document.getElementById('adminLockLocalBtn')?.addEventListener('click', () => {
+        try {
+          sessionStorage.removeItem(SESSION_ADMIN_KEY);
+        } catch (_) {}
+        syncAccountLabels();
+        closeModal('adminModal');
       });
     }
   }
@@ -3583,7 +3944,7 @@
         applyThemeAndSiteCopy();
         renderAdminTab();
 
-        if (state.firebaseUser && window.AtelierFirebase) {
+        if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
           try {
             await window.AtelierFirebase.deleteProduct(id);
             showToast(t('admin.cloudDeletedToast'));
@@ -3652,7 +4013,7 @@
         sortOrder = 0;
       }
 
-      if (state.firebaseUser && window.AtelierFirebase) {
+      if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
         try {
           if (submitBtn) submitBtn.disabled = true;
           record.image = await ensureImageCloudSafe(record.image, 'artworks', record.id);
@@ -3954,7 +4315,7 @@
         heroFeaturedId: d.heroFeaturedId
       });
 
-      if (state.firebaseUser && window.AtelierFirebase) {
+      if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
         try {
           if (submitBtn) submitBtn.disabled = true;
           state.data.site.avatarImage = await ensureImageCloudSafe(state.data.site.avatarImage, 'site', 'avatar');
@@ -4148,7 +4509,7 @@
         applyThemeAndSiteCopy();
         renderAdminTab();
 
-        if (state.firebaseUser && window.AtelierFirebase) {
+        if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
           try {
             await window.AtelierFirebase.deleteVideo(id);
             showToast(t('admin.cloudDeletedToast'));
@@ -4209,7 +4570,7 @@
         sortOrder = 0;
       }
 
-      if (state.firebaseUser && window.AtelierFirebase) {
+      if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
         try {
           if (submitBtn) submitBtn.disabled = true;
           await window.AtelierFirebase.saveVideo(record, sortOrder);
@@ -4252,7 +4613,7 @@
   }
 
   async function loadAndRenderInbox() {
-    if (!state.firebaseUser || !window.AtelierFirebase) return;
+    if (!state.firebaseUser || !state.isAdmin || !window.AtelierFirebase) return;
     state.inboxLoading = true;
     state.inboxError = '';
     const container = document.getElementById('adminTabContent');
@@ -4272,25 +4633,27 @@
 
   function renderAdminInboxTab(container) {
     renderAdminInboxView(container);
-    if (state.firebaseUser && !state.inboxLoading && state.inboxOrders.length === 0 && state.inboxInquiries.length === 0 && !state.inboxError) {
+    if (state.firebaseUser && state.isAdmin && !state.inboxLoading && state.inboxOrders.length === 0 && state.inboxInquiries.length === 0 && !state.inboxError) {
       loadAndRenderInbox();
     }
   }
 
   function renderAdminInboxView(container) {
-    if (!state.firebaseUser) {
+    if (!state.firebaseUser || !state.isAdmin) {
       container.innerHTML = `
         <div class="sync-card">
           <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.tabInbox'))}</h3>
           <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.inboxSignInRequired'))}</p>
           <div class="sync-actions">
-            <button type="button" class="btn btn-primary" id="inboxSignInBtn">${escapeHtml(t('admin.googleSignInBtn'))}</button>
+            <button type="button" class="btn btn-primary" id="inboxSignInBtn">${escapeHtml(t('auth.adminSignInBtn'))}</button>
           </div>
         </div>
       `;
-      document.getElementById('inboxSignInBtn')?.addEventListener('click', async () => {
-        const user = await triggerGoogleAdminSignIn(null);
-        if (user) loadAndRenderInbox();
+      document.getElementById('inboxSignInBtn')?.addEventListener('click', () => {
+        closeModal('adminModal');
+        showAuthFormsView('admin');
+        openModal('adminAuthModal');
+        setTimeout(() => document.getElementById('adminEmailInput')?.focus(), 60);
       });
       return;
     }
@@ -4524,11 +4887,14 @@
 
     document.getElementById('publishAllToFirebaseBtn')?.addEventListener('click', async (e) => {
       const btn = e.currentTarget;
-      let user = state.firebaseUser;
-      if (!user) {
-        user = await triggerGoogleAdminSignIn(null);
-        if (!user) return;
+      if (!state.firebaseUser || !state.isAdmin) {
+        closeModal('adminModal');
+        showAuthFormsView('admin');
+        openModal('adminAuthModal');
+        setTimeout(() => document.getElementById('adminEmailInput')?.focus(), 60);
+        return;
       }
+      const user = state.firebaseUser;
 
       btn.disabled = true;
       btn.textContent = t('admin.cloudPublishing');
@@ -4687,7 +5053,7 @@
     if (!raw || !raw.startsWith('data:image/')) return raw;
 
     // Try Firebase Storage first when signed in so high-res images get clean HTTPS URLs
-    if (state.firebaseUser && window.AtelierFirebase) {
+    if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
       try {
         const highResDataUrl = await compressDataUrlToTarget(raw, 1600, 0.86);
         const blob = dataUrlToBlob(highResDataUrl);
@@ -4706,7 +5072,7 @@
     const maxDim = folder === 'site' ? 900 : 1600;
     const highResDataUrl = await compressImageFileToDataUrl(file, maxDim, 0.86);
 
-    if (state.firebaseUser && window.AtelierFirebase) {
+    if (state.firebaseUser && state.isAdmin && window.AtelierFirebase) {
       try {
         const blob = dataUrlToBlob(highResDataUrl);
         const upload = await window.AtelierFirebase.uploadImageBlob(blob, folder, prefix);
@@ -4850,61 +5216,236 @@
       }
     });
 
-    // Admin Triggers
-    document.getElementById('openAdminBtn')?.addEventListener('click', openAdminFlow);
+    // Account & Admin Triggers
+    document.getElementById('openAdminBtn')?.addEventListener('click', () => openAdminFlow('signin'));
+    document.querySelectorAll('[data-open-account]').forEach((btn) => {
+      btn.addEventListener('click', () => openAdminFlow('signin'));
+    });
     document.getElementById('quickExportJsonBtn')?.addEventListener('click', downloadGalleryJson);
 
-    document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
-      const err = document.getElementById('adminAuthError');
-      const user = await triggerGoogleAdminSignIn(err);
-      if (user) {
-        openAdminDashboard();
+    // 3-Tab Auth Switchers
+    document.querySelectorAll('[data-auth-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => switchAuthTab(btn.dataset.authTab));
+    });
+    document.querySelectorAll('[data-auth-switch]').forEach((btn) => {
+      btn.addEventListener('click', () => switchAuthTab(btn.dataset.authSwitch));
+    });
+
+    // Visitor Sign In (Username or Email + Password)
+    document.getElementById('authSignInForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const identityEl = document.getElementById('authSignInIdentity');
+      const passEl = document.getElementById('authSignInPassword');
+      const submitBtn = document.getElementById('authSignInSubmitBtn');
+      const fb = window.AtelierFirebase;
+      if (!fb || !identityEl || !passEl) return;
+
+      const identity = identityEl.value.trim();
+      const password = passEl.value;
+      setAuthMessage('', '');
+      if (submitBtn) submitBtn.disabled = true;
+
+      try {
+        const cred = await fb.signInWithUsernameOrEmail(identity, password);
+        const user = cred?.user || fb.getCurrentUser();
+        state.firebaseUser = user || null;
+        state.isAdmin = Boolean(user && isUserAdmin(user));
+        passEl.value = '';
+
+        if (state.isAdmin) {
+          try {
+            sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+          } catch (_) {}
+          syncAccountLabels();
+          showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
+          openAdminDashboard();
+        } else {
+          state.userProfile = await fb.loadMyProfile?.(user?.uid);
+          syncAccountLabels();
+          const handle = getAccountHandle(user, state.userProfile);
+          showToast(t('auth.signedInMemberToast', { username: handle }));
+          populateMemberAccountView();
+        }
+      } catch (err) {
+        setAuthMessage(formatAuthError(err), '');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
+    // Visitor Registration (Username + Password saved in Firebase)
+    document.getElementById('authSignUpForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const usernameEl = document.getElementById('authSignUpUsername');
+      const displayEl = document.getElementById('authSignUpDisplayName');
+      const emailEl = document.getElementById('authSignUpEmail');
+      const passEl = document.getElementById('authSignUpPassword');
+      const confirmEl = document.getElementById('authSignUpPasswordConfirm');
+      const submitBtn = document.getElementById('authSignUpSubmitBtn');
+      const fb = window.AtelierFirebase;
+      if (!fb || !usernameEl || !passEl || !confirmEl) return;
+
+      setAuthMessage('', '');
+      if (passEl.value !== confirmEl.value) {
+        setAuthMessage(t('auth.passwordMismatch'), '');
+        confirmEl.focus();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const result = await fb.registerWithUsername({
+          username: usernameEl.value.trim(),
+          displayName: displayEl?.value.trim() || '',
+          contactEmail: emailEl?.value.trim() || '',
+          password: passEl.value
+        });
+        state.firebaseUser = result.user;
+        state.userProfile = result.profile;
+        state.isAdmin = false;
+        passEl.value = '';
+        confirmEl.value = '';
+        syncAccountLabels();
+        showToast(t('auth.accountCreatedToast', { username: result.profile.username }));
+        populateMemberAccountView();
+      } catch (err) {
+        setAuthMessage(formatAuthError(err), '');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
+    });
+
+    // Administrator Sign-In (mayabaraha@gmail.com)
     document.getElementById('adminEmailLoginForm')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const emailInput = document.getElementById('adminEmailInput');
       const passInput = document.getElementById('adminEmailPasswordInput');
-      const errEl = document.getElementById('adminAuthError');
+      const submitBtn = document.getElementById('adminEmailSignInBtn');
       const fb = window.AtelierFirebase;
       if (!fb || !emailInput || !passInput) return;
 
+      setAuthMessage('', '');
+      if (submitBtn) submitBtn.disabled = true;
       try {
         const cred = await fb.signInWithEmail(emailInput.value.trim(), passInput.value);
         const user = cred?.user || fb.getCurrentUser();
         state.firebaseUser = user || null;
-        if (user) {
+        state.isAdmin = Boolean(user && isUserAdmin(user));
+        passInput.value = '';
+
+        if (state.isAdmin) {
           try {
             sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
           } catch (_) {}
-          if (errEl) errEl.hidden = true;
-          passInput.value = '';
+          syncAccountLabels();
           showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
           openAdminDashboard();
+        } else {
+          state.userProfile = await fb.loadMyProfile?.(user?.uid);
+          syncAccountLabels();
+          const handle = getAccountHandle(user, state.userProfile);
+          showToast(t('auth.notAdminWarning', { username: handle }));
+          populateMemberAccountView();
         }
       } catch (err) {
-        const code = String(err?.code || 'unknown');
-        if (errEl) {
-          errEl.hidden = false;
-          errEl.textContent = t('admin.emailLoginError', { code });
-        }
+        setAuthMessage(formatAuthError(err), '');
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
       }
     });
 
+    // Administrator Password Reset
+    document.getElementById('adminForgotPasswordBtn')?.addEventListener('click', async () => {
+      const emailInput = document.getElementById('adminEmailInput');
+      const email = emailInput?.value.trim() || '';
+      const fb = window.AtelierFirebase;
+      if (!email) {
+        setAuthMessage(t('auth.resetEnterEmail'), '');
+        emailInput?.focus();
+        return;
+      }
+      if (!fb) return;
+      try {
+        await fb.sendAdminPasswordReset(email);
+        setAuthMessage('', t('auth.resetSentToast', { email }));
+      } catch (err) {
+        setAuthMessage(formatAuthError(err), '');
+      }
+    });
+
+    // Optional Google Sign-In for Admin
+    document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
+      const err = document.getElementById('adminAuthError');
+      const user = await triggerGoogleAdminSignIn(err);
+      if (user) {
+        if (state.isAdmin) openAdminDashboard();
+        else populateMemberAccountView();
+      }
+    });
+
+    // Optional Offline Local Passcode Preview for Admin
     document.getElementById('adminLoginForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('adminPasswordInput');
-      const err = document.getElementById('adminAuthError');
       if (input && input.value.trim() === ADMIN_PASSCODE) {
-        sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
-        if (err) err.hidden = true;
+        try {
+          sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+        } catch (_) {}
+        setAuthMessage('', '');
+        syncAccountLabels();
         openAdminDashboard();
-      } else if (err) {
-        err.hidden = false;
-        err.textContent = t('admin.wrongPasscode');
+      } else {
+        setAuthMessage(t('admin.wrongPasscode'), '');
         input?.focus();
       }
+    });
+
+    // Signed-In Member Profile Save & Sign Out
+    document.getElementById('memberProfileForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const displayInput = document.getElementById('memberDisplayNameInput');
+      const emailInput = document.getElementById('memberContactEmailInput');
+      const fbEl = document.getElementById('memberProfileFeedback');
+      const saveBtn = document.getElementById('memberSaveProfileBtn');
+      const fb = window.AtelierFirebase;
+      if (!fb || !state.firebaseUser) return;
+
+      if (saveBtn) saveBtn.disabled = true;
+      if (fbEl) fbEl.hidden = true;
+      try {
+        const updated = await fb.saveMyProfile({
+          displayName: displayInput?.value.trim() || '',
+          contactEmail: emailInput?.value.trim() || ''
+        });
+        state.userProfile = { ...(state.userProfile || {}), ...updated };
+        syncAccountLabels();
+        showToast(t('auth.profileSavedToast'));
+        if (fbEl) {
+          fbEl.hidden = false;
+          fbEl.className = 'form-feedback is-success';
+          fbEl.textContent = t('auth.profileSavedToast');
+        }
+      } catch (_) {
+        if (fbEl) {
+          fbEl.hidden = false;
+          fbEl.className = 'form-feedback';
+          fbEl.textContent = t('auth.profileSaveError');
+        }
+      } finally {
+        if (saveBtn) saveBtn.disabled = false;
+      }
+    });
+
+    document.getElementById('memberSignOutBtn')?.addEventListener('click', async () => {
+      try {
+        await window.AtelierFirebase?.signOutAdmin();
+        state.firebaseUser = null;
+        state.userProfile = null;
+        state.isAdmin = false;
+        syncAccountLabels();
+        showAuthFormsView('signin');
+        showToast(t('admin.googleSignedOutToast'));
+      } catch (_) {}
     });
 
     document.querySelectorAll('[data-admin-tab]').forEach((btn) => {

@@ -409,6 +409,76 @@
         }
       },
       "required": ["email", "role"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private visitor account profile stored in Firestore without passwords. Readable only by owner and Admin.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "username": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "usernameLower": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[a-z0-9][a-z0-9._\\-]{1,22}[a-z0-9]$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "contactEmail": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["member"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "username",
+        "usernameLower",
+        "displayName",
+        "contactEmail",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsernameLock": {
+      "title": "UsernameLock",
+      "description": "Zero-PII uniqueness lock reserving a lowercase username handle to a Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "createdAt"]
     }
   },
   "firestore": {
@@ -431,6 +501,14 @@
     "/inquiries/{inquiryId}": {
       "schema": { "$ref": "#/entities/ContactInquiry" },
       "description": "Contact form messages; public create with strict schema validation, Admin-only read/update/delete."
+    },
+    "/users/{uid}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private visitor profile documents (no passwords); owner and Admin read, owner create/update non-role fields, Admin list/delete."
+    },
+    "/usernames/{usernameLower}": {
+      "schema": { "$ref": "#/entities/UsernameLock" },
+      "description": "Zero-PII username uniqueness reservation documents; single-doc get allowed for availability checks, owner-bound create."
     },
     "/admins/{uid}": {
       "schema": { "$ref": "#/entities/AdminMember" },
