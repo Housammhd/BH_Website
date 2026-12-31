@@ -192,7 +192,10 @@
         googleIntro: 'Přihlaste se účtem Google pro živou synchronizaci všech úprav přes Firebase pro všechny návštěvníky.',
         googleSignInBtn: 'Přihlásit přes Google (Firebase živě)',
         orLocalPasscode: 'nebo lokální náhled kódem',
-        googleSignInError: 'Přihlášení přes Google se nezdařilo. Zkontrolujte, zda je Google Sign-In povolen ve Firebase Console.',
+        googleSignInError: 'Přihlášení přes Google se nezdařilo ({code}). Zkontrolujte nastavení Authentication ve Firebase Console.',
+        googleUnauthorizedDomain: 'Doména „{host}“ zatím není povolena ve Firebase. Přidejte ji v Firebase Console → Authentication → Settings → Authorized domains.',
+        googlePopupBlocked: 'Prohlížeč zablokoval vyskakovací okno Google. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.',
+        googlePopupClosed: 'Okno přihlášení Google bylo zavřeno před dokončením.',
         googleSignedInToast: 'Přihlášeno k Firebase jako {email} — změny se ukládají živě pro všechny návštěvníky.',
         googleSignedOutToast: 'Odhlášeno z Firebase.',
         signOutBtn: 'Odhlásit',
@@ -505,7 +508,10 @@
         googleIntro: 'سجّل الدخول بحساب Google لمزامنة جميع التعديلات مباشرة عبر Firebase لجميع الزوار.',
         googleSignInBtn: 'تسجيل الدخول عبر Google (مزامنة Firebase)',
         orLocalPasscode: 'أو المعاينة المحلية برمز المرسم',
-        googleSignInError: 'تعذّر تسجيل الدخول عبر Google. تأكد من تفعيل Google Sign-In في Firebase Console.',
+        googleSignInError: 'تعذّر تسجيل الدخول عبر Google ({code}). تحقق من إعدادات Authentication في Firebase Console.',
+        googleUnauthorizedDomain: 'النطاق "{host}" غير مُضاف بعد في Firebase. أضِفه في Firebase Console ← Authentication ← Settings ← Authorized domains.',
+        googlePopupBlocked: 'قام المتصفح بحظر نافذة تسجيل دخول Google. يرجى السماح بالنوافذ المنبثقة لهذا الموقع والمحاولة مجدداً.',
+        googlePopupClosed: 'تم إغلاق نافذة تسجيل الدخول عبر Google قبل إكمال العملية.',
         googleSignedInToast: 'تم تسجيل الدخول إلى Firebase كـ {email} — تُحفظ التعديلات مباشرة لجميع الزوار.',
         googleSignedOutToast: 'تم تسجيل الخروج من Firebase.',
         signOutBtn: 'تسجيل الخروج',
@@ -818,7 +824,10 @@
         googleIntro: 'Sign in with Google to automatically sync every change live via Firebase for all visitors.',
         googleSignInBtn: 'Sign in with Google (Live Firebase)',
         orLocalPasscode: 'or local preview with passcode',
-        googleSignInError: 'Google sign-in failed. Make sure Google Sign-In is enabled in your Firebase Console.',
+        googleSignInError: 'Google sign-in failed ({code}). Check your Authentication settings in Firebase Console.',
+        googleUnauthorizedDomain: 'Domain "{host}" is not authorized in Firebase yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.',
+        googlePopupBlocked: 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.',
+        googlePopupClosed: 'The Google sign-in window was closed before completing sign-in.',
         googleSignedInToast: 'Signed in to Firebase as {email} — changes publish live for all visitors.',
         googleSignedOutToast: 'Signed out of Firebase.',
         signOutBtn: 'Sign Out',
@@ -1830,14 +1839,29 @@
     }
   }
 
+  function formatGoogleAuthError(err) {
+    const code = String(err?.code || 'unknown');
+    if (code === 'auth/unauthorized-domain') {
+      return t('admin.googleUnauthorizedDomain', { host: window.location.hostname || 'current-domain' });
+    }
+    if (code === 'auth/popup-blocked') {
+      return t('admin.googlePopupBlocked');
+    }
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      return t('admin.googlePopupClosed');
+    }
+    return t('admin.googleSignInError', { code });
+  }
+
   async function triggerGoogleAdminSignIn(errorTargetEl) {
     const fb = window.AtelierFirebase;
     if (!fb) {
+      const msg = t('admin.googleSignInError', { code: 'firebase-not-loaded' });
       if (errorTargetEl) {
         errorTargetEl.hidden = false;
-        errorTargetEl.textContent = t('admin.googleSignInError');
+        errorTargetEl.textContent = msg;
       } else {
-        showToast(t('admin.googleSignInError'));
+        showToast(msg);
       }
       return null;
     }
@@ -1855,11 +1879,12 @@
       return user;
     } catch (err) {
       console.warn('Google sign-in failed:', err?.code || err?.message || err);
+      const msg = formatGoogleAuthError(err);
       if (errorTargetEl) {
         errorTargetEl.hidden = false;
-        errorTargetEl.textContent = t('admin.googleSignInError');
+        errorTargetEl.textContent = msg;
       } else {
-        showToast(t('admin.googleSignInError'));
+        showToast(msg);
       }
       return null;
     }

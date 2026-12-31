@@ -12,6 +12,8 @@ import {
   getAuth,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   signOut,
   onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
@@ -68,8 +70,9 @@ const storage = getStorage(app);
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: 'select_account' });
 
-// Optional Analytics (guarded so sandboxed iframes or privacy blockers never throw)
+// Complete any pending redirect sign-in (top-level GitHub Pages / mobile Safari)
 if (typeof window !== 'undefined') {
+  getRedirectResult(auth).catch(() => {});
   isAnalyticsSupported()
     .then((supported) => {
       if (supported) getAnalytics(app);
@@ -315,7 +318,16 @@ const AtelierFirebase = {
   },
 
   async signInWithGoogle() {
-    return signInWithPopup(auth, googleProvider);
+    try {
+      return await signInWithPopup(auth, googleProvider);
+    } catch (err) {
+      const isTopLevel = typeof window !== 'undefined' && window.top === window.self;
+      if (isTopLevel && err?.code === 'auth/popup-blocked') {
+        await signInWithRedirect(auth, googleProvider);
+        return null;
+      }
+      throw err;
+    }
   },
 
   async signOutAdmin() {
