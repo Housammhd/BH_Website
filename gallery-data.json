@@ -12,19 +12,19 @@
     },
     "avatarImage": "./assets/aistudio/BH_for_Linkedin_6b3c54d9.jpeg",
     "heroKicker": {
-      "cs": "Originální malby a matematická estetika",
+      "cs": "Originální obrazy a estetika matematiky",
       "ar": "لوحات أصلية وجماليات الرياضيات",
-      "en": "Original Paintings & Mathematical Aesthetics"
+      "en": "Original Paintings and the Aesthetics of Mathematics"
     },
     "heroHeading": {
-      "cs": "Kde se tah štětce setkává s tichou geometrií",
+      "cs": "Kde se tahy štětcem setkávají s klidem geometrie.",
       "ar": "حيث تلتقي ضربات الفرشاة بهدوء الهندسة",
-      "en": "Where Brushwork Meets Quiet Geometry"
+      "en": "Where brushstrokes meet the serenity of geometry"
     },
     "heroSubtitle": {
-      "cs": "Originální olejomalby na přírodním lnu formované více než desetiletím výuky matematiky — zkoumající zlaté proporce, harmonickou rezonanci a hmatatelné světlo.",
+      "cs": "Originální olejomalby na surovém plátně, vytvořené během více než deseti let výuky matematiky – zkoumající zlatý řez, vlnovou harmonii a hmatatelné světlo.",
       "ar": "لوحات زيتية أصلية على الكتان الخام، صاغتها أكثر من عشر سنوات في تدريس الرياضيات — تستكشف النسب الذهبية، التناغم الموجي، والضوء الملموس.",
-      "en": "Original oil paintings on raw linen shaped by a decade of teaching mathematics—exploring golden proportions, harmonic resonance, and tactile light."
+      "en": "Original oil paintings on raw linen, shaped by over a decade of teaching mathematics — exploring golden ratios, wave harmonics, and tangible light."
     },
     "heroCtaText": {
       "cs": "Prozkoumat galerii",
@@ -33,20 +33,20 @@
     },
     "heroFeaturedId": "art-01",
     "aboutHeading": {
-      "cs": "Ruka malířky, oko matematičky",
-      "ar": "يد فنانة، وعين عالمة رياضيات",
-      "en": "A Painter's Hand, a Mathematician's Eye"
+      "cs": "Ruka umělce, oko matematika.",
+      "ar": "يد فنانة ، وعين خبيرة رياضيات",
+      "en": "The hand of an artist and the eye of a mathematician"
     },
     "aboutLead": {
-      "cs": "Než se pigment vůbec dotkne syrového lnu, začíná každé plátno otázkou proporce — jak logaritmická spirála dýchá v impastovém horizontu nebo jak prvočíselné intervaly ztiší celý prostor.",
+      "cs": "Než se barva dotkne hrubého lněného plátna, začíná každý obraz otázkou proporce – jak logaritmická spirála dýchá uprostřed horizontu bohatého na texturu a jak intervaly prvočísel dodávají prostoru klid.",
       "ar": "قبل أن يلامس اللون نسيج الكتان الخام، تبدأ كل لوحة بسؤال عن التناسب — كيف يتنفس اللولب اللوغاريتمي وسط أفق غني بالملمس، وكيف تمنح فواصل الأعداد الأولية سكوناً للمكان.",
-      "en": "Before pigment ever touches raw linen, each canvas begins with a question of proportion—how a logarithmic spiral breathes inside an impasto horizon, or how prime intervals quiet a room."
+      "en": "Before the color touches the raw linen canvas, each painting begins with a question of proportion — how the logarithmic spiral breathes within a horizon rich in texture, and how the intervals of prime numbers lend stillness to the space."
     },
     "aboutParagraphs": {
       "cs": [
-        "Jsem nezávislá výtvarnice tvořící především olejem, studeným voskem a přírodními minerálními pigmenty na ručně šepsovaném belgickém lnu. Vedle ateliérové tvorby se více než dvanáct let věnuji výuce matematiky a studiu geometrie, matematické analýzy a teorie čísel.",
-        "Malba a matematika jsou pro mě dvěma jazyky pro vnímání skrytého řádu. Ve výuce pomáhám studentům vidět důkazy jako vizuální příběhy; v ateliéru nechávám expresivní strukturu špachtle zjemňovat přesnost kružnic, vlnové interference a mnohostěnného světla.",
-        "Každý originální obraz odchází z ateliéru signovaný, ošetřený ochranným lakem a doplněný podepsaným certifikátem pravosti s poznámkou o geometrické konstrukci kompozice."
+        "Jsem nezávislá výtvarnice, která pracuje především s olejovými barvami, studeným voskem a přírodními minerálními pigmenty na ručně zpracovaném belgickém plátně. Kromě práce v ateliéru jsem strávila více než dvanáct let výukou matematiky a studiem geometrie, diferenciálního a integrálního počtu a teorie čísel.",
+        "Pro mě jsou kresba a matematika dvojčatnými jazyky pro vnímání skrytého řádu světa. Ve třídě pomáhám studentům vnímat důkazy jako vizuální příběhy. V ateliéru nechávám bohatou texturu malířské špachtle zmírnit přísnost geometrických oblouků, prolnutí vln a světla objektů.",
+        "Každý originální obraz opouští ateliér podepsaný a chráněný vrstvou archivačního laku a je opatřen podepsaným certifikátem pravosti, který dokumentuje konstrukci, na níž je obraz založen."
       ],
       "ar": [
         "أنا فنانة تشكيلية مستقلة أعمل أساساً بالألوان الزيتية والشمع البارد والأصباغ المعدنية الطبيعية على الكتان البلجيكي المُجهّز يدوياً. وإلى جانب عملي في المرسم، أمضيت أكثر من اثني عشر عاماً في تدريس الرياضيات ودراسة الهندسة والتفاضل والتكامل ونظرية الأعداد.",
@@ -54,27 +54,27 @@
         "تغادر كل لوحة أصلية المرسم موقّعة ومحمية بطبقة ورنيش أرشيفية، ومرفقة بشهادة أصالة موقّعة توثّق البنية الهندسية التي قامت عليها اللوحة."
       ],
       "en": [
-        "I am a self-employed fine artist working primarily in oil, cold wax, and raw mineral pigments on hand-primed Belgian linen. Alongside my studio practice, I have spent over twelve years as a mathematics educator and lifelong student of geometry, calculus, and number theory.",
-        "To me, painting and mathematics are twin languages for noticing hidden order. In the classroom, I help students see proofs as visual stories; in the studio, I let expressive palette-knife texture soften the rigor of compass arcs, wave interference, and polyhedral light.",
-        "Every original painting leaves the studio signed, varnished, and accompanied by a signed Certificate of Authenticity noting the geometric construction behind the composition."
+        "I am an independent visual artist who primarily works with oil paints, cold wax, and natural mineral pigments on hand-prepared Belgian linen. In addition to my work in the studio, I spent over twelve years teaching mathematics and studying geometry, calculus, and number theory.",
+        "For me, drawing and mathematics are twin languages for perceiving the hidden order of the world. In the classroom, I help students see proofs as visual stories; in the studio, I let the rich texture of the palette knife soften the rigidity of geometric arcs, the interplay of waves, and the light of three-dimensional forms.",
+        "Each original painting leaves the studio signed and protected by a layer of archival varnish, accompanied by a signed certificate of authenticity documenting the geometric structure on which the painting is based."
       ]
     },
-    "contactEmail": "studio@baraahmaya.art",
+    "contactEmail": "baraahmaya@outlook.com",
     "contactLocation": {
-      "cs": "Praha · Česká republika",
-      "ar": "براغ · جمهورية التشيك",
-      "en": "Prague · Czech Republic"
+      "cs": "Brno, Česká republika",
+      "ar": "برنو · جمهورية التشيك",
+      "en": "Brno, Czech Republic"
     },
     "studioHours": {
-      "cs": "Návštěvy po předchozí domluvě · Pojištěná přeprava v dřevěných bednách po celém světě",
+      "cs": "Návštěvy po předchozí domluvě · Bezpečná přeprava v dřevěných bednách do celého světa",
       "ar": "الزيارات بموعد مسبق · شحن مؤمّن في صناديق خشبية إلى جميع أنحاء العالم",
-      "en": "Visits by private appointment · Worldwide insured crate shipping"
+      "en": "Visits by appointment · Secure shipping in wooden crates worldwide"
     },
     "defaultLanguage": "cs",
     "currencyDefault": "CZK",
     "exchangeRateEurToCzk": 25,
     "accentTheme": "lapis",
-    "showCourses": false,
+    "showCourses": true,
     "formspreeEndpoint": ""
   },
   "products": [
