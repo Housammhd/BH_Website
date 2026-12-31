@@ -1,0 +1,335 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1: Global Default-Deny Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Global Hardened Primitives
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'housamm81@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidLocalizedText(val, maxLen) {
+      return val is map &&
+        val.keys().hasAll(['cs', 'ar', 'en']) &&
+        val.keys().hasOnly(['cs', 'ar', 'en']) &&
+        val.cs is string && val.cs.size() <= maxLen &&
+        val.ar is string && val.ar.size() <= maxLen &&
+        val.en is string && val.en.size() <= maxLen;
+    }
+
+    function isValidParagraphList(arr) {
+      return arr is list &&
+        arr.size() <= 12 &&
+        (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 4000));
+    }
+
+    function isValidLocalizedParagraphs(val) {
+      return val is map &&
+        val.keys().hasAll(['cs', 'ar', 'en']) &&
+        val.keys().hasOnly(['cs', 'ar', 'en']) &&
+        isValidParagraphList(val.cs) &&
+        isValidParagraphList(val.ar) &&
+        isValidParagraphList(val.en);
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints (Anti-Update-Gap Helpers)
+    // -------------------------------------------------------------------------
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'title', 'artistName', 'avatarImage', 'heroKicker', 'heroHeading',
+          'heroSubtitle', 'heroCtaText', 'heroFeaturedId', 'aboutHeading',
+          'aboutLead', 'aboutParagraphs', 'contactEmail', 'contactLocation',
+          'studioHours', 'defaultLanguage', 'currencyDefault',
+          'exchangeRateEurToCzk', 'accentTheme', 'showCourses',
+          'formspreeEndpoint', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'title', 'artistName', 'avatarImage', 'heroKicker', 'heroHeading',
+          'heroSubtitle', 'heroCtaText', 'heroFeaturedId', 'aboutHeading',
+          'aboutLead', 'aboutParagraphs', 'contactEmail', 'contactLocation',
+          'studioHours', 'defaultLanguage', 'currencyDefault',
+          'exchangeRateEurToCzk', 'accentTheme', 'showCourses',
+          'formspreeEndpoint', 'updatedAt', 'updatedBy'
+        ]) &&
+        isValidLocalizedText(data.title, 200) &&
+        isValidLocalizedText(data.artistName, 200) &&
+        data.avatarImage is string && data.avatarImage.size() <= 450000 &&
+        isValidLocalizedText(data.heroKicker, 300) &&
+        isValidLocalizedText(data.heroHeading, 300) &&
+        isValidLocalizedText(data.heroSubtitle, 1500) &&
+        isValidLocalizedText(data.heroCtaText, 120) &&
+        data.heroFeaturedId is string && data.heroFeaturedId.size() <= 128 && data.heroFeaturedId.matches('^[a-zA-Z0-9_\\-]*$') &&
+        isValidLocalizedText(data.aboutHeading, 300) &&
+        isValidLocalizedText(data.aboutLead, 1500) &&
+        isValidLocalizedParagraphs(data.aboutParagraphs) &&
+        data.contactEmail is string && data.contactEmail.size() >= 3 && data.contactEmail.size() <= 200 &&
+        isValidLocalizedText(data.contactLocation, 300) &&
+        isValidLocalizedText(data.studioHours, 500) &&
+        data.defaultLanguage in ['cs', 'ar', 'en'] &&
+        data.currencyDefault in ['CZK', 'EUR'] &&
+        data.exchangeRateEurToCzk is number && data.exchangeRateEurToCzk > 0 && data.exchangeRateEurToCzk <= 1000 &&
+        data.accentTheme in ['lapis', 'forest', 'umber', 'cinnabar'] &&
+        data.showCourses is bool &&
+        data.formspreeEndpoint is string && data.formspreeEndpoint.size() <= 300 &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string && data.updatedBy.size() <= 128 && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidProduct(data, productId) {
+      return data.keys().hasAll([
+          'id', 'catalogNo', 'type', 'title', 'year', 'medium', 'dimensions',
+          'priceCZK', 'priceEUR', 'available', 'featured', 'aspectRatio',
+          'image', 'mathNote', 'story', 'shippingNote', 'sortOrder',
+          'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'catalogNo', 'type', 'title', 'year', 'medium', 'dimensions',
+          'priceCZK', 'priceEUR', 'available', 'featured', 'aspectRatio',
+          'image', 'mathNote', 'story', 'shippingNote', 'sortOrder',
+          'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.id is string && data.id == productId && isValidId(data.id) &&
+        data.catalogNo is string && data.catalogNo.size() <= 64 &&
+        data.type in ['painting', 'course'] &&
+        isValidLocalizedText(data.title, 240) &&
+        data.year is string && data.year.size() <= 16 &&
+        isValidLocalizedText(data.medium, 400) &&
+        data.dimensions is string && data.dimensions.size() <= 64 &&
+        data.priceCZK is number && data.priceCZK >= 0 && data.priceCZK <= 100000000 &&
+        data.priceEUR is number && data.priceEUR >= 0 && data.priceEUR <= 10000000 &&
+        data.available is bool &&
+        data.featured is bool &&
+        data.aspectRatio is string && data.aspectRatio.size() <= 16 &&
+        data.image is string && data.image.size() >= 1 && data.image.size() <= 450000 &&
+        isValidLocalizedText(data.mathNote, 1000) &&
+        isValidLocalizedText(data.story, 4000) &&
+        isValidLocalizedText(data.shippingNote, 800) &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string && data.updatedBy.size() <= 128 && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidVideo(data, videoId) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'duration', 'date', 'youtubeId',
+          'description', 'sortOrder', 'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'title', 'category', 'duration', 'date', 'youtubeId',
+          'description', 'sortOrder', 'createdAt', 'updatedAt', 'updatedBy'
+        ]) &&
+        data.id is string && data.id == videoId && isValidId(data.id) &&
+        isValidLocalizedText(data.title, 240) &&
+        data.category in ['Painting Process', 'Math Concepts', 'Studio Notes'] &&
+        data.duration is string && data.duration.size() <= 24 &&
+        isValidLocalizedText(data.date, 80) &&
+        data.youtubeId is string && data.youtubeId.size() == 11 && data.youtubeId.matches('^[a-zA-Z0-9_\\-]{11}$') &&
+        isValidLocalizedText(data.description, 2500) &&
+        data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 1000000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp &&
+        data.updatedBy is string && data.updatedBy.size() <= 128 && data.updatedBy == request.auth.uid;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderRef', 'status', 'lang', 'currency', 'totalCZK', 'totalEUR',
+          'customerName', 'customerEmail', 'shippingAddress', 'shippingCity',
+          'shippingCountry', 'shippingNote', 'items', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'orderRef', 'status', 'lang', 'currency', 'totalCZK', 'totalEUR',
+          'customerName', 'customerEmail', 'shippingAddress', 'shippingCity',
+          'shippingCountry', 'shippingNote', 'items', 'createdAt', 'updatedAt'
+        ]) &&
+        data.orderRef is string && data.orderRef.size() >= 3 && data.orderRef.size() <= 40 && data.orderRef.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.status in ['new', 'confirmed', 'paid', 'shipped', 'cancelled'] &&
+        data.lang in ['cs', 'ar', 'en'] &&
+        data.currency in ['CZK', 'EUR'] &&
+        data.totalCZK is number && data.totalCZK >= 0 && data.totalCZK <= 100000000 &&
+        data.totalEUR is number && data.totalEUR >= 0 && data.totalEUR <= 10000000 &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 200 &&
+        data.shippingAddress is string && data.shippingAddress.size() <= 300 &&
+        data.shippingCity is string && data.shippingCity.size() <= 120 &&
+        data.shippingCountry is string && data.shippingCountry.size() <= 120 &&
+        data.shippingNote is string && data.shippingNote.size() <= 500 &&
+        data.items is list && data.items.size() >= 1 && data.items.size() <= 20 &&
+        data.items[0] is string && data.items[0].size() <= 300 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidInquiry(data) {
+      return data.keys().hasAll([
+          'status', 'lang', 'name', 'email', 'topic', 'message', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'status', 'lang', 'name', 'email', 'topic', 'message', 'createdAt', 'updatedAt'
+        ]) &&
+        data.status in ['new', 'replied', 'archived'] &&
+        data.lang in ['cs', 'ar', 'en'] &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.topic is string && data.topic.size() <= 120 &&
+        data.message is string && data.message.size() >= 1 && data.message.size() <= 3000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // 1. Public Site Settings (singleton settings/site)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'site';
+      allow list: if false;
+      allow create: if isVerifiedUser() &&
+        isValidId(settingId) && settingId == 'site' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(settingId) && settingId == 'site' &&
+        isValidSiteSettings(incoming()) &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'artistName', 'avatarImage', 'heroKicker', 'heroHeading',
+          'heroSubtitle', 'heroCtaText', 'heroFeaturedId', 'aboutHeading',
+          'aboutLead', 'aboutParagraphs', 'contactEmail', 'contactLocation',
+          'studioHours', 'defaultLanguage', 'currencyDefault',
+          'exchangeRateEurToCzk', 'accentTheme', 'showCourses',
+          'formspreeEndpoint', 'updatedAt', 'updatedBy'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(settingId) && isAdmin();
+    }
+
+    // 2. Public Paintings & Digital Courses Catalog
+    match /products/{productId} {
+      allow get: if isValidId(productId);
+      allow list: if resource.data.type in ['painting', 'course'];
+      allow create: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming(), productId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(productId) &&
+        isValidProduct(incoming(), productId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'catalogNo', 'type', 'title', 'year', 'medium', 'dimensions',
+          'priceCZK', 'priceEUR', 'available', 'featured', 'aspectRatio',
+          'image', 'mathNote', 'story', 'shippingNote', 'sortOrder',
+          'updatedAt', 'updatedBy'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(productId) && isAdmin();
+    }
+
+    // 3. Public Videos & Lessons Hub
+    match /videos/{videoId} {
+      allow get: if isValidId(videoId);
+      allow list: if resource.data.category in ['Painting Process', 'Math Concepts', 'Studio Notes'];
+      allow create: if isVerifiedUser() &&
+        isValidId(videoId) &&
+        isValidVideo(incoming(), videoId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerifiedUser() &&
+        isValidId(videoId) &&
+        isValidVideo(incoming(), videoId) &&
+        incoming().id == existing().id &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'duration', 'date', 'youtubeId',
+          'description', 'sortOrder', 'updatedAt', 'updatedBy'
+        ]) &&
+        isAdmin();
+      allow delete: if isValidId(videoId) && isAdmin();
+    }
+
+    // 4. Private Collector Orders (PII-isolated: public create, Admin-only read/manage)
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(orderId) &&
+        isValidOrder(incoming()) &&
+        incoming().orderRef == existing().orderRef &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        (existing().status != 'cancelled' || isAdmin()) &&
+        isAdmin();
+      allow delete: if isValidId(orderId) && isAdmin();
+    }
+
+    // 5. Private Contact Inquiries (PII-isolated: public create, Admin-only read/manage)
+    match /inquiries/{inquiryId} {
+      allow get: if isValidId(inquiryId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().status == 'new' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser() &&
+        isValidId(inquiryId) &&
+        isValidInquiry(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) &&
+        isAdmin();
+      allow delete: if isValidId(inquiryId) && isAdmin();
+    }
+
+    // 6. Console-Managed Admin Registry (No client reads or writes)
+    match /admins/{uid} {
+      allow read, write: if false;
+    }
+  }
+}

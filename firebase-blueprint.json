@@ -1,0 +1,440 @@
+{
+  "entities": {
+    "LocalizedText": {
+      "title": "LocalizedText",
+      "description": "Trilingual text map supporting Czech (cs), Arabic (ar), and English (en).",
+      "type": "object",
+      "properties": {
+        "cs": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "ar": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "en": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": ["cs", "ar", "en"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global trilingual site copy, appearance theme, avatar, and store configuration stored at settings/site.",
+      "type": "object",
+      "properties": {
+        "title": { "$ref": "#/entities/LocalizedText" },
+        "artistName": { "$ref": "#/entities/LocalizedText" },
+        "avatarImage": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "heroKicker": { "$ref": "#/entities/LocalizedText" },
+        "heroHeading": { "$ref": "#/entities/LocalizedText" },
+        "heroSubtitle": { "$ref": "#/entities/LocalizedText" },
+        "heroCtaText": { "$ref": "#/entities/LocalizedText" },
+        "heroFeaturedId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "aboutHeading": { "$ref": "#/entities/LocalizedText" },
+        "aboutLead": { "$ref": "#/entities/LocalizedText" },
+        "aboutParagraphs": {
+          "type": "object",
+          "description": "Trilingual arrays of biography paragraphs (cs, ar, en), max 12 paragraphs per language."
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "contactLocation": { "$ref": "#/entities/LocalizedText" },
+        "studioHours": { "$ref": "#/entities/LocalizedText" },
+        "defaultLanguage": {
+          "type": "string",
+          "enum": ["cs", "ar", "en"]
+        },
+        "currencyDefault": {
+          "type": "string",
+          "enum": ["CZK", "EUR"]
+        },
+        "exchangeRateEurToCzk": {
+          "type": "number"
+        },
+        "accentTheme": {
+          "type": "string",
+          "enum": ["lapis", "forest", "umber", "cinnabar"]
+        },
+        "showCourses": {
+          "type": "boolean"
+        },
+        "formspreeEndpoint": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "title",
+        "artistName",
+        "avatarImage",
+        "heroKicker",
+        "heroHeading",
+        "heroSubtitle",
+        "heroCtaText",
+        "heroFeaturedId",
+        "aboutHeading",
+        "aboutLead",
+        "aboutParagraphs",
+        "contactEmail",
+        "contactLocation",
+        "studioHours",
+        "defaultLanguage",
+        "currencyDefault",
+        "exchangeRateEurToCzk",
+        "accentTheme",
+        "showCourses",
+        "formspreeEndpoint",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "An original fine-art painting or digital course listed in the gallery web-shop.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "catalogNo": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "type": {
+          "type": "string",
+          "enum": ["painting", "course"]
+        },
+        "title": { "$ref": "#/entities/LocalizedText" },
+        "year": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "medium": { "$ref": "#/entities/LocalizedText" },
+        "dimensions": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "priceCZK": {
+          "type": "number"
+        },
+        "priceEUR": {
+          "type": "number"
+        },
+        "available": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "aspectRatio": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 450000
+        },
+        "mathNote": { "$ref": "#/entities/LocalizedText" },
+        "story": { "$ref": "#/entities/LocalizedText" },
+        "shippingNote": { "$ref": "#/entities/LocalizedText" },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "catalogNo",
+        "type",
+        "title",
+        "year",
+        "medium",
+        "dimensions",
+        "priceCZK",
+        "priceEUR",
+        "available",
+        "featured",
+        "aspectRatio",
+        "image",
+        "mathNote",
+        "story",
+        "shippingNote",
+        "sortOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "Video": {
+      "title": "Video",
+      "description": "An embedded YouTube painting process or mathematics lesson video.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": { "$ref": "#/entities/LocalizedText" },
+        "category": {
+          "type": "string",
+          "enum": ["Painting Process", "Math Concepts", "Studio Notes"]
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 24
+        },
+        "date": { "$ref": "#/entities/LocalizedText" },
+        "youtubeId": {
+          "type": "string",
+          "minLength": 11,
+          "maxLength": 11,
+          "pattern": "^[a-zA-Z0-9_\\-]{11}$"
+        },
+        "description": { "$ref": "#/entities/LocalizedText" },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "duration",
+        "date",
+        "youtubeId",
+        "description",
+        "sortOrder",
+        "createdAt",
+        "updatedAt",
+        "updatedBy"
+      ]
+    },
+    "CollectorOrder": {
+      "title": "CollectorOrder",
+      "description": "Private collector order reservation submitted through checkout. Contains buyer PII; readable only by Admin.",
+      "type": "object",
+      "properties": {
+        "orderRef": {
+          "type": "string",
+          "maxLength": 40,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "confirmed", "paid", "shipped", "cancelled"]
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["cs", "ar", "en"]
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["CZK", "EUR"]
+        },
+        "totalCZK": {
+          "type": "number"
+        },
+        "totalEUR": {
+          "type": "number"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customerEmail": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "shippingAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "shippingCity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingCountry": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "shippingNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of up to 20 ordered item summary strings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderRef",
+        "status",
+        "lang",
+        "currency",
+        "totalCZK",
+        "totalEUR",
+        "customerName",
+        "customerEmail",
+        "shippingAddress",
+        "shippingCity",
+        "shippingCountry",
+        "shippingNote",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "Private visitor inquiry submitted via the Contact form. Contains sender PII; readable only by Admin.",
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["new", "replied", "archived"]
+        },
+        "lang": {
+          "type": "string",
+          "enum": ["cs", "ar", "en"]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "topic": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status",
+        "lang",
+        "name",
+        "email",
+        "topic",
+        "message",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminMember": {
+      "title": "AdminMember",
+      "description": "Trusted admin UID registry managed only via Firebase Console.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["email", "role"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Public site configuration document at settings/site; editable only by verified Admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public catalog of original paintings and digital courses; editable only by verified Admin."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/Video" },
+      "description": "Public catalog of embedded YouTube studio and math videos; editable only by verified Admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/CollectorOrder" },
+      "description": "Collector order reservations; public create with strict schema validation, Admin-only read/update/delete."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Contact form messages; public create with strict schema validation, Admin-only read/update/delete."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Console-managed admin role registry; client reads and writes forbidden."
+    }
+  }
+}

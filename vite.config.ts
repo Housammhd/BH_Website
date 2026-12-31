@@ -25,7 +25,7 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
           }
-          const staticFiles = ['styles.css', 'app.js', 'gallery-data.json'];
+          const staticFiles = ['styles.css', 'app.js', 'firebase-client.js', 'gallery-data.json'];
           for (const file of staticFiles) {
             const srcFile = path.resolve(__dirname, file);
             const destFile = path.resolve(distDir, file);

@@ -115,6 +115,7 @@
         replyNote: 'Obvykle odpovídám do 1–2 pracovních dnů.',
         submitBtn: 'Odeslat zprávu',
         sentDirect: 'Děkuji, {name}. Vaše zpráva ohledně „{topic}“ byla odeslána.',
+        sentCloud: 'Děkuji, {name}. Vaše zpráva ohledně „{topic}“ byla bezpečně uložena pro Bara\'ah Maya.',
         sentLocalBefore: 'Děkuji, ',
         sentLocalAfter: '. Váš dotaz byl zaznamenán. Pro okamžité odeslání e-mailem ',
         openEmailApp: 'otevřete svůj e-mailový klient',
@@ -171,6 +172,7 @@
         refPrefix: 'Číslo rezervace',
         thankYou: 'Děkuji, {name}',
         confirmationBody: 'Souhrn vaší rezervace je připraven. Než bude připojena online platební brána (Stripe, PayPal, GoPay nebo Comgate), odešlete prosím předvyplněný e-mail níže nebo zkopírujte shrnutí, abych s vámi mohla osobně domluvit pojištěnou dopravu a platbu.',
+        savedCloudNote: 'Vaše rezervace byla zároveň automaticky uložena do systému ateliéru — brzy se vám osobně ozvu.',
         sendEmailBtn: 'Odeslat objednávku e-mailem',
         copySummaryBtn: 'Kopírovat shrnutí',
         closeBtn: 'Zavřít',
@@ -187,6 +189,15 @@
       },
       admin: {
         authTitle: 'Přístup do správy',
+        googleIntro: 'Přihlaste se účtem Google pro živou synchronizaci všech úprav přes Firebase pro všechny návštěvníky.',
+        googleSignInBtn: 'Přihlásit přes Google (Firebase živě)',
+        orLocalPasscode: 'nebo lokální náhled kódem',
+        googleSignInError: 'Přihlášení přes Google se nezdařilo. Zkontrolujte, zda je Google Sign-In povolen ve Firebase Console.',
+        googleSignedInToast: 'Přihlášeno k Firebase jako {email} — změny se ukládají živě pro všechny návštěvníky.',
+        googleSignedOutToast: 'Odhlášeno z Firebase.',
+        signOutBtn: 'Odhlásit',
+        cloudLiveLabel: 'Firebase živě (barahamhd):',
+        cloudLocalLabel: 'Lokální režim (změny vidíte jen vy) — přihlaste se přes Google pro živé publikování:',
         passcodeLabel: 'Přístupový kód',
         passcodePlaceholder: 'Zadejte číselný kód',
         sessionNote: 'Lokální relace prohlížeče',
@@ -197,7 +208,8 @@
         tabArtworks: 'Díla a e-shop',
         tabContent: 'Obsah a vzhled',
         tabVideos: 'Videa',
-        tabSync: 'Export / Import JSON',
+        tabInbox: 'Objednávky a zprávy',
+        tabSync: 'Firebase a záloha',
         catalogItems: 'Položky v katalogu',
         newArtworkBtn: '+ Nové dílo',
         editBtn: 'Upravit',
@@ -291,7 +303,37 @@
         importedToast: 'Soubor gallery-data.json byl úspěšně importován.',
         invalidJsonToast: 'Neplatný formát souboru gallery-data.json.',
         restoredToast: 'Výchozí data z repozitáře byla obnovena.',
-        quotaToast: 'Kapacita úložiště je plná. Použijte cestu k obrázku nebo stáhněte JSON.'
+        quotaToast: 'Kapacita úložiště je plná. Použijte cestu k obrázku nebo stáhněte JSON.',
+        uploadingImage: 'Nahrávám obrázek…',
+        imageUploadedStorage: 'Obrázek byl nahrán do Firebase Storage.',
+        imageCompressedCloud: 'Obrázek byl optimalizován pro uložení do Firebase Firestore.',
+        cloudSavedToast: 'Uloženo do Firebase — změna je okamžitě viditelná pro všechny návštěvníky.',
+        cloudDeletedToast: 'Odstraněno z Firebase pro všechny návštěvníky.',
+        cloudErrorToast: 'Zápis do Firebase byl zamítnut (zkontrolujte přihlášení administrátora a pravidla Firestore).',
+        cloudSyncHeading: 'Živá databáze Firebase (barahamhd)',
+        cloudSyncBody: 'Když jste přihlášeni jako administrátor přes Google, každá změna obrazů, textů, vzhledu i videí se automaticky uloží do Firestore a ihned se zobrazí všem návštěvníkům.',
+        cloudConnectedStatus: 'Připojeno k živé databázi Firestore',
+        cloudEmptyStatus: 'Databáze Firestore je připravena k prvnímu nahrání katalogu',
+        cloudOfflineStatus: 'Firestore zatím není dostupný — vytvořte databázi Cloud Firestore v projektu barahamhd (do té doby se zobrazují data z gallery-data.json).',
+        cloudPublishBtn: 'Nahrát celý aktuální katalog do Firebase',
+        cloudPublishing: 'Nahrávám do Firebase…',
+        cloudPublishedToast: 'Celý katalog, obsah i videa byly nahrány do Firebase a jsou živě pro všechny návštěvníky.',
+        inboxOrdersTitle: 'Rezervace objednávek',
+        inboxInquiriesTitle: 'Kontaktní zprávy',
+        inboxSignInRequired: 'Pro zobrazení soukromých objednávek a zpráv sběratelů se prosím přihlaste účtem Google administrátora výše.',
+        inboxRefreshBtn: 'Obnovit',
+        inboxEmptyOrders: 'Zatím žádné objednávky v databázi.',
+        inboxEmptyInquiries: 'Zatím žádné zprávy z kontaktního formuláře.',
+        inboxStatusUpdated: 'Stav byl aktualizován.',
+        inboxDeleted: 'Záznam byl odstraněn.',
+        inboxLoadError: 'Nepodařilo se načíst schránku (zkontrolujte oprávnění administrátora v pravidlech Firestore).',
+        statusNew: 'Nové',
+        statusConfirmed: 'Potvrzeno',
+        statusPaid: 'Zaplaceno',
+        statusShipped: 'Odesláno',
+        statusCancelled: 'Zrušeno',
+        statusReplied: 'Zodpovězeno',
+        statusArchived: 'Archivováno'
       }
     },
 
@@ -386,6 +428,7 @@
         replyNote: 'عادةً ما أرد خلال ١–٢ يوم عمل.',
         submitBtn: 'إرسال الرسالة',
         sentDirect: 'شكراً لك يا {name}. تم إرسال رسالتك بخصوص «{topic}».',
+        sentCloud: 'شكراً لك يا {name}. تم حفظ رسالتك بخصوص «{topic}» بأمان لدى براءة ميا.',
         sentLocalBefore: 'شكراً لك يا ',
         sentLocalAfter: '. تم حفظ استفسارك محلياً. للإرسال الفوري عبر البريد الإلكتروني ',
         openEmailApp: 'افتح تطبيق البريد لديك',
@@ -442,6 +485,7 @@
         refPrefix: 'رقم المرجع',
         thankYou: 'شكراً لك يا {name}',
         confirmationBody: 'تم إعداد ملخص الحجز الخاص بك. نظراً لأن المتجر يعمل بشكل ثابت قبل ربط بوابة الدفع (Stripe أو PayPal أو GoPay)، يرجى إرسال البريد الجاهز أدناه أو نسخ الملخص لتأكيد الشحن المؤمّن والدفع شخصياً.',
+        savedCloudNote: 'تم أيضاً حفظ حجزك تلقائياً في قاعدة بيانات المرسم — سأتواصل معك شخصياً قريباً.',
         sendEmailBtn: 'إرسال الطلب عبر البريد',
         copySummaryBtn: 'نسخ الملخص',
         closeBtn: 'إغلاق',
@@ -458,6 +502,15 @@
       },
       admin: {
         authTitle: 'دخول لوحة الإدارة',
+        googleIntro: 'سجّل الدخول بحساب Google لمزامنة جميع التعديلات مباشرة عبر Firebase لجميع الزوار.',
+        googleSignInBtn: 'تسجيل الدخول عبر Google (مزامنة Firebase)',
+        orLocalPasscode: 'أو المعاينة المحلية برمز المرسم',
+        googleSignInError: 'تعذّر تسجيل الدخول عبر Google. تأكد من تفعيل Google Sign-In في Firebase Console.',
+        googleSignedInToast: 'تم تسجيل الدخول إلى Firebase كـ {email} — تُحفظ التعديلات مباشرة لجميع الزوار.',
+        googleSignedOutToast: 'تم تسجيل الخروج من Firebase.',
+        signOutBtn: 'تسجيل الخروج',
+        cloudLiveLabel: 'Firebase متصل مباشرة (barahamhd):',
+        cloudLocalLabel: 'وضع محلي (تظهر التعديلات لك فقط) — سجّل الدخول عبر Google للنشر المباشر:',
         passcodeLabel: 'رمز الدخول',
         passcodePlaceholder: 'أدخل الرمز الرقمي',
         sessionNote: 'جلسة محلية في المتصفح',
@@ -468,7 +521,8 @@
         tabArtworks: 'الأعمال والمتجر',
         tabContent: 'المحتوى والمظهر',
         tabVideos: 'الفيديوهات',
-        tabSync: 'تصدير / استيراد JSON',
+        tabInbox: 'الطلبات والرسائل',
+        tabSync: 'Firebase والنسخ الاحتياطي',
         catalogItems: 'عناصر الكتالوج',
         newArtworkBtn: '+ عمل جديد',
         editBtn: 'تعديل',
@@ -562,7 +616,37 @@
         importedToast: 'تم استيراد gallery-data.json بنجاح.',
         invalidJsonToast: 'تنسيق ملف gallery-data.json غير صالح.',
         restoredToast: 'تمت استعادة البيانات الافتراضية.',
-        quotaToast: 'امتلأت سعة التخزين المحلي. استخدم مسار ملف أو قم بتنزيل JSON.'
+        quotaToast: 'امتلأت سعة التخزين المحلي. استخدم مسار ملف أو قم بتنزيل JSON.',
+        uploadingImage: 'جارٍ رفع الصورة…',
+        imageUploadedStorage: 'تم رفع الصورة إلى Firebase Storage.',
+        imageCompressedCloud: 'تم ضغط الصورة وتجهيزها للحفظ المباشر في Firebase Firestore.',
+        cloudSavedToast: 'تم الحفظ في Firebase — التحديث ظاهر الآن تلقائياً لجميع الزوار.',
+        cloudDeletedToast: 'تم الحذف من Firebase لجميع الزوار.',
+        cloudErrorToast: 'تم رفض الكتابة في Firebase (تأكد من تسجيل الدخول كمدير ومن قواعد Firestore).',
+        cloudSyncHeading: 'قاعدة بيانات Firebase المباشرة (barahamhd)',
+        cloudSyncBody: 'عند تسجيل الدخول كمدير عبر Google، يتم حفظ أي تعديل في اللوحات أو النصوص أو المظهر أو الفيديوهات مباشرة في Firestore ويظهر فوراً لكل زائر.',
+        cloudConnectedStatus: 'متصل بقاعدة بيانات Firestore المباشرة',
+        cloudEmptyStatus: 'قاعدة بيانات Firestore جاهزة للنشر الأولي للكتالوج',
+        cloudOfflineStatus: 'قاعدة بيانات Firestore غير متاحة حالياً — يرجى إنشاء Cloud Firestore في مشروع barahamhd (يتم عرض gallery-data.json مؤقتاً).',
+        cloudPublishBtn: 'نشر الكتالوج الحالي بالكامل إلى Firebase',
+        cloudPublishing: 'جارٍ النشر إلى Firebase…',
+        cloudPublishedToast: 'تم نشر جميع اللوحات والمحتوى والفيديوهات إلى Firebase بنجاح.',
+        inboxOrdersTitle: 'حجوزات الطلبات',
+        inboxInquiriesTitle: 'رسائل التواصل',
+        inboxSignInRequired: 'يرجى تسجيل الدخول بحساب Google للمدير أعلاه لعرض الطلبات والرسائل الخاصة.',
+        inboxRefreshBtn: 'تحديث',
+        inboxEmptyOrders: 'لا توجد طلبات مسجلة في قاعدة البيانات بعد.',
+        inboxEmptyInquiries: 'لا توجد رسائل من نموذج التواصل بعد.',
+        inboxStatusUpdated: 'تم تحديث الحالة.',
+        inboxDeleted: 'تم حذف السجل.',
+        inboxLoadError: 'تعذّر تحميل صندوق الوارد (تحقق من صلاحيات المدير في قواعد Firestore).',
+        statusNew: 'جديد',
+        statusConfirmed: 'مؤكد',
+        statusPaid: 'مدفوع',
+        statusShipped: 'تم الشحن',
+        statusCancelled: 'ملغي',
+        statusReplied: 'تم الرد',
+        statusArchived: 'مؤرشف'
       }
     },
 
@@ -657,6 +741,7 @@
         replyNote: 'Typically answered within 1–2 studio days.',
         submitBtn: 'Send Message',
         sentDirect: 'Thank you, {name}. Your message regarding "{topic}" has been sent.',
+        sentCloud: 'Thank you, {name}. Your message regarding "{topic}" has been safely delivered to Bara\'ah Maya.',
         sentLocalBefore: 'Thank you, ',
         sentLocalAfter: '. Your inquiry is recorded locally. To deliver immediately via email, ',
         openEmailApp: 'open in your email app',
@@ -713,6 +798,7 @@
         refPrefix: 'Reference',
         thankYou: 'Thank You, {name}',
         confirmationBody: 'Your reservation summary has been prepared. Before connecting Stripe, PayPal, or GoPay, please send the pre-filled inquiry email below (or copy the summary) so I can finalize insured shipping and payment details personally.',
+        savedCloudNote: 'Your reservation has also been automatically saved to the studio inbox — I will follow up personally soon.',
         sendEmailBtn: 'Send Order Inquiry via Email',
         copySummaryBtn: 'Copy Summary',
         closeBtn: 'Close',
@@ -729,6 +815,15 @@
       },
       admin: {
         authTitle: 'Studio Admin Access',
+        googleIntro: 'Sign in with Google to automatically sync every change live via Firebase for all visitors.',
+        googleSignInBtn: 'Sign in with Google (Live Firebase)',
+        orLocalPasscode: 'or local preview with passcode',
+        googleSignInError: 'Google sign-in failed. Make sure Google Sign-In is enabled in your Firebase Console.',
+        googleSignedInToast: 'Signed in to Firebase as {email} — changes publish live for all visitors.',
+        googleSignedOutToast: 'Signed out of Firebase.',
+        signOutBtn: 'Sign Out',
+        cloudLiveLabel: 'Firebase Live (barahamhd):',
+        cloudLocalLabel: 'Local preview mode (visible only to you) — sign in with Google to publish live:',
         passcodeLabel: 'Studio Passcode',
         passcodePlaceholder: 'Enter numeric passcode',
         sessionNote: 'Local browser session',
@@ -739,7 +834,8 @@
         tabArtworks: 'Artworks & Shop',
         tabContent: 'Site Content & Theme',
         tabVideos: 'Videos Hub',
-        tabSync: 'Export / Import JSON',
+        tabInbox: 'Orders & Inquiries',
+        tabSync: 'Firebase & Backup',
         catalogItems: 'Catalog Items',
         newArtworkBtn: '+ New Artwork',
         editBtn: 'Edit',
@@ -833,7 +929,37 @@
         importedToast: 'Imported gallery-data.json successfully.',
         invalidJsonToast: 'Invalid gallery-data.json format.',
         restoredToast: 'Restored default repository data.',
-        quotaToast: 'Storage quota reached. Use an image path/URL or download JSON.'
+        quotaToast: 'Storage quota reached. Use an image path/URL or download JSON.',
+        uploadingImage: 'Uploading image…',
+        imageUploadedStorage: 'Image uploaded to Firebase Storage.',
+        imageCompressedCloud: 'Image optimized for live Firebase Firestore sync.',
+        cloudSavedToast: 'Saved to Firebase — live for every visitor immediately.',
+        cloudDeletedToast: 'Deleted from Firebase for all visitors.',
+        cloudErrorToast: 'Firebase write was rejected (verify your Admin Google account & Firestore rules).',
+        cloudSyncHeading: 'Live Firebase Backend (barahamhd)',
+        cloudSyncBody: 'When signed in as Admin with Google, every artwork, site text, theme, and video edit saves directly to Firestore and updates automatically for all visitors.',
+        cloudConnectedStatus: 'Connected to live Firestore database',
+        cloudEmptyStatus: 'Firestore is ready for initial catalog publish',
+        cloudOfflineStatus: 'Firestore is not reachable yet — create a Cloud Firestore database in project barahamhd (showing gallery-data.json in the meantime).',
+        cloudPublishBtn: 'Publish Current Catalog to Firebase',
+        cloudPublishing: 'Publishing to Firebase…',
+        cloudPublishedToast: 'All artworks, site content, and videos are now live in Firebase for every visitor.',
+        inboxOrdersTitle: 'Order Reservations',
+        inboxInquiriesTitle: 'Contact Messages',
+        inboxSignInRequired: 'Please sign in with your Admin Google account above to view private collector orders and inquiries.',
+        inboxRefreshBtn: 'Refresh',
+        inboxEmptyOrders: 'No collector orders recorded yet.',
+        inboxEmptyInquiries: 'No contact form inquiries recorded yet.',
+        inboxStatusUpdated: 'Status updated.',
+        inboxDeleted: 'Entry deleted.',
+        inboxLoadError: 'Could not load inbox (verify Admin access in Firestore rules).',
+        statusNew: 'New',
+        statusConfirmed: 'Confirmed',
+        statusPaid: 'Paid',
+        statusShipped: 'Shipped',
+        statusCancelled: 'Cancelled',
+        statusReplied: 'Replied',
+        statusArchived: 'Archived'
       }
     }
   };
@@ -1257,7 +1383,17 @@
     pendingDeleteId: null,
     productDraft: null,
     contentDraft: null,
-    videoDraft: null
+    videoDraft: null,
+    firebaseUser: null,
+    cloudConnected: false,
+    cloudSiteLoaded: false,
+    cloudProductsLoaded: false,
+    cloudVideosLoaded: false,
+    unsubscribeCloud: null,
+    inboxOrders: [],
+    inboxInquiries: [],
+    inboxLoading: false,
+    inboxError: ''
   };
 
   /* --------------------------------------------------------------------------
@@ -1574,6 +1710,159 @@
     try {
       localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(state.cart));
     } catch (_) {}
+  }
+
+  /* --------------------------------------------------------------------------
+     6b. Live Firebase Bridge (Project: barahamhd)
+     Subscribes all visitors to real-time Firestore updates while falling back
+     gracefully to gallery-data.json until the artist publishes to Firestore.
+     -------------------------------------------------------------------------- */
+  let firebaseBridgeInitialized = false;
+
+  function applyCloudSiteUpdate(cloudSite) {
+    if (!cloudSite || typeof cloudSite !== 'object') return;
+    state.cloudConnected = true;
+    state.cloudSiteLoaded = true;
+    state.data.site = Object.assign({}, DEFAULT_DATA.site, state.data.site, cloudSite);
+    applyThemeAndSiteCopy();
+    if (document.getElementById('adminModal')?.classList.contains('is-open') && state.adminTab === 'sync') {
+      renderAdminTab();
+    }
+  }
+
+  function applyCloudProductsUpdate(cloudProducts) {
+    if (!Array.isArray(cloudProducts)) return;
+    state.cloudConnected = true;
+    // Keep gallery-data.json fallback until Firestore has at least one product
+    // (or once Firestore has already taken over this session so deletions reflect live)
+    if (cloudProducts.length === 0 && !state.cloudProductsLoaded) return;
+    state.cloudProductsLoaded = true;
+    state.data.products = cloudProducts;
+    applyThemeAndSiteCopy();
+    refreshOpenLightboxWindows();
+    if (
+      document.getElementById('adminModal')?.classList.contains('is-open') &&
+      (state.adminTab === 'artworks' || state.adminTab === 'sync')
+    ) {
+      // Only refresh list if not actively typing in a form field
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+        renderAdminTab();
+      }
+    }
+  }
+
+  function applyCloudVideosUpdate(cloudVideos) {
+    if (!Array.isArray(cloudVideos)) return;
+    state.cloudConnected = true;
+    if (cloudVideos.length === 0 && !state.cloudVideosLoaded) return;
+    state.cloudVideosLoaded = true;
+    state.data.videos = cloudVideos;
+    applyThemeAndSiteCopy();
+    if (
+      document.getElementById('adminModal')?.classList.contains('is-open') &&
+      (state.adminTab === 'videos' || state.adminTab === 'sync')
+    ) {
+      const activeTag = document.activeElement?.tagName;
+      if (activeTag !== 'INPUT' && activeTag !== 'TEXTAREA' && activeTag !== 'SELECT') {
+        renderAdminTab();
+      }
+    }
+  }
+
+  function bindFirebaseBridge(fb) {
+    if (!fb || firebaseBridgeInitialized) return;
+    firebaseBridgeInitialized = true;
+
+    fb.onConnectionStateChange?.((connState) => {
+      state.cloudConnectionState = connState;
+      if (connState === 'online') state.cloudConnected = true;
+      if (document.getElementById('adminModal')?.classList.contains('is-open') && state.adminTab === 'sync') {
+        renderAdminTab();
+      }
+    });
+
+    fb.onAuthChange((user) => {
+      state.firebaseUser = user || null;
+      if (user) {
+        try {
+          sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+        } catch (_) {}
+      }
+      renderAdminCloudBar();
+      if (document.getElementById('adminModal')?.classList.contains('is-open')) {
+        if (state.adminTab === 'inbox') {
+          loadAndRenderInbox();
+        } else if (state.adminTab === 'sync') {
+          renderAdminTab();
+        }
+      }
+    });
+
+    state.unsubscribeCloud = fb.subscribePublicData({
+      onSite: applyCloudSiteUpdate,
+      onProducts: applyCloudProductsUpdate,
+      onVideos: applyCloudVideosUpdate,
+      onError: (err, op, path) => {
+        console.warn(`Firestore listener (${op} ${path}):`, err?.message || err);
+      }
+    });
+
+    window.addEventListener('pagehide', () => {
+      if (typeof state.unsubscribeCloud === 'function') {
+        state.unsubscribeCloud();
+        state.unsubscribeCloud = null;
+      }
+    });
+  }
+
+  function initFirebaseBridge() {
+    if (window.AtelierFirebase) {
+      bindFirebaseBridge(window.AtelierFirebase);
+    } else {
+      window.addEventListener(
+        'atelier-firebase-ready',
+        (ev) => {
+          bindFirebaseBridge(ev.detail || window.AtelierFirebase);
+        },
+        { once: true }
+      );
+    }
+  }
+
+  async function triggerGoogleAdminSignIn(errorTargetEl) {
+    const fb = window.AtelierFirebase;
+    if (!fb) {
+      if (errorTargetEl) {
+        errorTargetEl.hidden = false;
+        errorTargetEl.textContent = t('admin.googleSignInError');
+      } else {
+        showToast(t('admin.googleSignInError'));
+      }
+      return null;
+    }
+    try {
+      const cred = await fb.signInWithGoogle();
+      const user = cred?.user || fb.getCurrentUser();
+      state.firebaseUser = user || null;
+      if (user) {
+        try {
+          sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+        } catch (_) {}
+        if (errorTargetEl) errorTargetEl.hidden = true;
+        showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
+      }
+      return user;
+    } catch (err) {
+      console.warn('Google sign-in failed:', err?.code || err?.message || err);
+      if (errorTargetEl) {
+        errorTargetEl.hidden = false;
+        errorTargetEl.textContent = t('admin.googleSignInError');
+      } else {
+        showToast(t('admin.googleSignInError'));
+      }
+      return null;
+    }
   }
 
   function setLanguage(lang) {
@@ -2392,7 +2681,7 @@
     const totalCZK = cartItems.reduce((s, item) => s + item.unitPriceCZK * item.qty, 0);
     const totalEUR = cartItems.reduce((s, item) => s + item.unitPriceEUR * item.qty, 0);
 
-    return {
+    const order = {
       orderRef,
       createdAt: new Date().toISOString(),
       lang: state.lang,
@@ -2400,6 +2689,7 @@
       totalCZK,
       totalEUR,
       customer: customerData,
+      savedToCloud: false,
       items: cartItems.map(({ product, qty, unitPriceCZK, unitPriceEUR }) => ({
         id: product.id,
         catalogNo: product.catalogNo,
@@ -2410,6 +2700,19 @@
         unitPriceEUR
       }))
     };
+
+    if (window.AtelierFirebase) {
+      try {
+        const res = await window.AtelierFirebase.submitOrder(order);
+        if (res && res.saved) {
+          order.savedToCloud = true;
+        }
+      } catch (_) {
+        // Non-blocking fallback so collector always receives order summary & mailto
+      }
+    }
+
+    return order;
   }
 
   function openCheckoutModal() {
@@ -2567,6 +2870,11 @@
         <div class="confirmation-box">
           <div class="confirmation-ref">${escapeHtml(t('checkout.refPrefix'))} ${escapeHtml(order.orderRef)}</div>
           <h3 style="margin:0;font-family:var(--font-display);font-size:1.65rem;">${escapeHtml(t('checkout.thankYou', { name: customerData.name }))}</h3>
+          ${
+            order.savedToCloud
+              ? `<div class="shipping-notice-box" style="margin:0;">${escapeHtml(t('checkout.savedCloudNote'))}</div>`
+              : ''
+          }
           <p style="margin:0;color:var(--ink-secondary);font-size:0.94rem;">${escapeHtml(t('checkout.confirmationBody'))}</p>
           <pre style="margin:0;padding:1rem;background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:4px;font-family:var(--font-mono);font-size:0.78rem;white-space:pre-wrap;overflow-x:auto;">${escapeHtml(summaryPlain)}</pre>
           <div class="sync-actions">
@@ -2661,6 +2969,20 @@
       const topicText = topicSelect?.options[topicSelect.selectedIndex]?.text || String(fd.get('topic') || '');
       const message = String(fd.get('message') || '').trim();
 
+      let savedCloud = false;
+      if (window.AtelierFirebase) {
+        try {
+          const res = await window.AtelierFirebase.submitInquiry({
+            name,
+            email,
+            topic: topicText,
+            message,
+            lang: state.lang
+          });
+          if (res && res.saved) savedCloud = true;
+        } catch (_) {}
+      }
+
       if (endpoint && /^https:\/\/formspree\.io\/f\//.test(endpoint)) {
         try {
           const res = await fetch(endpoint, {
@@ -2675,6 +2997,13 @@
             return;
           }
         } catch (_) {}
+      }
+
+      if (savedCloud) {
+        feedback.hidden = false;
+        feedback.textContent = t('contact.sentCloud', { name, topic: topicText });
+        form.reset();
+        return;
       }
 
       const mailto = `mailto:${encodeURIComponent(state.data.site.contactEmail)}?subject=${encodeURIComponent(
@@ -2698,7 +3027,7 @@
       - "Auto-translate other languages on save" option
      -------------------------------------------------------------------------- */
   function openAdminFlow() {
-    if (sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true') {
+    if (state.firebaseUser || sessionStorage.getItem(SESSION_ADMIN_KEY) === 'true') {
       openAdminDashboard();
       return;
     }
@@ -2710,10 +3039,57 @@
     setTimeout(() => pwInput?.focus(), 60);
   }
 
+  function renderAdminCloudBar() {
+    const bar = document.getElementById('adminCloudBar');
+    if (!bar) return;
+
+    if (state.firebaseUser) {
+      const email = state.firebaseUser.email || state.firebaseUser.displayName || 'Admin';
+      bar.innerHTML = `
+        <div class="admin-cloud-status">
+          <strong>${escapeHtml(t('admin.cloudLiveLabel'))}</strong>
+          <span class="mono">${escapeHtml(email)}</span>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" id="adminCloudSignOutBtn">
+          ${escapeHtml(t('admin.signOutBtn'))}
+        </button>
+      `;
+      document.getElementById('adminCloudSignOutBtn')?.addEventListener('click', async () => {
+        try {
+          await window.AtelierFirebase?.signOutAdmin();
+          state.firebaseUser = null;
+          state.inboxOrders = [];
+          state.inboxInquiries = [];
+          renderAdminCloudBar();
+          if (state.adminTab === 'inbox' || state.adminTab === 'sync') renderAdminTab();
+          showToast(t('admin.googleSignedOutToast'));
+        } catch (_) {}
+      });
+    } else {
+      bar.innerHTML = `
+        <div class="admin-cloud-status">
+          <span>${escapeHtml(t('admin.cloudLocalLabel'))}</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="adminCloudSignInBtn">
+          ${escapeHtml(t('admin.googleSignInBtn'))}
+        </button>
+      `;
+      document.getElementById('adminCloudSignInBtn')?.addEventListener('click', async () => {
+        const user = await triggerGoogleAdminSignIn(null);
+        if (user) {
+          renderAdminCloudBar();
+          if (state.adminTab === 'inbox') loadAndRenderInbox();
+          else if (state.adminTab === 'sync') renderAdminTab();
+        }
+      });
+    }
+  }
+
   function openAdminDashboard() {
     closeModal('adminAuthModal');
     state.adminEditLang = state.lang;
     initDraftsForCurrentTab();
+    renderAdminCloudBar();
     renderAdminTab();
     openModal('adminModal');
   }
@@ -2856,12 +3232,14 @@
       btn.classList.toggle('is-active', btn.dataset.adminTab === state.adminTab);
     });
 
+    renderAdminCloudBar();
     const container = document.getElementById('adminTabContent');
     if (!container) return;
 
     if (state.adminTab === 'artworks') renderAdminArtworksTab(container);
     else if (state.adminTab === 'content') renderAdminContentTab(container);
     else if (state.adminTab === 'videos') renderAdminVideosTab(container);
+    else if (state.adminTab === 'inbox') renderAdminInboxTab(container);
     else if (state.adminTab === 'sync') renderAdminSyncTab(container);
   }
 
@@ -3087,18 +3465,22 @@
       }
     });
 
-    document.getElementById('prodImageFile')?.addEventListener('change', (e) => {
+    document.getElementById('prodImageFile')?.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      compressImageFileToDataUrl(file, 1400, 0.84)
-        .then((dataUrl) => {
-          urlInput.value = dataUrl;
-          previewImg.src = dataUrl;
-          previewImg.hidden = false;
-          d.image = dataUrl;
-          showToast(t('admin.imageLoaded'));
-        })
-        .catch(() => showToast(t('admin.imageError')));
+      showToast(t('admin.uploadingImage'));
+      try {
+        const result = await handleAdminImageUpload(file, 'artworks', d.id || 'art');
+        urlInput.value = result.url;
+        previewImg.src = result.url;
+        previewImg.hidden = false;
+        d.image = result.url;
+        if (result.mode === 'storage') showToast(t('admin.imageUploadedStorage'));
+        else if (result.mode === 'firestore') showToast(t('admin.imageCompressedCloud'));
+        else showToast(t('admin.imageLoaded'));
+      } catch (_) {
+        showToast(t('admin.imageError'));
+      }
     });
 
     document.getElementById('adminNewProductBtn')?.addEventListener('click', () => {
@@ -3124,7 +3506,7 @@
     });
 
     container.querySelectorAll('[data-admin-delete-product]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const id = btn.dataset.adminDeleteProduct;
         if (state.pendingDeleteId !== id) {
           state.pendingDeleteId = id;
@@ -3141,6 +3523,17 @@
         saveSiteDataToLocal();
         applyThemeAndSiteCopy();
         renderAdminTab();
+
+        if (state.firebaseUser && window.AtelierFirebase) {
+          try {
+            await window.AtelierFirebase.deleteProduct(id);
+            showToast(t('admin.cloudDeletedToast'));
+            return;
+          } catch (_) {
+            showToast(t('admin.cloudErrorToast'));
+            return;
+          }
+        }
         showToast(t('admin.artworkRemoved'));
       });
     });
@@ -3188,11 +3581,39 @@
         shippingNote: cloneDeep(d.shippingNote)
       };
 
+      let sortOrder = 0;
       if (isEdit) {
         const idx = state.data.products.findIndex((p) => p.id === d.id);
-        if (idx !== -1) state.data.products[idx] = record;
+        if (idx !== -1) {
+          state.data.products[idx] = record;
+          sortOrder = idx;
+        }
       } else {
         state.data.products.unshift(record);
+        sortOrder = 0;
+      }
+
+      if (state.firebaseUser && window.AtelierFirebase) {
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          record.image = await ensureImageCloudSafe(record.image, 'artworks', record.id);
+          await window.AtelierFirebase.saveProduct(record, sortOrder);
+          saveSiteDataToLocal();
+          state.editingProductId = null;
+          state.productDraft = createEmptyProductDraft();
+          applyThemeAndSiteCopy();
+          refreshOpenLightboxWindows();
+          renderAdminTab();
+          showToast(t('admin.cloudSavedToast'));
+          return;
+        } catch (_) {
+          saveSiteDataToLocal();
+          applyThemeAndSiteCopy();
+          refreshOpenLightboxWindows();
+          renderAdminTab();
+          showToast(t('admin.cloudErrorToast'));
+          return;
+        }
       }
 
       if (saveSiteDataToLocal()) {
@@ -3416,17 +3837,20 @@
       });
     });
 
-    document.getElementById('siteAvatarFile')?.addEventListener('change', (e) => {
+    document.getElementById('siteAvatarFile')?.addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      compressImageFileToDataUrl(file, 800, 0.88)
-        .then((dataUrl) => {
-          const inp = document.getElementById('siteAvatarUrl');
-          if (inp) inp.value = dataUrl;
-          d.avatarImage = dataUrl;
-          showToast(t('admin.avatarLoaded'));
-        })
-        .catch(() => showToast(t('admin.imageError')));
+      showToast(t('admin.uploadingImage'));
+      try {
+        const result = await handleAdminImageUpload(file, 'site', 'avatar');
+        const inp = document.getElementById('siteAvatarUrl');
+        if (inp) inp.value = result.url;
+        d.avatarImage = result.url;
+        if (result.mode === 'storage') showToast(t('admin.imageUploadedStorage'));
+        else showToast(t('admin.avatarLoaded'));
+      } catch (_) {
+        showToast(t('admin.imageError'));
+      }
     });
 
     document.getElementById('adminContentForm')?.addEventListener('submit', async (e) => {
@@ -3470,6 +3894,25 @@
         showCourses: d.showCourses,
         heroFeaturedId: d.heroFeaturedId
       });
+
+      if (state.firebaseUser && window.AtelierFirebase) {
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          state.data.site.avatarImage = await ensureImageCloudSafe(state.data.site.avatarImage, 'site', 'avatar');
+          await window.AtelierFirebase.saveSiteSettings(state.data.site);
+          saveSiteDataToLocal();
+          applyThemeAndSiteCopy();
+          renderAdminTab();
+          showToast(t('admin.cloudSavedToast'));
+          return;
+        } catch (_) {
+          saveSiteDataToLocal();
+          applyThemeAndSiteCopy();
+          renderAdminTab();
+          showToast(t('admin.cloudErrorToast'));
+          return;
+        }
+      }
 
       saveSiteDataToLocal();
       applyThemeAndSiteCopy();
@@ -3629,7 +4072,7 @@
     });
 
     container.querySelectorAll('[data-delete-video]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', async () => {
         const id = btn.dataset.deleteVideo;
         if (state.pendingDeleteId !== id) {
           state.pendingDeleteId = id;
@@ -3645,6 +4088,17 @@
         saveSiteDataToLocal();
         applyThemeAndSiteCopy();
         renderAdminTab();
+
+        if (state.firebaseUser && window.AtelierFirebase) {
+          try {
+            await window.AtelierFirebase.deleteVideo(id);
+            showToast(t('admin.cloudDeletedToast'));
+            return;
+          } catch (_) {
+            showToast(t('admin.cloudErrorToast'));
+            return;
+          }
+        }
         showToast(t('admin.videoRemoved'));
       });
     });
@@ -3684,11 +4138,38 @@
         description: cloneDeep(d.description)
       };
 
+      let sortOrder = 0;
       if (isEdit) {
         const idx = state.data.videos.findIndex((v) => v.id === d.id);
-        if (idx !== -1) state.data.videos[idx] = record;
+        if (idx !== -1) {
+          state.data.videos[idx] = record;
+          sortOrder = idx;
+        }
       } else {
         state.data.videos.unshift(record);
+        sortOrder = 0;
+      }
+
+      if (state.firebaseUser && window.AtelierFirebase) {
+        try {
+          if (submitBtn) submitBtn.disabled = true;
+          await window.AtelierFirebase.saveVideo(record, sortOrder);
+          state.editingVideoId = null;
+          state.videoDraft = createEmptyVideoDraft();
+          saveSiteDataToLocal();
+          applyThemeAndSiteCopy();
+          renderAdminTab();
+          showToast(t('admin.cloudSavedToast'));
+          return;
+        } catch (_) {
+          state.editingVideoId = null;
+          state.videoDraft = createEmptyVideoDraft();
+          saveSiteDataToLocal();
+          applyThemeAndSiteCopy();
+          renderAdminTab();
+          showToast(t('admin.cloudErrorToast'));
+          return;
+        }
       }
 
       state.editingVideoId = null;
@@ -3700,26 +4181,325 @@
     });
   }
 
-  /* ---- Admin Tab 4: Export / Import JSON ---- */
-  function renderAdminSyncTab(container) {
-    container.innerHTML = `
-      <div class="sync-card">
-        <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.syncHeading'))}</h3>
-        <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.syncBody'))}</p>
-        <div class="artwork-meta-line">
-          <span>${escapeHtml(t('admin.syncStatusLabel'))}</span>
-          <strong>${escapeHtml(state.hasLocalOverride ? t('admin.syncStatusLocal') : t('admin.syncStatusRepo'))}</strong>
+  /* ---- Admin Tab 4: Collector Orders & Contact Inquiries Inbox ---- */
+  function formatInboxDate(ts) {
+    if (!ts) return '';
+    try {
+      const locale = state.lang === 'ar' ? 'ar-EG' : state.lang === 'en' ? 'en-GB' : 'cs-CZ';
+      return new Date(ts).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    } catch (_) {
+      return '';
+    }
+  }
+
+  async function loadAndRenderInbox() {
+    if (!state.firebaseUser || !window.AtelierFirebase) return;
+    state.inboxLoading = true;
+    state.inboxError = '';
+    const container = document.getElementById('adminTabContent');
+    if (container && state.adminTab === 'inbox') renderAdminInboxView(container);
+
+    try {
+      const { orders, inquiries } = await window.AtelierFirebase.loadAdminInbox();
+      state.inboxOrders = orders || [];
+      state.inboxInquiries = inquiries || [];
+    } catch (_) {
+      state.inboxError = t('admin.inboxLoadError');
+    } finally {
+      state.inboxLoading = false;
+      if (container && state.adminTab === 'inbox') renderAdminInboxView(container);
+    }
+  }
+
+  function renderAdminInboxTab(container) {
+    renderAdminInboxView(container);
+    if (state.firebaseUser && !state.inboxLoading && state.inboxOrders.length === 0 && state.inboxInquiries.length === 0 && !state.inboxError) {
+      loadAndRenderInbox();
+    }
+  }
+
+  function renderAdminInboxView(container) {
+    if (!state.firebaseUser) {
+      container.innerHTML = `
+        <div class="sync-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.tabInbox'))}</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.inboxSignInRequired'))}</p>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-primary" id="inboxSignInBtn">${escapeHtml(t('admin.googleSignInBtn'))}</button>
+          </div>
         </div>
-        <div class="sync-actions">
-          <button type="button" class="btn btn-primary" id="downloadJsonBtn">${escapeHtml(t('admin.downloadJsonBtn'))}</button>
-          <label class="btn btn-secondary" style="cursor:pointer;">
-            ${escapeHtml(t('admin.importJsonBtn'))}
-            <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
-          </label>
-          <button type="button" class="btn btn-danger" id="resetLocalDataBtn">${escapeHtml(t('admin.resetLocalBtn'))}</button>
+      `;
+      document.getElementById('inboxSignInBtn')?.addEventListener('click', async () => {
+        const user = await triggerGoogleAdminSignIn(null);
+        if (user) loadAndRenderInbox();
+      });
+      return;
+    }
+
+    const orderStatuses = [
+      { id: 'new', label: t('admin.statusNew') },
+      { id: 'confirmed', label: t('admin.statusConfirmed') },
+      { id: 'paid', label: t('admin.statusPaid') },
+      { id: 'shipped', label: t('admin.statusShipped') },
+      { id: 'cancelled', label: t('admin.statusCancelled') }
+    ];
+
+    const inquiryStatuses = [
+      { id: 'new', label: t('admin.statusNew') },
+      { id: 'replied', label: t('admin.statusReplied') },
+      { id: 'archived', label: t('admin.statusArchived') }
+    ];
+
+    container.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;margin-bottom:1rem;flex-wrap:wrap;">
+        <div style="font-size:0.88rem;color:var(--ink-secondary);">
+          ${state.inboxError ? `<span style="color:var(--danger);">${escapeHtml(state.inboxError)}</span>` : ''}
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="inboxRefreshBtn" ${state.inboxLoading ? 'disabled' : ''}>
+          ${escapeHtml(t('admin.inboxRefreshBtn'))}
+        </button>
+      </div>
+
+      <div class="inbox-grid">
+        <div>
+          <h3 style="margin:0 0 0.75rem;font-family:var(--font-display);font-size:1.35rem;">
+            ${escapeHtml(t('admin.inboxOrdersTitle'))} (${state.inboxOrders.length})
+          </h3>
+          ${
+            state.inboxOrders.length === 0
+              ? `<p style="color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(t('admin.inboxEmptyOrders'))}</p>`
+              : `<div style="display:flex;flex-direction:column;gap:0.75rem;">
+                  ${state.inboxOrders
+                    .map(
+                      (ord) => `
+                    <article class="inbox-card">
+                      <div class="inbox-card-head">
+                        <strong class="mono">${escapeHtml(ord.orderRef || ord.id)}</strong>
+                        <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(formatInboxDate(ord._ts))}</span>
+                      </div>
+                      <div class="inbox-card-meta">
+                        <strong>${escapeHtml(ord.customerName)}</strong> · <a href="mailto:${escapeHtml(ord.customerEmail)}" style="color:var(--accent);">${escapeHtml(ord.customerEmail)}</a>
+                      </div>
+                      ${
+                        ord.shippingAddress
+                          ? `<div class="inbox-card-meta">${escapeHtml([ord.shippingAddress, ord.shippingCity, ord.shippingCountry].filter(Boolean).join(', '))}</div>`
+                          : ''
+                      }
+                      <div class="inbox-card-body">
+                        ${(Array.isArray(ord.items) ? ord.items : []).map((line) => `<div>• ${escapeHtml(line)}</div>`).join('')}
+                        ${ord.shippingNote ? `<div style="margin-top:0.35rem;color:var(--ink-muted);">${escapeHtml(ord.shippingNote)}</div>` : ''}
+                      </div>
+                      <div class="inbox-card-actions">
+                        <select class="form-select inbox-status-select" data-order-status="${escapeHtml(ord.id)}">
+                          ${orderStatuses
+                            .map((st) => `<option value="${st.id}" ${ord.status === st.id ? 'selected' : ''}>${escapeHtml(st.label)}</option>`)
+                            .join('')}
+                        </select>
+                        <button type="button" class="btn btn-danger btn-sm" data-delete-order="${escapeHtml(ord.id)}">
+                          ${escapeHtml(state.pendingDeleteId === `ord:${ord.id}` ? t('admin.confirmDeleteBtn') : t('admin.deleteBtn'))}
+                        </button>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>`
+          }
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 0.75rem;font-family:var(--font-display);font-size:1.35rem;">
+            ${escapeHtml(t('admin.inboxInquiriesTitle'))} (${state.inboxInquiries.length})
+          </h3>
+          ${
+            state.inboxInquiries.length === 0
+              ? `<p style="color:var(--ink-muted);font-size:0.9rem;">${escapeHtml(t('admin.inboxEmptyInquiries'))}</p>`
+              : `<div style="display:flex;flex-direction:column;gap:0.75rem;">
+                  ${state.inboxInquiries
+                    .map(
+                      (inq) => `
+                    <article class="inbox-card">
+                      <div class="inbox-card-head">
+                        <strong>${escapeHtml(inq.topic || t('contact.topicGeneral'))}</strong>
+                        <span class="mono" style="font-size:0.76rem;color:var(--ink-muted);">${escapeHtml(formatInboxDate(inq._ts))}</span>
+                      </div>
+                      <div class="inbox-card-meta">
+                        <strong>${escapeHtml(inq.name)}</strong> · <a href="mailto:${escapeHtml(inq.email)}" style="color:var(--accent);">${escapeHtml(inq.email)}</a>
+                      </div>
+                      <div class="inbox-card-body">${escapeHtml(inq.message)}</div>
+                      <div class="inbox-card-actions">
+                        <select class="form-select inbox-status-select" data-inquiry-status="${escapeHtml(inq.id)}">
+                          ${inquiryStatuses
+                            .map((st) => `<option value="${st.id}" ${inq.status === st.id ? 'selected' : ''}>${escapeHtml(st.label)}</option>`)
+                            .join('')}
+                        </select>
+                        <button type="button" class="btn btn-danger btn-sm" data-delete-inquiry="${escapeHtml(inq.id)}">
+                          ${escapeHtml(state.pendingDeleteId === `inq:${inq.id}` ? t('admin.confirmDeleteBtn') : t('admin.deleteBtn'))}
+                        </button>
+                      </div>
+                    </article>
+                  `
+                    )
+                    .join('')}
+                </div>`
+          }
         </div>
       </div>
     `;
+
+    document.getElementById('inboxRefreshBtn')?.addEventListener('click', loadAndRenderInbox);
+
+    container.querySelectorAll('[data-order-status]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = sel.dataset.orderStatus;
+        try {
+          await window.AtelierFirebase.updateOrderStatus(id, sel.value);
+          const item = state.inboxOrders.find((o) => o.id === id);
+          if (item) item.status = sel.value;
+          showToast(t('admin.inboxStatusUpdated'));
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-delete-order]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.deleteOrder;
+        const key = `ord:${id}`;
+        if (state.pendingDeleteId !== key) {
+          state.pendingDeleteId = key;
+          renderAdminInboxView(container);
+          return;
+        }
+        try {
+          await window.AtelierFirebase.deleteOrder(id);
+          state.inboxOrders = state.inboxOrders.filter((o) => o.id !== id);
+          state.pendingDeleteId = null;
+          renderAdminInboxView(container);
+          showToast(t('admin.inboxDeleted'));
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-inquiry-status]').forEach((sel) => {
+      sel.addEventListener('change', async () => {
+        const id = sel.dataset.inquiryStatus;
+        try {
+          await window.AtelierFirebase.updateInquiryStatus(id, sel.value);
+          const item = state.inboxInquiries.find((i) => i.id === id);
+          if (item) item.status = sel.value;
+          showToast(t('admin.inboxStatusUpdated'));
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-delete-inquiry]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.dataset.deleteInquiry;
+        const key = `inq:${id}`;
+        if (state.pendingDeleteId !== key) {
+          state.pendingDeleteId = key;
+          renderAdminInboxView(container);
+          return;
+        }
+        try {
+          await window.AtelierFirebase.deleteInquiry(id);
+          state.inboxInquiries = state.inboxInquiries.filter((i) => i.id !== id);
+          state.pendingDeleteId = null;
+          renderAdminInboxView(container);
+          showToast(t('admin.inboxDeleted'));
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
+    });
+  }
+
+  /* ---- Admin Tab 5: Firebase Live Sync & JSON Backup ---- */
+  function renderAdminSyncTab(container) {
+    const connState = state.cloudConnectionState || window.AtelierFirebase?.getConnectionState?.() || 'connecting';
+    const cloudStatus =
+      state.cloudSiteLoaded || state.cloudProductsLoaded
+        ? t('admin.cloudConnectedStatus')
+        : connState === 'offline'
+        ? t('admin.cloudOfflineStatus')
+        : t('admin.cloudEmptyStatus');
+
+    container.innerHTML = `
+      <div style="display:flex;flex-direction:column;gap:1.25rem;">
+        <div class="sync-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.cloudSyncHeading'))}</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.cloudSyncBody'))}</p>
+          <div class="artwork-meta-line">
+            <span>${escapeHtml(t('admin.syncStatusLabel'))}</span>
+            <strong>${escapeHtml(cloudStatus)}</strong>
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-primary" id="publishAllToFirebaseBtn">${escapeHtml(t('admin.cloudPublishBtn'))}</button>
+          </div>
+        </div>
+
+        <div class="sync-card">
+          <h3 style="margin:0;font-family:var(--font-display);font-size:1.45rem;">${escapeHtml(t('admin.syncHeading'))}</h3>
+          <p style="margin:0;color:var(--ink-secondary);font-size:0.92rem;">${escapeHtml(t('admin.syncBody'))}</p>
+          <div class="artwork-meta-line">
+            <span>${escapeHtml(t('admin.syncStatusLabel'))}</span>
+            <strong>${escapeHtml(state.hasLocalOverride ? t('admin.syncStatusLocal') : t('admin.syncStatusRepo'))}</strong>
+          </div>
+          <div class="sync-actions">
+            <button type="button" class="btn btn-secondary" id="downloadJsonBtn">${escapeHtml(t('admin.downloadJsonBtn'))}</button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              ${escapeHtml(t('admin.importJsonBtn'))}
+              <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
+            </label>
+            <button type="button" class="btn btn-danger" id="resetLocalDataBtn">${escapeHtml(t('admin.resetLocalBtn'))}</button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('publishAllToFirebaseBtn')?.addEventListener('click', async (e) => {
+      const btn = e.currentTarget;
+      let user = state.firebaseUser;
+      if (!user) {
+        user = await triggerGoogleAdminSignIn(null);
+        if (!user) return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t('admin.cloudPublishing');
+      try {
+        const fb = window.AtelierFirebase;
+        const siteCopy = cloneDeep(state.data.site);
+        siteCopy.avatarImage = await ensureImageCloudSafe(siteCopy.avatarImage, 'site', 'avatar');
+        await fb.saveSiteSettings(siteCopy);
+
+        for (let i = 0; i < state.data.products.length; i += 1) {
+          const prodCopy = cloneDeep(state.data.products[i]);
+          prodCopy.image = await ensureImageCloudSafe(prodCopy.image, 'artworks', prodCopy.id || `art-${i + 1}`);
+          await fb.saveProduct(prodCopy, i);
+          state.data.products[i].image = prodCopy.image;
+        }
+
+        for (let i = 0; i < state.data.videos.length; i += 1) {
+          await fb.saveVideo(state.data.videos[i], i);
+        }
+
+        state.data.site.avatarImage = siteCopy.avatarImage;
+        saveSiteDataToLocal();
+        applyThemeAndSiteCopy();
+        showToast(t('admin.cloudPublishedToast'));
+      } catch (_) {
+        showToast(t('admin.cloudErrorToast'));
+      } finally {
+        renderAdminTab();
+      }
+    });
 
     document.getElementById('downloadJsonBtn')?.addEventListener('click', downloadGalleryJson);
 
@@ -3778,26 +4558,110 @@
       const reader = new FileReader();
       reader.onerror = reject;
       reader.onload = () => {
-        const img = new Image();
-        img.onerror = reject;
-        img.onload = () => {
-          let { width, height } = img;
-          if (width > maxDimension || height > maxDimension) {
-            const ratio = Math.min(maxDimension / width, maxDimension / height);
-            width = Math.round(width * ratio);
-            height = Math.round(height * ratio);
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = width;
-          canvas.height = height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', quality));
-        };
-        img.src = String(reader.result);
+        compressDataUrlToTarget(String(reader.result), maxDimension, quality)
+          .then(resolve)
+          .catch(reject);
       };
       reader.readAsDataURL(file);
     });
+  }
+
+  function compressDataUrlToTarget(srcDataUrl, maxDimension, quality) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        let { width, height } = img;
+        if (width > maxDimension || height > maxDimension) {
+          const ratio = Math.min(maxDimension / width, maxDimension / height);
+          width = Math.round(width * ratio);
+          height = Math.round(height * ratio);
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = srcDataUrl;
+    });
+  }
+
+  function dataUrlToBlob(dataUrl) {
+    const parts = String(dataUrl).split(',');
+    const mimeMatch = parts[0]?.match(/:(.*?);/);
+    const mime = mimeMatch ? mimeMatch[1] : 'image/jpeg';
+    const bstr = atob(parts[1] || '');
+    const u8 = new Uint8Array(bstr.length);
+    for (let i = 0; i < bstr.length; i += 1) u8[i] = bstr.charCodeAt(i);
+    return new Blob([u8], { type: mime });
+  }
+
+  /**
+   * Adaptively compresses a data URL so it stays comfortably under Firestore's
+   * 450k-character rule cap (target <= 280,000 chars) on Spark free tier.
+   */
+  async function compressExistingDataUrlForFirestore(srcDataUrl, maxChars = 280000) {
+    if (!srcDataUrl || srcDataUrl.length <= maxChars) return srcDataUrl;
+    const steps = [
+      [1200, 0.8],
+      [1000, 0.72],
+      [880, 0.66],
+      [740, 0.6],
+      [620, 0.54]
+    ];
+    let current = srcDataUrl;
+    for (const [dim, q] of steps) {
+      try {
+        current = await compressDataUrlToTarget(srcDataUrl, dim, q);
+        if (current.length <= maxChars) return current;
+      } catch (_) {
+        break;
+      }
+    }
+    return current;
+  }
+
+  async function ensureImageCloudSafe(imageStr, folder, prefix) {
+    const raw = String(imageStr || '').trim();
+    if (!raw || !raw.startsWith('data:image/')) return raw;
+
+    // Try Firebase Storage first when signed in so high-res images get clean HTTPS URLs
+    if (state.firebaseUser && window.AtelierFirebase) {
+      try {
+        const highResDataUrl = await compressDataUrlToTarget(raw, 1600, 0.86);
+        const blob = dataUrlToBlob(highResDataUrl);
+        const upload = await window.AtelierFirebase.uploadImageBlob(blob, folder, prefix);
+        if (upload && upload.uploaded && upload.url) {
+          return upload.url;
+        }
+      } catch (_) {}
+    }
+
+    // Spark free-tier fallback: compress cleanly under Firestore's field cap
+    return compressExistingDataUrlForFirestore(raw, 280000);
+  }
+
+  async function handleAdminImageUpload(file, folder, prefix) {
+    const maxDim = folder === 'site' ? 900 : 1600;
+    const highResDataUrl = await compressImageFileToDataUrl(file, maxDim, 0.86);
+
+    if (state.firebaseUser && window.AtelierFirebase) {
+      try {
+        const blob = dataUrlToBlob(highResDataUrl);
+        const upload = await window.AtelierFirebase.uploadImageBlob(blob, folder, prefix);
+        if (upload && upload.uploaded && upload.url) {
+          return { url: upload.url, mode: 'storage' };
+        }
+      } catch (_) {}
+
+      const firestoreSafeUrl = await compressExistingDataUrlForFirestore(highResDataUrl, 280000);
+      return { url: firestoreSafeUrl, mode: 'firestore' };
+    }
+
+    const localDataUrl = await compressExistingDataUrlForFirestore(highResDataUrl, 340000);
+    return { url: localDataUrl, mode: 'local' };
   }
 
   /* --------------------------------------------------------------------------
@@ -3931,6 +4795,14 @@
     document.getElementById('openAdminBtn')?.addEventListener('click', openAdminFlow);
     document.getElementById('quickExportJsonBtn')?.addEventListener('click', downloadGalleryJson);
 
+    document.getElementById('adminGoogleSignInBtn')?.addEventListener('click', async () => {
+      const err = document.getElementById('adminAuthError');
+      const user = await triggerGoogleAdminSignIn(err);
+      if (user) {
+        openAdminDashboard();
+      }
+    });
+
     document.getElementById('adminLoginForm')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const input = document.getElementById('adminPasswordInput');
@@ -4005,6 +4877,7 @@
     await loadSiteData();
     wireGlobalEvents();
     applyThemeAndSiteCopy();
+    initFirebaseBridge();
   }
 
   if (document.readyState === 'loading') {
