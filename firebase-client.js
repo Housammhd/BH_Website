@@ -100,6 +100,7 @@ export const OperationType = Object.freeze({
 export function handleFirestoreError(error, operationType, path) {
   const user = auth.currentUser;
   const errInfo = {
+    code: error && typeof error === 'object' && error.code ? String(error.code) : null,
     error: error instanceof Error ? error.message : String(error),
     authInfo: {
       userId: user?.uid || null,
@@ -310,7 +311,7 @@ function buildProductMutableFields(product, uid, sortOrder) {
     available: Boolean(product.available),
     featured: Boolean(product.featured),
     aspectRatio: clampStr(product.aspectRatio || '4:3', 16),
-    image: clampStr(product.image, 450000),
+    image: clampStr(product.image, 450000) || './src/assets/images/painting_golden_solstice_1798605364486.jpg',
     mathNote: sanitizeLocalized(product.mathNote, 1000),
     story: sanitizeLocalized(product.story, 4000),
     shippingNote: sanitizeLocalized(product.shippingNote, 800),
@@ -607,7 +608,11 @@ const AtelierFirebase = {
       onSnapshot(
         siteRef,
         (snap) => {
-          onSite?.(snap.exists() ? snap.data() : null);
+          const meta = {
+            hasPendingWrites: Boolean(snap.metadata?.hasPendingWrites),
+            fromCache: Boolean(snap.metadata?.fromCache)
+          };
+          onSite?.(snap.exists() ? snap.data() : null, meta);
         },
         (err) => {
           onError?.(err, OperationType.GET, 'settings/site');
@@ -624,10 +629,14 @@ const AtelierFirebase = {
       onSnapshot(
         productsQuery,
         (snap) => {
+          const meta = {
+            hasPendingWrites: Boolean(snap.metadata?.hasPendingWrites),
+            fromCache: Boolean(snap.metadata?.fromCache)
+          };
           const items = snap.docs
             .map((d) => ({ ...d.data(), id: d.id }))
             .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
-          onProducts?.(items);
+          onProducts?.(items, meta);
         },
         (err) => {
           onError?.(err, OperationType.LIST, 'products');
@@ -644,10 +653,14 @@ const AtelierFirebase = {
       onSnapshot(
         videosQuery,
         (snap) => {
+          const meta = {
+            hasPendingWrites: Boolean(snap.metadata?.hasPendingWrites),
+            fromCache: Boolean(snap.metadata?.fromCache)
+          };
           const items = snap.docs
             .map((d) => ({ ...d.data(), id: d.id }))
             .sort((a, b) => (Number(a.sortOrder) || 0) - (Number(b.sortOrder) || 0));
-          onVideos?.(items);
+          onVideos?.(items, meta);
         },
         (err) => {
           onError?.(err, OperationType.LIST, 'videos');
@@ -688,7 +701,8 @@ const AtelierFirebase = {
 
     try {
       const existingSnap = await getDoc(ref);
-      if (existingSnap.exists()) {
+      const existingData = existingSnap.exists() ? existingSnap.data() : null;
+      if (existingData && existingData.id === safeId && existingData.createdAt) {
         await updateDoc(ref, mutable);
       } else {
         await setDoc(ref, {
@@ -724,9 +738,14 @@ const AtelierFirebase = {
     const ref = doc(db, 'videos', safeId);
     const mutable = buildVideoMutableFields(videoObj, user.uid, sortOrder);
 
+    if (!/^[a-zA-Z0-9_-]{11}$/.test(mutable.youtubeId)) {
+      return null;
+    }
+
     try {
       const existingSnap = await getDoc(ref);
-      if (existingSnap.exists()) {
+      const existingData = existingSnap.exists() ? existingSnap.data() : null;
+      if (existingData && existingData.id === safeId && existingData.createdAt) {
         await updateDoc(ref, mutable);
       } else {
         await setDoc(ref, {
@@ -754,13 +773,44 @@ const AtelierFirebase = {
     }
   },
 
+  async pruneCollectionDocs(collectionName, keepIds) {
+    const user = auth.currentUser;
+    if (!user) return 0;
+    const keep = new Set((keepIds || []).map((id) => sanitizeId(id, 'item')));
+    let removed = 0;
+    try {
+      const q =
+        collectionName === 'products'
+          ? query(collection(db, 'products'), where('type', 'in', ['painting', 'course']), limit(100))
+          : query(
+              collection(db, 'videos'),
+              where('category', 'in', ['Painting Process', 'Math Concepts', 'Studio Notes']),
+              limit(100)
+            );
+      const snap = await getDocs(q);
+      for (const d of snap.docs) {
+        if (!keep.has(d.id)) {
+          await deleteDoc(doc(db, collectionName, d.id));
+          removed += 1;
+        }
+      }
+    } catch (e) {
+      console.warn(`Prune ${collectionName} skipped:`, e?.message || e);
+    }
+    return removed;
+  },
+
+  _storageUnavailable: false,
+
   /**
    * Attempts Firebase Storage upload (fast timeout in case Storage is not yet
-   * enabled on Spark free tier). Returns { uploaded: true, url } or { uploaded: false }.
+   * enabled on Spark free tier). Caches unavailability for the session so bulk
+   * catalog publishing never stalls on repeated timeouts.
    */
   async uploadImageBlob(blob, folder = 'artworks', prefix = 'img') {
     const user = auth.currentUser;
     if (!user) return { uploaded: false, reason: 'auth_required' };
+    if (this._storageUnavailable) return { uploaded: false, reason: 'storage_unavailable_cached' };
     const safeFolder = folder === 'site' ? 'site' : 'artworks';
     const safePrefix = sanitizeId(prefix, 'img').slice(0, 48);
     const filePath = `${safeFolder}/${safePrefix}-${Date.now()}.jpg`;
@@ -773,13 +823,14 @@ const AtelierFirebase = {
       }).then(() => getDownloadURL(targetRef));
 
       const timeoutPromise = new Promise((_, reject) =>
-        setTimeout(() => reject(new Error('STORAGE_TIMEOUT')), 12000)
+        setTimeout(() => reject(new Error('STORAGE_TIMEOUT')), 4500)
       );
 
       const url = await Promise.race([uploadPromise, timeoutPromise]);
       return { uploaded: true, url };
     } catch (error) {
-      console.warn('Firebase Storage upload unavailable, falling back:', error?.code || error?.message || error);
+      this._storageUnavailable = true;
+      console.warn('Firebase Storage upload unavailable, falling back to Firestore compression:', error?.code || error?.message || error);
       return { uploaded: false, reason: error?.code || error?.message || 'storage_unavailable' };
     }
   },

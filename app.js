@@ -319,15 +319,18 @@
         imageCompressedCloud: 'Obrázek byl optimalizován pro uložení do Firebase Firestore.',
         cloudSavedToast: 'Uloženo do Firebase — změna je okamžitě viditelná pro všechny návštěvníky.',
         cloudDeletedToast: 'Odstraněno z Firebase pro všechny návštěvníky.',
-        cloudErrorToast: 'Zápis do Firebase byl zamítnut (zkontrolujte přihlášení administrátora a pravidla Firestore).',
+        cloudErrorToast: 'Zápis do Firebase byl zamítnut (zkontrolujte publikovaná pravidla Firestore v projektu barahamhd).',
         cloudSyncHeading: 'Živá databáze Firebase (barahamhd)',
-        cloudSyncBody: 'Když jste přihlášeni jako administrátor přes Google, každá změna obrazů, textů, vzhledu i videí se automaticky uloží do Firestore a ihned se zobrazí všem návštěvníkům.',
+        cloudSyncBody: 'Když jste přihlášeni jako administrátor (mayabaraha@gmail.com), každá změna obrazů, textů, vzhledu i videí se automaticky uloží do Firestore a ihned se zobrazí všem návštěvníkům.',
         cloudConnectedStatus: 'Připojeno k živé databázi Firestore',
-        cloudEmptyStatus: 'Databáze Firestore je připravena k prvnímu nahrání katalogu',
+        cloudEmptyStatus: 'Databáze Firestore je prázdná — klikněte níže pro první nahrání katalogu',
         cloudOfflineStatus: 'Firestore zatím není dostupný — vytvořte databázi Cloud Firestore v projektu barahamhd (do té doby se zobrazují data z gallery-data.json).',
         cloudPublishBtn: 'Nahrát celý aktuální katalog do Firebase',
         cloudPublishing: 'Nahrávám do Firebase…',
         cloudPublishedToast: 'Celý katalog, obsah i videa byly nahrány do Firebase a jsou živě pro všechny návštěvníky.',
+        cloudPublishSuccessDetail: 'Nahráno do Firestore: nastavení webu, {products} děl, {videos} videí. Změny jsou nyní živě v každém prohlížeči.',
+        cloudPublishPermissionDetail: 'Firestore zápis zamítl ({step} · {code}) jako {email}. Ujistěte se, že jste v Firebase Console → Firestore Database → Rules (projekt barahamhd) vložili celý aktuální soubor firestore.rules a klikli na Publish.',
+        cloudPublishErrorDetail: 'Nahrání selhalo ({step}): {detail}',
         inboxOrdersTitle: 'Rezervace objednávek',
         inboxInquiriesTitle: 'Kontaktní zprávy',
         inboxSignInRequired: 'Pro zobrazení soukromých objednávek a zpráv sběratelů se prosím přihlaste účtem administrátora (mayabaraha@gmail.com).',
@@ -642,15 +645,18 @@
         imageCompressedCloud: 'تم ضغط الصورة وتجهيزها للحفظ المباشر في Firebase Firestore.',
         cloudSavedToast: 'تم الحفظ في Firebase — التحديث ظاهر الآن تلقائياً لجميع الزوار.',
         cloudDeletedToast: 'تم الحذف من Firebase لجميع الزوار.',
-        cloudErrorToast: 'تم رفض الكتابة في Firebase (تأكد من تسجيل الدخول كمدير ومن قواعد Firestore).',
+        cloudErrorToast: 'تم رفض الكتابة في Firebase (تأكد من نشر أحدث قواعد firestore.rules في مشروع barahamhd).',
         cloudSyncHeading: 'قاعدة بيانات Firebase المباشرة (barahamhd)',
-        cloudSyncBody: 'عند تسجيل الدخول كمدير عبر Google، يتم حفظ أي تعديل في اللوحات أو النصوص أو المظهر أو الفيديوهات مباشرة في Firestore ويظهر فوراً لكل زائر.',
+        cloudSyncBody: 'عند تسجيل الدخول كمدير (mayabaraha@gmail.com)، يتم حفظ أي تعديل في اللوحات أو النصوص أو المظهر أو الفيديوهات مباشرة في Firestore ويظهر فوراً لكل زائر.',
         cloudConnectedStatus: 'متصل بقاعدة بيانات Firestore المباشرة',
-        cloudEmptyStatus: 'قاعدة بيانات Firestore جاهزة للنشر الأولي للكتالوج',
+        cloudEmptyStatus: 'قاعدة بيانات Firestore فارغة حالياً — اضغط أدناه لنشر الكتالوج لأول مرة',
         cloudOfflineStatus: 'قاعدة بيانات Firestore غير متاحة حالياً — يرجى إنشاء Cloud Firestore في مشروع barahamhd (يتم عرض gallery-data.json مؤقتاً).',
         cloudPublishBtn: 'نشر الكتالوج الحالي بالكامل إلى Firebase',
         cloudPublishing: 'جارٍ النشر إلى Firebase…',
         cloudPublishedToast: 'تم نشر جميع اللوحات والمحتوى والفيديوهات إلى Firebase بنجاح.',
+        cloudPublishSuccessDetail: 'تم النشر في Firestore: إعدادات الموقع، {products} عملاً، {videos} فيديو. التعديلات ظاهرة الآن في جميع المتصفحات.',
+        cloudPublishPermissionDetail: 'رفض Firestore الكتابة ({step} · {code}) بالحساب {email}. تأكد من فتح Firebase Console ← Firestore Database ← Rules في مشروع barahamhd، ولصق كامل ملف firestore.rules الجديد، ثم الضغط على Publish.',
+        cloudPublishErrorDetail: 'فشل النشر ({step}): {detail}',
         inboxOrdersTitle: 'حجوزات الطلبات',
         inboxInquiriesTitle: 'رسائل التواصل',
         inboxSignInRequired: 'يرجى تسجيل الدخول بحساب المدير (mayabaraha@gmail.com) لعرض الطلبات والرسائل الخاصة.',
@@ -965,15 +971,18 @@
         imageCompressedCloud: 'Image optimized for live Firebase Firestore sync.',
         cloudSavedToast: 'Saved to Firebase — live for every visitor immediately.',
         cloudDeletedToast: 'Deleted from Firebase for all visitors.',
-        cloudErrorToast: 'Firebase write was rejected (verify your Admin Google account & Firestore rules).',
+        cloudErrorToast: 'Firebase write was rejected (publish the latest firestore.rules in Firebase Console for barahamhd).',
         cloudSyncHeading: 'Live Firebase Backend (barahamhd)',
-        cloudSyncBody: 'When signed in as Admin with Google, every artwork, site text, theme, and video edit saves directly to Firestore and updates automatically for all visitors.',
+        cloudSyncBody: 'When signed in as Admin (mayabaraha@gmail.com), every artwork, site text, theme, and video edit saves directly to Firestore and updates automatically for all visitors.',
         cloudConnectedStatus: 'Connected to live Firestore database',
-        cloudEmptyStatus: 'Firestore is ready for initial catalog publish',
+        cloudEmptyStatus: 'Firestore is empty — click below to publish your catalog live',
         cloudOfflineStatus: 'Firestore is not reachable yet — create a Cloud Firestore database in project barahamhd (showing gallery-data.json in the meantime).',
         cloudPublishBtn: 'Publish Current Catalog to Firebase',
         cloudPublishing: 'Publishing to Firebase…',
         cloudPublishedToast: 'All artworks, site content, and videos are now live in Firebase for every visitor.',
+        cloudPublishSuccessDetail: 'Published to Firestore: site settings, {products} artworks/courses, {videos} videos. Changes are now live on every browser.',
+        cloudPublishPermissionDetail: 'Firestore rejected the write ({step} · {code}) as {email}. In Firebase Console → Firestore Database → Rules for barahamhd, replace everything with the latest firestore.rules and click Publish.',
+        cloudPublishErrorDetail: 'Publish failed ({step}): {detail}',
         inboxOrdersTitle: 'Order Reservations',
         inboxInquiriesTitle: 'Contact Messages',
         inboxSignInRequired: 'Please sign in with the Admin account (mayabaraha@gmail.com) to view private collector orders and inquiries.',
@@ -1422,6 +1431,9 @@
     cloudSiteLoaded: false,
     cloudProductsLoaded: false,
     cloudVideosLoaded: false,
+    cloudProductCount: 0,
+    cloudVideoCount: 0,
+    lastPublishStatus: null,
     unsubscribeCloud: null,
     inboxOrders: [],
     inboxInquiries: [],
@@ -1929,8 +1941,15 @@
      -------------------------------------------------------------------------- */
   let firebaseBridgeInitialized = false;
 
-  function applyCloudSiteUpdate(cloudSite) {
-    if (!cloudSite || typeof cloudSite !== 'object') return;
+  function applyCloudSiteUpdate(cloudSite, meta) {
+    if (meta && meta.hasPendingWrites) return;
+    if (!cloudSite || typeof cloudSite !== 'object') {
+      state.cloudSiteLoaded = false;
+      if (document.getElementById('adminModal')?.classList.contains('is-open') && state.adminTab === 'sync') {
+        renderAdminTab();
+      }
+      return;
+    }
     state.cloudConnected = true;
     state.cloudSiteLoaded = true;
     state.data.site = Object.assign({}, DEFAULT_DATA.site, state.data.site, cloudSite);
@@ -1940,12 +1959,19 @@
     }
   }
 
-  function applyCloudProductsUpdate(cloudProducts) {
+  function applyCloudProductsUpdate(cloudProducts, meta) {
+    if (meta && meta.hasPendingWrites) return;
     if (!Array.isArray(cloudProducts)) return;
     state.cloudConnected = true;
+    state.cloudProductCount = cloudProducts.length;
     // Keep gallery-data.json fallback until Firestore has at least one product
     // (or once Firestore has already taken over this session so deletions reflect live)
-    if (cloudProducts.length === 0 && !state.cloudProductsLoaded) return;
+    if (cloudProducts.length === 0 && !state.cloudProductsLoaded) {
+      if (document.getElementById('adminModal')?.classList.contains('is-open') && state.adminTab === 'sync') {
+        renderAdminTab();
+      }
+      return;
+    }
     state.cloudProductsLoaded = true;
     state.data.products = cloudProducts;
     applyThemeAndSiteCopy();
@@ -1962,9 +1988,11 @@
     }
   }
 
-  function applyCloudVideosUpdate(cloudVideos) {
+  function applyCloudVideosUpdate(cloudVideos, meta) {
+    if (meta && meta.hasPendingWrites) return;
     if (!Array.isArray(cloudVideos)) return;
     state.cloudConnected = true;
+    state.cloudVideoCount = cloudVideos.length;
     if (cloudVideos.length === 0 && !state.cloudVideosLoaded) return;
     state.cloudVideosLoaded = true;
     state.data.videos = cloudVideos;
@@ -3418,47 +3446,17 @@
 
     if (state.firebaseUser && state.isAdmin) {
       const email = state.firebaseUser.email || state.firebaseUser.displayName || 'Admin';
-      const needsVerify = state.firebaseUser.email && state.firebaseUser.emailVerified === false;
       bar.innerHTML = `
         <div class="admin-cloud-status">
           <strong>${escapeHtml(t('admin.cloudLiveLabel'))}</strong>
           <span class="mono">${escapeHtml(email)}</span>
         </div>
         <div class="admin-cloud-bar-actions">
-          ${
-            needsVerify
-              ? `<button type="button" class="btn btn-secondary btn-sm" id="adminVerifyEmailBtn">${escapeHtml(t('admin.verifyEmailBtn'))}</button>
-                 <button type="button" class="btn btn-secondary btn-sm" id="adminRefreshVerifyBtn">${escapeHtml(t('auth.refreshVerifyBtn'))}</button>`
-              : ''
-          }
           <button type="button" class="btn btn-ghost btn-sm" id="adminCloudSignOutBtn">
             ${escapeHtml(t('admin.signOutBtn'))}
           </button>
         </div>
       `;
-      document.getElementById('adminVerifyEmailBtn')?.addEventListener('click', async () => {
-        try {
-          await window.AtelierFirebase?.sendAdminVerificationEmail();
-          showToast(t('admin.verifyEmailSent'));
-        } catch (_) {
-          showToast(t('admin.cloudErrorToast'));
-        }
-      });
-      document.getElementById('adminRefreshVerifyBtn')?.addEventListener('click', async () => {
-        try {
-          const refreshed = await window.AtelierFirebase?.refreshAuthUser();
-          state.firebaseUser = refreshed || state.firebaseUser;
-          renderAdminCloudBar();
-          if (refreshed?.emailVerified) {
-            showToast(t('auth.verifyRefreshedToast'));
-            if (state.adminTab === 'inbox') loadAndRenderInbox();
-          } else {
-            showToast(t('auth.verifyStillPendingToast'));
-          }
-        } catch (_) {
-          showToast(t('admin.cloudErrorToast'));
-        }
-      });
       document.getElementById('adminCloudSignOutBtn')?.addEventListener('click', async () => {
         try {
           await window.AtelierFirebase?.signOutAdmin();
@@ -4843,14 +4841,38 @@
   }
 
   /* ---- Admin Tab 5: Firebase Live Sync & JSON Backup ---- */
+  function parseCloudErrorInfo(err) {
+    const raw = err instanceof Error ? err.message : String(err || 'unknown');
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object') {
+        return {
+          message: String(parsed.error || raw),
+          code: parsed.code ? String(parsed.code) : '',
+          path: parsed.path ? String(parsed.path) : '',
+          email: parsed.authInfo?.email ? String(parsed.authInfo.email) : '',
+          emailVerified: parsed.authInfo?.emailVerified
+        };
+      }
+    } catch (_) {}
+    return {
+      message: raw,
+      code: err && typeof err === 'object' && err.code ? String(err.code) : '',
+      path: '',
+      email: state.firebaseUser?.email || '',
+      emailVerified: state.firebaseUser?.emailVerified
+    };
+  }
+
   function renderAdminSyncTab(container) {
     const connState = state.cloudConnectionState || window.AtelierFirebase?.getConnectionState?.() || 'connecting';
-    const cloudStatus =
-      state.cloudSiteLoaded || state.cloudProductsLoaded
-        ? t('admin.cloudConnectedStatus')
-        : connState === 'offline'
-        ? t('admin.cloudOfflineStatus')
-        : t('admin.cloudEmptyStatus');
+    const hasConfirmedCloud = state.cloudSiteLoaded || state.cloudProductsLoaded;
+    const cloudStatus = hasConfirmedCloud
+      ? `${t('admin.cloudConnectedStatus')} (${state.cloudProductCount} · ${state.cloudVideoCount})`
+      : connState === 'offline'
+      ? t('admin.cloudOfflineStatus')
+      : t('admin.cloudEmptyStatus');
+    const pubStatus = state.lastPublishStatus;
 
     container.innerHTML = `
       <div style="display:flex;flex-direction:column;gap:1.25rem;">
@@ -4864,6 +4886,11 @@
           <div class="sync-actions">
             <button type="button" class="btn btn-primary" id="publishAllToFirebaseBtn">${escapeHtml(t('admin.cloudPublishBtn'))}</button>
           </div>
+          ${
+            pubStatus
+              ? `<div class="form-feedback ${pubStatus.ok ? 'is-success' : ''}" id="publishCloudFeedback" role="status" style="margin-top:0.5rem;">${escapeHtml(pubStatus.message)}</div>`
+              : `<div class="form-feedback" id="publishCloudFeedback" hidden role="status" style="margin-top:0.5rem;"></div>`
+          }
         </div>
 
         <div class="sync-card">
@@ -4894,33 +4921,67 @@
         setTimeout(() => document.getElementById('adminEmailInput')?.focus(), 60);
         return;
       }
-      const user = state.firebaseUser;
 
       btn.disabled = true;
       btn.textContent = t('admin.cloudPublishing');
+      state.lastPublishStatus = null;
+      let currentStep = 'settings/site';
       try {
         const fb = window.AtelierFirebase;
         const siteCopy = cloneDeep(state.data.site);
         siteCopy.avatarImage = await ensureImageCloudSafe(siteCopy.avatarImage, 'site', 'avatar');
         await fb.saveSiteSettings(siteCopy);
 
+        const publishedProductIds = [];
         for (let i = 0; i < state.data.products.length; i += 1) {
           const prodCopy = cloneDeep(state.data.products[i]);
+          currentStep = `products/${prodCopy.id || i + 1}`;
+          btn.textContent = `${t('admin.cloudPublishing')} (${i + 1}/${state.data.products.length})`;
           prodCopy.image = await ensureImageCloudSafe(prodCopy.image, 'artworks', prodCopy.id || `art-${i + 1}`);
-          await fb.saveProduct(prodCopy, i);
+          const savedId = await fb.saveProduct(prodCopy, i);
+          if (savedId) publishedProductIds.push(savedId);
           state.data.products[i].image = prodCopy.image;
         }
+        await fb.pruneCollectionDocs?.('products', publishedProductIds);
 
+        const publishedVideoIds = [];
         for (let i = 0; i < state.data.videos.length; i += 1) {
-          await fb.saveVideo(state.data.videos[i], i);
+          const vidCopy = state.data.videos[i];
+          currentStep = `videos/${vidCopy.id || i + 1}`;
+          const savedId = await fb.saveVideo(vidCopy, i);
+          if (savedId) publishedVideoIds.push(savedId);
         }
+        await fb.pruneCollectionDocs?.('videos', publishedVideoIds);
 
         state.data.site.avatarImage = siteCopy.avatarImage;
+        state.cloudSiteLoaded = true;
+        state.cloudProductsLoaded = publishedProductIds.length > 0;
+        state.cloudProductCount = publishedProductIds.length;
+        state.cloudVideoCount = publishedVideoIds.length;
+        state.lastPublishStatus = {
+          ok: true,
+          message: t('admin.cloudPublishSuccessDetail', {
+            products: publishedProductIds.length,
+            videos: publishedVideoIds.length
+          })
+        };
         saveSiteDataToLocal();
         applyThemeAndSiteCopy();
         showToast(t('admin.cloudPublishedToast'));
-      } catch (_) {
-        showToast(t('admin.cloudErrorToast'));
+      } catch (err) {
+        const info = parseCloudErrorInfo(err);
+        const step = info.path || currentStep;
+        const code = info.code || (/(permission|insufficient)/i.test(info.message) ? 'permission-denied' : 'error');
+        const email = info.email || state.firebaseUser?.email || 'signed-out';
+        const isPerm = code === 'permission-denied' || /permission|insufficient/i.test(info.message);
+        const message = isPerm
+          ? t('admin.cloudPublishPermissionDetail', { step, code, email })
+          : t('admin.cloudPublishErrorDetail', { step, detail: `${code}: ${info.message}` });
+        state.lastPublishStatus = {
+          ok: false,
+          message
+        };
+        showToast(isPerm ? `${t('admin.cloudErrorToast')} [${step} · ${email}]` : `${step}: ${code} — ${info.message}`);
       } finally {
         renderAdminTab();
       }

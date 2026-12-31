@@ -22,10 +22,6 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    function isVerifiedUser() {
-      return isSignedIn() && request.auth.token.email_verified == true;
-    }
-
     function isOwner(uid) {
       return isSignedIn() && request.auth.uid == uid;
     }
@@ -42,9 +38,10 @@ service cloud.firestore {
     }
 
     function isAdmin() {
-      return isVerifiedUser() && (
-        request.auth.token.email == 'mayabaraha@gmail.com' ||
-        request.auth.token.email == 'housamm81@gmail.com' ||
+      return isSignedIn() && (
+        ('email' in request.auth.token &&
+          request.auth.token.email is string &&
+          request.auth.token.email.lower() in ['mayabaraha@gmail.com', 'housamm81@gmail.com']) ||
         exists(/databases/$(database)/documents/admins/$(request.auth.uid))
       );
     }
@@ -254,12 +251,12 @@ service cloud.firestore {
     match /settings/{settingId} {
       allow get: if isValidId(settingId) && settingId == 'site';
       allow list: if false;
-      allow create: if isVerifiedUser() &&
+      allow create: if isSignedIn() &&
         isValidId(settingId) && settingId == 'site' &&
         isValidSiteSettings(incoming()) &&
         incoming().updatedAt == request.time &&
         isAdmin();
-      allow update: if isVerifiedUser() &&
+      allow update: if isSignedIn() &&
         isValidId(settingId) && settingId == 'site' &&
         isValidSiteSettings(incoming()) &&
         incoming().updatedAt == request.time &&
@@ -279,13 +276,13 @@ service cloud.firestore {
     match /products/{productId} {
       allow get: if isValidId(productId);
       allow list: if resource.data.type in ['painting', 'course'];
-      allow create: if isVerifiedUser() &&
+      allow create: if isSignedIn() &&
         isValidId(productId) &&
         isValidProduct(incoming(), productId) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         isAdmin();
-      allow update: if isVerifiedUser() &&
+      allow update: if isSignedIn() &&
         isValidId(productId) &&
         isValidProduct(incoming(), productId) &&
         incoming().id == existing().id &&
@@ -305,13 +302,13 @@ service cloud.firestore {
     match /videos/{videoId} {
       allow get: if isValidId(videoId);
       allow list: if resource.data.category in ['Painting Process', 'Math Concepts', 'Studio Notes'];
-      allow create: if isVerifiedUser() &&
+      allow create: if isSignedIn() &&
         isValidId(videoId) &&
         isValidVideo(incoming(), videoId) &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time &&
         isAdmin();
-      allow update: if isVerifiedUser() &&
+      allow update: if isSignedIn() &&
         isValidId(videoId) &&
         isValidVideo(incoming(), videoId) &&
         incoming().id == existing().id &&
@@ -334,7 +331,7 @@ service cloud.firestore {
         incoming().status == 'new' &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser() &&
+      allow update: if isSignedIn() &&
         isValidId(orderId) &&
         isValidOrder(incoming()) &&
         incoming().orderRef == existing().orderRef &&
@@ -355,7 +352,7 @@ service cloud.firestore {
         incoming().status == 'new' &&
         incoming().createdAt == request.time &&
         incoming().updatedAt == request.time;
-      allow update: if isVerifiedUser() &&
+      allow update: if isSignedIn() &&
         isValidId(inquiryId) &&
         isValidInquiry(incoming()) &&
         incoming().createdAt == existing().createdAt &&
