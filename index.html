@@ -449,6 +449,36 @@
             <button type="button" class="btn btn-primary" id="adminGoogleSignInBtn" style="width:100%;" data-i18n="admin.googleSignInBtn">
               Přihlásit přes Google (Firebase živě)
             </button>
+
+            <details style="margin-top:0.85rem;">
+              <summary class="form-note" style="cursor:pointer;user-select:none;" data-i18n="admin.emailLoginToggle">
+                Přihlásit e-mailem a heslem Firebase (bez vyskakovacího okna)
+              </summary>
+              <form id="adminEmailLoginForm" style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.6rem;">
+                <input
+                  class="form-input"
+                  id="adminEmailInput"
+                  type="email"
+                  autocomplete="username"
+                  required
+                  placeholder="housamm81@gmail.com"
+                />
+                <input
+                  class="form-input"
+                  id="adminEmailPasswordInput"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  data-i18n-placeholder="admin.emailPasswordPlaceholder"
+                  placeholder="Heslo účtu Firebase"
+                />
+                <button type="submit" class="btn btn-secondary btn-sm" id="adminEmailSignInBtn" data-i18n="admin.emailLoginBtn">
+                  Přihlásit do Firebase
+                </button>
+              </form>
+            </details>
+
+            <div class="form-feedback" id="adminAuthError" hidden role="alert" style="margin-top:0.75rem;"></div>
           </div>
 
           <div class="admin-auth-divider">
@@ -470,7 +500,6 @@
                 placeholder="Zadejte číselný kód"
               />
             </div>
-            <div class="form-feedback" id="adminAuthError" hidden role="alert"></div>
             <div class="form-footer">
               <span class="form-note" data-i18n="admin.sessionNote">Lokální relace prohlížeče</span>
               <button type="submit" class="btn btn-secondary" data-i18n="admin.unlockBtn">Odemknout</button>

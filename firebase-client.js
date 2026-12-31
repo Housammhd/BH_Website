@@ -14,6 +14,8 @@ import {
   signInWithPopup,
   signInWithRedirect,
   getRedirectResult,
+  signInWithEmailAndPassword,
+  sendEmailVerification,
   signOut,
   onAuthStateChanged
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
@@ -317,7 +319,11 @@ const AtelierFirebase = {
     });
   },
 
+  _popupInFlight: false,
+
   async signInWithGoogle() {
+    if (this._popupInFlight) return null;
+    this._popupInFlight = true;
     try {
       return await signInWithPopup(auth, googleProvider);
     } catch (err) {
@@ -327,7 +333,23 @@ const AtelierFirebase = {
         return null;
       }
       throw err;
+    } finally {
+      this._popupInFlight = false;
     }
+  },
+
+  async signInWithGoogleRedirect() {
+    await signInWithRedirect(auth, googleProvider);
+  },
+
+  async signInWithEmail(email, password) {
+    return signInWithEmailAndPassword(auth, String(email || '').trim(), String(password || ''));
+  },
+
+  async sendAdminVerificationEmail() {
+    if (!auth.currentUser) throw new Error('AUTH_REQUIRED');
+    await sendEmailVerification(auth.currentUser);
+    return true;
   },
 
   async signOutAdmin() {

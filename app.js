@@ -194,8 +194,14 @@
         orLocalPasscode: 'nebo lokální náhled kódem',
         googleSignInError: 'Přihlášení přes Google se nezdařilo ({code}). Zkontrolujte nastavení Authentication ve Firebase Console.',
         googleUnauthorizedDomain: 'Doména „{host}“ zatím není povolena ve Firebase. Přidejte ji v Firebase Console → Authentication → Settings → Authorized domains.',
-        googlePopupBlocked: 'Prohlížeč zablokoval vyskakovací okno Google. Povolte vyskakovací okna pro tuto stránku a zkuste to znovu.',
-        googlePopupClosed: 'Okno přihlášení Google bylo zavřeno před dokončením.',
+        googlePopupBlocked: 'Prohlížeč zablokoval vyskakovací okno Google. Povolte vyskakovací okna pro tuto stránku nebo použijte přihlášení e-mailem níže.',
+        googlePopupClosed: 'Okno Google se zavřelo před dokončením ({code}). V náhledu v rámu (iframe) otevřete stránku v nové záložce prohlížeče nebo použijte přihlášení e-mailem a heslem níže.',
+        emailLoginToggle: 'Přihlásit e-mailem a heslem Firebase (bez vyskakovacího okna)',
+        emailPasswordPlaceholder: 'Heslo účtu Firebase',
+        emailLoginBtn: 'Přihlásit do Firebase',
+        emailLoginError: 'Přihlášení e-mailem se nezdařilo ({code}).',
+        verifyEmailBtn: 'Ověřit e-mail',
+        verifyEmailSent: 'Ověřovací e-mail byl odeslán — potvrďte odkaz v e-mailu a obnovte stránku.',
         googleSignedInToast: 'Přihlášeno k Firebase jako {email} — změny se ukládají živě pro všechny návštěvníky.',
         googleSignedOutToast: 'Odhlášeno z Firebase.',
         signOutBtn: 'Odhlásit',
@@ -510,8 +516,14 @@
         orLocalPasscode: 'أو المعاينة المحلية برمز المرسم',
         googleSignInError: 'تعذّر تسجيل الدخول عبر Google ({code}). تحقق من إعدادات Authentication في Firebase Console.',
         googleUnauthorizedDomain: 'النطاق "{host}" غير مُضاف بعد في Firebase. أضِفه في Firebase Console ← Authentication ← Settings ← Authorized domains.',
-        googlePopupBlocked: 'قام المتصفح بحظر نافذة تسجيل دخول Google. يرجى السماح بالنوافذ المنبثقة لهذا الموقع والمحاولة مجدداً.',
-        googlePopupClosed: 'تم إغلاق نافذة تسجيل الدخول عبر Google قبل إكمال العملية.',
+        googlePopupBlocked: 'قام المتصفح بحظر نافذة تسجيل دخول Google. اسمح بالنوافذ المنبثقة أو استخدم الدخول بالبريد وكلمة المرور أدناه.',
+        googlePopupClosed: 'أُغلقت نافذة Google فوراً ({code}). افتح الموقع في تبويب متصفح مستقل أو استخدم الدخول بالبريد وكلمة المرور أدناه.',
+        emailLoginToggle: 'تسجيل الدخول بالبريد وكلمة مرور Firebase (بدون نافذة منبثقة)',
+        emailPasswordPlaceholder: 'كلمة مرور حساب Firebase',
+        emailLoginBtn: 'دخول إلى Firebase',
+        emailLoginError: 'تعذّر تسجيل الدخول بالبريد ({code}).',
+        verifyEmailBtn: 'تأكيد البريد',
+        verifyEmailSent: 'تم إرسال رابط التأكيد إلى بريدك الإلكتروني — افتح الرابط ثم حدّث الصفحة.',
         googleSignedInToast: 'تم تسجيل الدخول إلى Firebase كـ {email} — تُحفظ التعديلات مباشرة لجميع الزوار.',
         googleSignedOutToast: 'تم تسجيل الخروج من Firebase.',
         signOutBtn: 'تسجيل الخروج',
@@ -826,8 +838,14 @@
         orLocalPasscode: 'or local preview with passcode',
         googleSignInError: 'Google sign-in failed ({code}). Check your Authentication settings in Firebase Console.',
         googleUnauthorizedDomain: 'Domain "{host}" is not authorized in Firebase yet. Add it in Firebase Console → Authentication → Settings → Authorized domains.',
-        googlePopupBlocked: 'Your browser blocked the Google sign-in popup. Please allow popups for this site and try again.',
-        googlePopupClosed: 'The Google sign-in window was closed before completing sign-in.',
+        googlePopupBlocked: 'Your browser blocked the Google sign-in popup. Allow popups for this site or use Firebase Email & Password below.',
+        googlePopupClosed: 'The Google window closed before finishing ({code}). If you are inside an embedded preview, open this app in a standalone browser tab or use Firebase Email & Password below.',
+        emailLoginToggle: 'Sign in with Firebase Email & Password (no popup)',
+        emailPasswordPlaceholder: 'Firebase account password',
+        emailLoginBtn: 'Sign in to Firebase',
+        emailLoginError: 'Email sign-in failed ({code}).',
+        verifyEmailBtn: 'Verify Email',
+        verifyEmailSent: 'Verification email sent — click the link in your inbox, then refresh.',
         googleSignedInToast: 'Signed in to Firebase as {email} — changes publish live for all visitors.',
         googleSignedOutToast: 'Signed out of Firebase.',
         signOutBtn: 'Sign Out',
@@ -1847,8 +1865,8 @@
     if (code === 'auth/popup-blocked') {
       return t('admin.googlePopupBlocked');
     }
-    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
-      return t('admin.googlePopupClosed');
+    if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request' || code === 'auth/internal-error') {
+      return t('admin.googlePopupClosed', { code });
     }
     return t('admin.googleSignInError', { code });
   }
@@ -3070,15 +3088,31 @@
 
     if (state.firebaseUser) {
       const email = state.firebaseUser.email || state.firebaseUser.displayName || 'Admin';
+      const needsVerify = state.firebaseUser.email && state.firebaseUser.emailVerified === false;
       bar.innerHTML = `
         <div class="admin-cloud-status">
           <strong>${escapeHtml(t('admin.cloudLiveLabel'))}</strong>
           <span class="mono">${escapeHtml(email)}</span>
         </div>
-        <button type="button" class="btn btn-ghost btn-sm" id="adminCloudSignOutBtn">
-          ${escapeHtml(t('admin.signOutBtn'))}
-        </button>
+        <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+          ${
+            needsVerify
+              ? `<button type="button" class="btn btn-secondary btn-sm" id="adminVerifyEmailBtn">${escapeHtml(t('admin.verifyEmailBtn'))}</button>`
+              : ''
+          }
+          <button type="button" class="btn btn-ghost btn-sm" id="adminCloudSignOutBtn">
+            ${escapeHtml(t('admin.signOutBtn'))}
+          </button>
+        </div>
       `;
+      document.getElementById('adminVerifyEmailBtn')?.addEventListener('click', async () => {
+        try {
+          await window.AtelierFirebase?.sendAdminVerificationEmail();
+          showToast(t('admin.verifyEmailSent'));
+        } catch (_) {
+          showToast(t('admin.cloudErrorToast'));
+        }
+      });
       document.getElementById('adminCloudSignOutBtn')?.addEventListener('click', async () => {
         try {
           await window.AtelierFirebase?.signOutAdmin();
@@ -4825,6 +4859,36 @@
       const user = await triggerGoogleAdminSignIn(err);
       if (user) {
         openAdminDashboard();
+      }
+    });
+
+    document.getElementById('adminEmailLoginForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById('adminEmailInput');
+      const passInput = document.getElementById('adminEmailPasswordInput');
+      const errEl = document.getElementById('adminAuthError');
+      const fb = window.AtelierFirebase;
+      if (!fb || !emailInput || !passInput) return;
+
+      try {
+        const cred = await fb.signInWithEmail(emailInput.value.trim(), passInput.value);
+        const user = cred?.user || fb.getCurrentUser();
+        state.firebaseUser = user || null;
+        if (user) {
+          try {
+            sessionStorage.setItem(SESSION_ADMIN_KEY, 'true');
+          } catch (_) {}
+          if (errEl) errEl.hidden = true;
+          passInput.value = '';
+          showToast(t('admin.googleSignedInToast', { email: user.email || 'Admin' }));
+          openAdminDashboard();
+        }
+      } catch (err) {
+        const code = String(err?.code || 'unknown');
+        if (errEl) {
+          errEl.hidden = false;
+          errEl.textContent = t('admin.emailLoginError', { code });
+        }
       }
     });
 
